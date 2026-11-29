@@ -1,0 +1,200 @@
+{
+  "contract": {
+    "courses": [
+      {
+        "name": "normal_following",
+        "scenario": {
+          "scenario_id": "qualification:normal",
+          "kind": "front_brake",
+          "parameters": {
+            "ego_speed_mps": 25,
+            "gap_m": 65,
+            "closing_speed_mps": 0,
+            "deceleration_mps2": 4,
+            "event_time_s": 3,
+            "brake_ramp_s": 1
+          },
+          "categories": {}
+        },
+        "duration_s": 3,
+        "lane_centers": [
+          4.0
+        ],
+        "max_final_speed_mps": 40,
+        "min_progress_m": 60,
+        "lane_change": false,
+        "initial_rear_guard": false
+      },
+      {
+        "name": "avoidable_braking",
+        "scenario": {
+          "scenario_id": "qualification:braking",
+          "kind": "front_brake",
+          "parameters": {
+            "ego_speed_mps": 25,
+            "gap_m": 50,
+            "closing_speed_mps": 0,
+            "deceleration_mps2": 4,
+            "event_time_s": 1,
+            "brake_ramp_s": 1
+          },
+          "categories": {}
+        },
+        "duration_s": 10,
+        "lane_centers": [
+          4.0
+        ],
+        "max_final_speed_mps": 40,
+        "min_progress_m": 0,
+        "lane_change": false,
+        "initial_rear_guard": false
+      },
+      {
+        "name": "full_stop",
+        "scenario": {
+          "scenario_id": "qualification:stop",
+          "kind": "front_brake",
+          "parameters": {
+            "ego_speed_mps": 25,
+            "gap_m": 65,
+            "closing_speed_mps": 0,
+            "deceleration_mps2": 4,
+            "event_time_s": 2,
+            "brake_ramp_s": 1
+          },
+          "categories": {}
+        },
+        "duration_s": 18,
+        "lane_centers": [
+          4.0
+        ],
+        "max_final_speed_mps": 0.5,
+        "min_progress_m": 0,
+        "lane_change": false,
+        "initial_rear_guard": false
+      },
+      {
+        "name": "legal_lane_change",
+        "scenario": {
+          "scenario_id": "qualification:lane_change",
+          "kind": "lane_change_rear",
+          "parameters": {
+            "ego_speed_mps": 25,
+            "lead_gap_m": 35,
+            "lead_speed_mps": 12,
+            "rear_gap_m": 50,
+            "rear_speed_mps": 22,
+            "adjacent_front_gap_m": 90
+          },
+          "categories": {}
+        },
+        "duration_s": 8,
+        "lane_centers": [
+          0.0,
+          4.0
+        ],
+        "max_final_speed_mps": 40,
+        "min_progress_m": 100,
+        "lane_change": true,
+        "initial_rear_guard": false
+      },
+      {
+        "name": "rear_constraint",
+        "scenario": {
+          "scenario_id": "qualification:rear_guard",
+          "kind": "lane_change_rear",
+          "parameters": {
+            "ego_speed_mps": 25,
+            "lead_gap_m": 35,
+            "lead_speed_mps": 20,
+            "rear_gap_m": 5,
+            "rear_speed_mps": 38,
+            "adjacent_front_gap_m": 15
+          },
+          "categories": {}
+        },
+        "duration_s": 2,
+        "lane_centers": [
+          0.0,
+          4.0
+        ],
+        "max_final_speed_mps": 40,
+        "min_progress_m": 0,
+        "lane_change": false,
+        "initial_rear_guard": true
+      }
+    ],
+    "environment_seed": 21001,
+    "timing": {
+      "simulation_frequency": 20,
+      "policy_frequency": 5
+    },
+    "criteria_source_sha256": "5114806d50ded6aa189defa28b305607a7276c4c966ca9ed05708dd1be0a4de8"
+  },
+  "qualified": true,
+  "courses": [
+    {
+      "course": "normal_following",
+      "passed": true,
+      "collision": false,
+      "violations": [],
+      "final_speed_mps": 25.340187928720212,
+      "progress_m": 75.62396664227583,
+      "final_y_m": 4.0,
+      "physics_ticks": 60,
+      "decisions": 15
+    },
+    {
+      "course": "avoidable_braking",
+      "passed": true,
+      "collision": false,
+      "violations": [],
+      "final_speed_mps": 1.9477326988084815,
+      "progress_m": 162.3745106489971,
+      "final_y_m": 4.0,
+      "physics_ticks": 200,
+      "decisions": 50
+    },
+    {
+      "course": "full_stop",
+      "passed": true,
+      "collision": false,
+      "violations": [],
+      "final_speed_mps": 0.003656379741060696,
+      "progress_m": 204.7064408852425,
+      "final_y_m": 4.0,
+      "physics_ticks": 360,
+      "decisions": 90
+    },
+    {
+      "course": "legal_lane_change",
+      "passed": true,
+      "collision": false,
+      "violations": [],
+      "final_speed_mps": 23.18471052466502,
+      "progress_m": 149.25816354500114,
+      "final_y_m": -0.0003344797208395118,
+      "physics_ticks": 160,
+      "decisions": 40
+    },
+    {
+      "course": "rear_constraint",
+      "passed": true,
+      "collision": false,
+      "violations": [],
+      "final_speed_mps": 20.292979887443906,
+      "progress_m": 43.78164599235424,
+      "final_y_m": 4.0,
+      "physics_ticks": 40,
+      "decisions": 10
+    }
+  ],
+  "mode": "controller_execution",
+  "trajectory_sha256": {
+    "normal_following": "348be78674ceaddc2bae42f91fbdb7854e7ff703a82c39fb216214c49c48ce00",
+    "avoidable_braking": "01c5466251df2d655a254d36d4295c451e9066211e59a722dbde4646fd8102cb",
+    "full_stop": "260031d4a08975d82a3ef0eba748511dba99b86f5169566ddfdb7b95f9759967",
+    "legal_lane_change": "169aa8ff8c1990b7da9cf91512fbbfce65191deafd0a93a202e8566a36c29f7d",
+    "rear_constraint": "7fa6152dcc8a8e643bf02ec7b42987b35a99e1c18c2d8fe190054ae3c6d4d52a"
+  }
+}

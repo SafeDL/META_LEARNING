@@ -1,0 +1,85 @@
+{
+  "scope": "Preregistered descriptive analysis of the finite formal target cohort",
+  "ads": {
+    "target_idm_mobil": "rule",
+    "target_fvdm_lane": "rule",
+    "target_linear_mpc": "optimization",
+    "target_nonlinear_trajectory": "optimization",
+    "target_uct": "search",
+    "target_beam": "search",
+    "target_ppo": "learning",
+    "target_dqn": "learning"
+  },
+  "scenarios": [
+    "car_following_braking_onset",
+    "cut_in_onset",
+    "cut_out_rear_gap",
+    "side_encroachment"
+  ],
+  "feedback_seeds": [
+    11
+  ],
+  "candidate_count": 2000,
+  "prediction": {
+    "methods": [
+      "target_only",
+      "pooled_history",
+      "full"
+    ],
+    "checkpoints": [
+      0,
+      5,
+      10,
+      20,
+      50,
+      100,
+      200
+    ],
+    "evaluation_count": 1800,
+    "metrics": [
+      "nll",
+      "brier",
+      "recall_100",
+      "auroc",
+      "auprc_ap",
+      "ece"
+    ],
+    "lower_better": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      true
+    ],
+    "trajectories": 96,
+    "metric_rows": 672,
+    "missing": "Failed predictions have no metric values; undefined ranking metrics retain their truth-based reasons"
+  },
+  "statistics": {
+    "aggregation": "seeds within scene; scenes within ADS; equal ADS mean",
+    "pairing": "same defined seed cells before averaging either method",
+    "bootstrap_unit": "ADS; all methods, scenes, seeds and curve coordinates move together",
+    "replicates": 10000,
+    "seed": 1301,
+    "confidence_level": 0.95,
+    "interval": "pointwise percentile; report valid ADS, task, seed-run and bootstrap counts",
+    "undefined_resamples": "exclude only resamples with no defined statistic and report their number",
+    "sensitivities": "leave one ADS or algorithm family out of the summary; no retraining",
+    "subgroups": "complete pool has zero or nonzero collisions; retain all tasks in the primary summary",
+    "inference_scope": "variation of registered configurations; not a random-population guarantee",
+    "multiplicity": "no significance testing here; multiple-K significance claims require a separately registered analysis"
+  },
+  "source_sha256": {
+    "experiments/history_transfer_summary.py": "1db31f7e3ca3c8e494d45d8c741ef25667c33715384285bd8222f1c513f9e271",
+    "experiments/paired_statistics.py": "c93012d34b0983c53de44875fcc6da3aa0837e07b6a9dc0c4a166228a9090921",
+    "experiments/k_shot.py": "dd06e51b3ca8387c8f57b98bcee33f9dbfcc1337d87c6ba5f791d638e907fa40",
+    "experiments/failure_metrics.py": "519eb0b0ce4f7bb61ef1292b525e8c218bb5cd7f72117e8ab25ad6e07ac1d841"
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.2"
+  },
+  "formal_target_labels_read": false,
+  "new_physical_executions": 0
+}
