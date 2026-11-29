@@ -1,0 +1,194 @@
+{
+  "status": "complete",
+  "specification": {
+    "parameter_definition": {
+      "bounds": [
+        [
+          "ego_distance_m",
+          19.0,
+          40.0
+        ],
+        [
+          "traffic_distance_m",
+          20.0,
+          43.0
+        ],
+        [
+          "ego_speed_mps",
+          5.0,
+          12.0
+        ],
+        [
+          "traffic_speed_mps",
+          5.0,
+          12.0
+        ]
+      ],
+      "quantization": {
+        "ego_distance_m": 1.0,
+        "traffic_distance_m": 1.0,
+        "ego_speed_mps": 1.0,
+        "traffic_speed_mps": 1.0
+      },
+      "categories": [
+        [
+          "route",
+          [
+            "0",
+            "1"
+          ]
+        ]
+      ],
+      "fixed_parameters": {},
+      "fixed_categories": {}
+    },
+    "scenario": "unsignalized_intersection",
+    "history_fingerprints": {
+      "md_ppo_expert": "aa7340b8748d8e2bfdd09440d248de50b6d6e41ca24c2ef654462089585563cb",
+      "ts2c_bc_teacher": "6796163d3021871538f42a721d8e0d08602567191dcdf138d6feb3c2f4988a3b",
+      "copo_inter": "ed23cacde125b78b7635599cf93a99d72c74cc9d626f6a25e76dd377dd7c074c",
+      "coptidice": "58d110af112985c9b8363a2f13d6849f818539416a554a08a2aa8c5fdb613983"
+    },
+    "held_family": null,
+    "config": {
+      "steps": 1500,
+      "learning_rate": 0.001,
+      "initial_count": 20,
+      "budget": 200,
+      "historical_context": 64,
+      "diagnostic_interval": 100,
+      "seed": 1301,
+      "device": "cpu",
+      "historical_rss": true
+    },
+    "covariance_mode": "point_joint_blocks",
+    "training_contract": {
+      "experiments/parallel.py": "713fd89948483c5fcef06ef28fef59aa04e0ec46c60773910b253e5b4a5f88d5",
+      "testing_methods/history_transfer/training.py": "feb4c24845f2b13953f4d1899c1060bff9ed267fdf6c3a6d98431bfaaf345817",
+      "testing_methods/history_transfer/inference.py": "da3118c4b4111c483958606ce5fbd939a54909be838313bfe114a974a6597a25",
+      "testing_methods/history_transfer/model.py": "6897bd29871bd9acd1b70df5913342cae0038ba2661aa39d6e0567bd32e03912",
+      "testing_methods/history_transfer/selection.py": "2d2888ff5d322c6143122920b6a6b6701b8fd486f3756315287226716d3c0ef0",
+      "testing_methods/common/gp_classifier.py": "22064358a60999f8fb94d796c42c94a13b1e5f05cfb4e9dd00327c9def0cce91",
+      "testing_methods/common/gp_laplace.py": "f45ee9f487df6e913e81b3325bc1866ea3be7086563c7b3594a6bd10d79d6456",
+      "testing_methods/common/classification.py": "502917fc4a0b811d630c4a08a65263352e6b95fe0c23bf24da21361b9dfbc4b4",
+      "testing_methods/common/response.py": "46627c6f4a854999613d8bfcc54a95c1f693ef0525b96dce06abaa632bcf727f",
+      "experiments/scenarios.py": "c21f12059ed80d04e17765a5ec706b6dc1f03d2cfda8be68f40395e915661da9",
+      "experiments/rss.py": "f7fbd90f94e5de5da99a1d93c8728013be07491fe6e4f12569b32869a440afe0",
+      "experiments/history.py": "37c58025520ac8370820c9618981c7834730931de43e3cff38bfdb980a8682fa",
+      "experiments/schema.py": "55648a0195c9d340960766471e4eb68fc25838aa796475d06003c364b452f335",
+      "experiments/query.py": "fd9c7024dc29f515be1b5bb702048499a92fdc5535f8cf242a218cb6e4de5b8c",
+      "experiments/costs.py": "205e5236e0118c7a82bc3f8a70a4a4f71268a950d6de904e6a0fe5b081ebdef9",
+      "testing_methods/history_transfer/shared_private.py": "8d1272572fbb705a32c4d039dc94ba99e6e55cb249996c7d0c5229c226dd769c"
+    },
+    "online_features": "float64",
+    "training_device": "cpu",
+    "training_threads": 1,
+    "target_feedback": "paid collision and RSS",
+    "historical_feedback": "collision and ego-normalized RSS margin",
+    "continuous_response": {
+      "measure": "ego-normalized-rss-distance-margin",
+      "parameters": {
+        "ego_response_s": 1.0,
+        "other_response_s": 2.0,
+        "acceleration_mps2": 3.5,
+        "braking_min_mps2": 4.0,
+        "braking_max_mps2": 8.0,
+        "lateral_acceleration_mps2": 0.2,
+        "lateral_braking_mps2": 0.8,
+        "lateral_buffer_m": 0.1
+      },
+      "actor_scope": "ego-versus-each-other-object; exclude NPC-NPC pairs",
+      "geometry": "road-axis enclosing body projections",
+      "normalization": "directional centre separation / required centre separation - 1",
+      "aggregation": "max over directions, min over ego-object pairs and recorded times",
+      "orientation": "larger margin means safer; risk is negative margin",
+      "response_assumption": "Intel fixed roles: evaluated ADS 1 s; every other object 2 s",
+      "lateral_stopping": "only inward velocity after response; original paper buffer floor"
+    },
+    "supervision": "uniform next-response time after initialization; all preceding feedback",
+    "source_context": "other ADSs; exclude every coordinate in the simulated target episode",
+    "checkpoint": "final fixed step, no development data",
+    "response_kernel": "SharedPrivateKernel",
+    "new_source_ids": [],
+    "parent_version": null
+  },
+  "curve": [
+    {
+      "step": 100,
+      "training_joint_evidence": -0.8368733453594048,
+      "diagnostic_steps": 100
+    },
+    {
+      "step": 200,
+      "training_joint_evidence": -1.1707321878229455,
+      "diagnostic_steps": 100
+    },
+    {
+      "step": 300,
+      "training_joint_evidence": -1.2623980590754362,
+      "diagnostic_steps": 100
+    },
+    {
+      "step": 400,
+      "training_joint_evidence": -1.3205904980733276,
+      "diagnostic_steps": 100
+    },
+    {
+      "step": 500,
+      "training_joint_evidence": -1.3628318428381179,
+      "diagnostic_steps": 100
+    },
+    {
+      "step": 600,
+      "training_joint_evidence": -1.3943000326352744,
+      "diagnostic_steps": 100
+    },
+    {
+      "step": 700,
+      "training_joint_evidence": -1.420498118999578,
+      "diagnostic_steps": 100
+    },
+    {
+      "step": 800,
+      "training_joint_evidence": -1.4436307494345673,
+      "diagnostic_steps": 100
+    },
+    {
+      "step": 900,
+      "training_joint_evidence": -1.462655908229807,
+      "diagnostic_steps": 100
+    },
+    {
+      "step": 1000,
+      "training_joint_evidence": -1.4789580520794854,
+      "diagnostic_steps": 100
+    },
+    {
+      "step": 1100,
+      "training_joint_evidence": -1.494881112250891,
+      "diagnostic_steps": 100
+    },
+    {
+      "step": 1200,
+      "training_joint_evidence": -1.5087077158572202,
+      "diagnostic_steps": 100
+    },
+    {
+      "step": 1300,
+      "training_joint_evidence": -1.5218282567296149,
+      "diagnostic_steps": 100
+    },
+    {
+      "step": 1400,
+      "training_joint_evidence": -1.5368812496419404,
+      "diagnostic_steps": 100
+    },
+    {
+      "step": 1500,
+      "training_joint_evidence": -1.5506752078078854,
+      "diagnostic_steps": 100
+    }
+  ],
+  "final_step": 1500,
+  "training_s": 83.14233319999767
+}
