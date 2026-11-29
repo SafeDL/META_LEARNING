@@ -1,0 +1,137 @@
+{
+  "method": "spectre",
+  "version": "R2",
+  "checkpoint_sha256": "a41576a069724b884ecd013bde5ddbde45bafed7e50ea285299d771c40126c11",
+  "initial_indices": [
+    1722,
+    1161,
+    1238,
+    1267,
+    1573,
+    503,
+    1774,
+    1731,
+    1372,
+    1552,
+    1728,
+    427,
+    368,
+    926,
+    953,
+    1923,
+    1537,
+    186,
+    45,
+    283
+  ],
+  "truth_sha256": "3cf8efd64b0a484e1dbecc485a72d6a82d200ee905e762bc7103d8ae24b55e85",
+  "history": {
+    "h0": "eee163f09bb589ad3c901ec7ea1a9abb1e7749f184a835e190e072032ec17407",
+    "paid_policy_1": "4c616f5908812d122120fc1ceef347ebb6372c90fec24fa20497ee0fec4f42df",
+    "paid_policy_2": "f52ee5e23b2c39219f6739f372d2814fa074c7f84e4d53edaa048d2b641a5640"
+  },
+  "source_snapshot": null,
+  "selector_settings": {
+    "upstream": "83613463676a0c3fa629cb1399541830499d48bf",
+    "optimizer": "epsilon-IBEA",
+    "population": 100,
+    "offspring": 100,
+    "evaluations_per_search": 30000,
+    "kappa": 1.0,
+    "crossover_probability": 0.9,
+    "distribution_index": 20,
+    "mutation": "1 / block length",
+    "seed": 11,
+    "block_size": 200,
+    "neighbors": 5,
+    "distance": "unit-range Euclidean",
+    "collision": "expected native collision count",
+    "proximity": "clipped negative RSS margin; potential interval (0.3, 0.9]",
+    "demand": {
+      "car_following_braking_onset": [
+        [
+          "ego_speed_mps",
+          ">=",
+          27
+        ],
+        [
+          "closing_speed_mps",
+          ">=",
+          6
+        ],
+        [
+          "gap_m",
+          "<=",
+          36
+        ],
+        [
+          "deceleration_mps2",
+          ">=",
+          6
+        ]
+      ],
+      "cut_in_onset": [
+        [
+          "ego_speed_mps",
+          ">=",
+          27
+        ],
+        [
+          "closing_speed_mps",
+          ">=",
+          6
+        ],
+        [
+          "gap_m",
+          "<=",
+          25
+        ],
+        [
+          "lateral_duration_s",
+          "<=",
+          2
+        ]
+      ],
+      "cut_out_rear_gap": [
+        [
+          "ego_speed_mps",
+          ">=",
+          29
+        ],
+        [
+          "obstacle_distance_m",
+          "<=",
+          130
+        ],
+        [
+          "rear_gap_m",
+          "<=",
+          40
+        ]
+      ],
+      "side_encroachment": [
+        [
+          "ego_speed_mps",
+          ">=",
+          27
+        ],
+        [
+          "longitudinal_offset_m",
+          "abs<=",
+          4
+        ],
+        [
+          "lateral_duration_s",
+          "<=",
+          2
+        ]
+      ]
+    },
+    "high_demand": "strict majority of applicable rules",
+    "diversity": "within-subset mean pairwise unit-range L1 / dimension",
+    "position": "equal shares of collision, proximity, demand count and mean suite distance",
+    "integer_mutation_rounding": "nearest, ties to even",
+    "front_choice": "collision count, position score, potential count, demand count, diversity",
+    "within_block": "descending unrounded positional utility, then suite index"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "scenes": [
+    "car_following_braking_onset",
+    "cut_in_onset",
+    "cut_out_rear_gap",
+    "side_encroachment"
+  ],
+  "targets": [
+    "online_mc_ppo",
+    "social_attention_ddqn",
+    "decision_transformer"
+  ],
+  "families": [
+    "online_mc_ppo",
+    "attention_ddqn",
+    "decision_transformer"
+  ],
+  "orders": [
+    "forward",
+    "reverse"
+  ],
+  "regimes": [
+    "fixed_history",
+    "append_sources",
+    "update_shared"
+  ],
+  "seed": 11,
+  "budget": 200,
+  "initial": 20,
+  "partition_seed": 71023,
+  "bank_size": 2000,
+  "block_size": 600,
+  "settings": {
+    "online": {
+      "raw": {
+        "steps": 10,
+        "learning_rate": 0.01,
+        "parameters": [
+          "mean",
+          "margin_mean",
+          "log_lengthscale",
+          "log_scale",
+          "log_margin_scale",
+          "raw_correlation"
+        ]
+      },
+      "learned": {
+        "steps": 10,
+        "learning_rate": 0.003,
+        "parameters": [
+          "mean",
+          "margin_mean",
+          "log_lengthscale",
+          "log_scale",
+          "log_margin_scale",
+          "raw_correlation"
+        ]
+      },
+      "raw_initial_mean": -1.4
+    },
+    "pooled": {
+      "steps": 10,
+      "learning_rate": 0.003,
+      "parameters": [
+        "mean",
+        "margin_mean",
+        "log_lengthscale",
+        "log_scale",
+        "log_margin_scale",
+        "raw_correlation"
+      ]
+    }
+  },
+  "limits": {
+    "wall_s": 7200,
+    "child_memory_bytes": 8589934592
+  },
+  "training": {
+    "steps": 1500,
+    "learning_rate": 0.001,
+    "initial_count": 20,
+    "budget": 200,
+    "historical_context": 64,
+    "diagnostic_interval": 100,
+    "seed": 1301,
+    "device": "cpu",
+    "historical_rss": true
+  },
+  "driver_sha256": "ffd90e318c967c1e83e9501cf14659b6f20fecf091dcf035205180fece188f6b",
+  "result_positions": 72,
+  "distinct_paths": 36,
+  "logical_queries": 7200,
+  "model_updates": 8,
+  "new_physical_executions": 0
+}
