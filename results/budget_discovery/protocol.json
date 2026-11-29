@@ -1,0 +1,97 @@
+{
+  "experiment": "budget_discovery",
+  "input_root": "results\\k_shot_adaptation",
+  "scenarios": [
+    "car_following_braking_onset",
+    "cut_in_onset",
+    "cut_out_rear_gap",
+    "side_encroachment"
+  ],
+  "targets": [
+    "target_idm_mobil",
+    "target_fvdm_lane",
+    "target_linear_mpc",
+    "target_nonlinear_trajectory",
+    "target_uct",
+    "target_beam",
+    "target_ppo",
+    "target_dqn"
+  ],
+  "methods": [
+    "full",
+    "target_only",
+    "pooled_history",
+    "random",
+    "scenario_fuzz",
+    "paired_system_active_evaluation",
+    "static_prior"
+  ],
+  "seed": 11,
+  "budget": 200,
+  "initial_count": 20,
+  "checkpoints": [
+    20,
+    50,
+    100,
+    200
+  ],
+  "settings": {
+    "online": {
+      "raw": {
+        "steps": 10,
+        "learning_rate": 0.01,
+        "parameters": [
+          "mean",
+          "margin_mean",
+          "log_lengthscale",
+          "log_scale",
+          "log_margin_scale",
+          "raw_correlation"
+        ]
+      },
+      "learned": {
+        "steps": 10,
+        "learning_rate": 0.003,
+        "parameters": [
+          "mean",
+          "margin_mean",
+          "log_lengthscale",
+          "log_scale",
+          "log_margin_scale",
+          "raw_correlation"
+        ]
+      },
+      "raw_initial_mean": -1.4
+    },
+    "pooled": {
+      "steps": 10,
+      "learning_rate": 0.003,
+      "parameters": [
+        "mean",
+        "margin_mean",
+        "log_lengthscale",
+        "log_scale",
+        "log_margin_scale",
+        "raw_correlation"
+      ]
+    }
+  },
+  "limits": {
+    "wall_s": 7200,
+    "child_memory_bytes": 8589934592
+  },
+  "main_metrics": [
+    "unique_collisions",
+    "discovery_auc"
+  ],
+  "discovery_auc": "mean of cumulative unique collision counts at queries 1..200",
+  "physical_executions": 0,
+  "primary_comparison": "target_only",
+  "bootstrap": {
+    "unit": "ADS",
+    "replicates": 10000,
+    "seed": 1301
+  },
+  "stop_after": "budget_discovery",
+  "later_experiments_authorized": false
+}

@@ -1,0 +1,43 @@
+{
+  "bank_sha256": "bdc4e0870b69287e3fe16f475315f81a184f3069b1e73bcd1abfe323da5dc819",
+  "profile": {
+    "records": 2000,
+    "collisions": 1939,
+    "road_departures": 0,
+    "noncollision_early_ends": 0,
+    "background_crash_without_ego": 0,
+    "background_road_departures": 0,
+    "background_road_departures_without_ego_collision": 0,
+    "background_crash_before_ego_collision": 0,
+    "minimum_background_road_margin_m": 1.0,
+    "time_limit_without_collision_or_ego_departure": 61
+  },
+  "rss": {
+    "contract": {
+      "measure": "ego-normalized-rss-distance-margin",
+      "parameters": {
+        "ego_response_s": 1.0,
+        "other_response_s": 2.0,
+        "acceleration_mps2": 3.5,
+        "braking_min_mps2": 4.0,
+        "braking_max_mps2": 8.0,
+        "lateral_acceleration_mps2": 0.2,
+        "lateral_braking_mps2": 0.8,
+        "lateral_buffer_m": 0.1
+      },
+      "actor_scope": "ego-versus-each-other-object; exclude NPC-NPC pairs",
+      "geometry": "road-axis enclosing body projections",
+      "normalization": "directional centre separation / required centre separation - 1",
+      "aggregation": "max over directions, min over ego-object pairs and recorded times",
+      "orientation": "larger margin means safer; risk is negative margin",
+      "response_assumption": "Intel fixed roles: evaluated ADS 1 s; every other object 2 s",
+      "lateral_stopping": "only inward velocity after response; original paper buffer floor"
+    },
+    "measured_records": 2000,
+    "stored_rss_records": 0,
+    "maximum_stored_rss_error": 0.0,
+    "minimum": -0.9758559865127399,
+    "maximum": -0.7310437379765182,
+    "mean": -0.9491171230058044
+  }
+}
