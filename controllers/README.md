@@ -12,9 +12,9 @@
 | [highway/rule.py](highway/rule.py)、[highway/optimization.py](highway/optimization.py)、[highway/planning.py](highway/planning.py)、[highway/search.py](highway/search.py) | 实现规则控制（`IDM/MOBIL`、`FVDM`）、优化规划（`Linear MPC`、`Nonlinear trajectory`）、离散搜索（`UCT`、`Beam`）及 20 Hz 匀速外推轨迹评估 |
 | [highway/learning.py](highway/learning.py)、[highway/train.py](highway/train.py) | 离散元动作映射（`DiscreteDriver`）及 `PPO`、`DQN` 策略加载与本地训练 |
 | [highway/public_agents.py](highway/public_agents.py)、[highway/adapted_agents.py](highway/adapted_agents.py)、[highway/public_shield.py](highway/public_shield.py) | 加载外部公开跨架构策略 `OnlineMC PPO`（含 Maude 形式化安全屏蔽）、`Social Attention DDQN` 与 `Highway Decision Transformer` |
-| [highway/continuous_sac.py](highway/continuous_sac.py)、[highway/interval_robust_planner.py](highway/interval_robust_planner.py) | 连续动作空间（纵向加速度 + 前轮转角）`Continuous SAC` 策略封装及区间鲁棒规划器接口 |
+| [highway/continuous_sac.py](highway/continuous_sac.py) | 连续动作空间（纵向加速度 + 前轮转角）`Continuous SAC` 策略封装 |
 | [highway/checkpoints/](highway/checkpoints/) | 保存同范式学习型策略权重（[checkpoints/collision/](highway/checkpoints/collision/)）与跨架构策略冻结权重（[checkpoints/public/](highway/checkpoints/public/)） |
-| [metadrive/](metadrive/) | MetaDrive 平台的控制器基类、IDM 控制器与注册表（预留用于后续跨平台扩展） |
+| [metadrive/](metadrive/) | MetaDrive 平台黑盒 ADS 基类与注册表（旧 6 个 IDM 变体已清理，拟接入顶刊/顶会公开驾驶策略，见 [MetaDrive 补充实验计划](../docs/metadrive_experiment_plan.md)） |
 
 ---
 
@@ -24,7 +24,7 @@
 
 - **规则、优化与搜索控制器**：规则控制器在首次换道和车身跨线期间同时考虑被占车道；FVDM 采用 `a = 0.6 * (V(s) - v) + velocity_gain * (v_lead - v)` 跟驰与独立换道规则组合。优化规划器对可见交通作 20 Hz 匀速外推并进行非线性车身与道路边界复核；UCT 和束搜索同样按 20 Hz 物理步评估候选动作序列。
 - **离散强化学习控制器**：复现论文主队列使用 `experiments.paper_results.create_controller(sut_id)`。修订目标 DQN（`Continual DQN`）权重保存在 `checkpoints/collision/target_dqn_continual/`，基础与场景内持续学习协议见[修订 DQN 训练与评测记录](../results/dqn_continual_learning/README.md)。
-- **能力核验与训练入口**：当前执行实现标识为 `ads-native-highway-v2`，绑定 20 Hz 物理／5 Hz 决策的源码、参数与权重（[原登记 ADS 能力轨迹](../results/k_shot_adaptation/qualification/) · [修订 DQN 能力轨迹](../results/dqn_continual_learning/base/qualification/)）。
+- **能力核验与训练入口**：执行契约绑定 20 Hz 物理／5 Hz 决策的源码、参数与权重（[原登记 ADS 能力轨迹](../results/k_shot_adaptation/qualification/) · [修订 DQN 能力轨迹](../results/dqn_continual_learning/base/qualification/)）。
   - 正式队列能力核验：`python -B -m experiments.history_transfer_experiment qualify`
   - 原生学习型控制器训练：`python -B -m controllers.highway.train native`（或指定 `<ADS_ID>`）
 

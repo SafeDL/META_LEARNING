@@ -89,9 +89,6 @@ def finish(started):
     completed = report()
     if completed["status"] != "complete" or completed["cases"] != 224:
         raise ValueError("E02 has incomplete or unaudited registered results")
-    from experiments.plotting.budget_discovery import render
-
-    render()
     print({"status": "complete", "experiment_state": "paused_after_budget_discovery",
            "started": started, "completed": time.time()}, flush=True)
 

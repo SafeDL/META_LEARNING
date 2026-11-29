@@ -1,8 +1,8 @@
-"""Black-box SUT contract; profiles are runner metadata, never learned input."""
+"""Black-box MetaDrive ADS contract; profiles are runner metadata, never learned input."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Mapping, Protocol
 
 
@@ -10,24 +10,17 @@ from typing import Any, Mapping, Protocol
 class ControllerProfile:
     profile_id: str
     adapter_name: str
-    speed_ratio: float
-    distance_wanted_m: float
-    time_headway_s: float
-    acceleration_factor: float = 1.0
-    deceleration_factor: float = -5.0
+    role: str = "target"
+    paradigm: str = ""
+    venue: str = ""
+    checkpoint: str | None = None
+    config: Mapping[str, Any] = field(default_factory=dict)
 
     def validate(self) -> None:
         if not self.profile_id or not self.adapter_name:
             raise ValueError("controller profile id and adapter name are required")
-        if (
-            self.speed_ratio <= 0.0
-            or self.distance_wanted_m <= 0.0
-            or self.time_headway_s <= 0.0
-            or self.acceleration_factor <= 0.0
-        ):
-            raise ValueError("controller profile parameters must be positive")
-        if self.deceleration_factor >= 0.0:
-            raise ValueError("IDM deceleration_factor must be negative")
+        if self.role not in {"history", "target"}:
+            raise ValueError(f"unsupported controller role: {self.role!r}")
 
 
 class SUTAdapter(Protocol):

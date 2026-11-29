@@ -4,11 +4,11 @@
 
 | 测试目录 | 覆盖范围 |
 |---|---|
-| [history_transfer/](history_transfer/) | 共享–专属核、联合反馈推断、十步适配、局部可信度、持续归档与 LOSO 门控 |
+| [history_transfer/](history_transfer/) | 共享–专属核、[联合似然推断与适配](history_transfer/test_joint_likelihood.py)、局部可信度、持续归档与 LOSO 门控 |
 | [baselines/](baselines/) | Target-only 与 Pooled GP 对照、分组及 CUDA 推断、ScenarioFuzz、配对系统选例与驾驶质量 |
 | [controllers/](controllers/) | 决策接口、规划控制器、离散策略训练契约及连续 SAC 动作映射 |
 | [simulator/](simulator/) | HighwayEnv 原生时钟、碰撞、观测遮挡与场景交互；MetaDrive 的独立测试位于[平台目录](../simulator/metadrive/tests/) |
-| [experiments/](experiments/) | 通用场景域、RSS 与失效指标、存储、查询账本、并行恢复、预算及设备调度 |
+| [experiments/](experiments/) | 通用场景域、RSS 与失效指标、存储、查询账本、并行恢复、预算及设备调度。[联合似然复测用例](experiments/test_joint_likelihood_replay.py)以合成数据核验坐标隔离、五种子裁决和账本恢复 |
 | [experiments/scene_design/](experiments/scene_design/) | 正式参数域、开发坐标排除、避撞参考与次生碰撞 |
 | [experiments/collection/](experiments/collection/) | 驾驶准入、分阶段采集、历史响应、执行归档及已付费轨迹回放 |
 | [experiments/transfer/](experiments/transfer/) | 历史构建、准入与固定配置、目标质量、少反馈预测、跨任务积累和账本审计 |

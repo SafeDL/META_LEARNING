@@ -319,14 +319,9 @@ def combined_receipts():
 
 
 def publish():
-    from tempfile import TemporaryDirectory
-
+    from experiments.paper_results import PUBLICATION
     from experiments.regression.dqn_evaluation import REVISED
     from experiments.regression.fixed_inputs import SUITE_SIZE, VERSIONS, methods_for, query_directory
-    from experiments.paper_results import PUBLICATION
-    from experiments.plotting.budget_discovery import render as plot_budget
-    from experiments.plotting.k_shot import render as plot_prediction
-    from experiments.plotting.weight_effectiveness import plot as plot_ablation
 
     root = STUDY / "policy_regression"
     methods = methods_for("dqn_continual")
@@ -362,32 +357,19 @@ def publish():
             raise ValueError(f"Regression figure layout failed: {name}")
         path = regression / f"{name}.png"
         pngs[path.relative_to(figures).as_posix()] = study.sha(path)
-    with TemporaryDirectory(dir=figures, prefix=".publication-") as scratch:
-        staging = Path(scratch)
-        paths = [*plot_prediction(PREDICTION, staging / PREDICTION.name),
-                 *plot_budget(source_root=BUDGET, destination=staging / BUDGET.name),
-                 plot_ablation(ABLATION / "reports", staging / ABLATION.name)]
-        for path in paths:
-            pngs[path.relative_to(staging).as_posix()] = study.sha(path)
-        release = {"status": "published", "training_run": REVISED.training_run, "checkpoint_sha256": study.sha(admission()),
-                   "qualification": (STUDY / "base/qualification/qualification.json").relative_to(study.ROOT).as_posix(),
-                   "report_receipts": receipts, "figures": pngs}
-        if PUBLICATION.is_file() and read_json(PUBLICATION) != release:
-            previous = read_json(PUBLICATION)
-            fixed_keys = ("status", "training_run", "checkpoint_sha256", "qualification")
-            prefix = root.relative_to(study.ROOT).as_posix() + "/"
-            if (any(previous[k] != release[k] for k in fixed_keys)
-                    or {k: v for k, v in previous["report_receipts"].items() if not k.startswith(prefix)}
-                    != {k: v for k, v in receipts.items() if not k.startswith(prefix)}
-                    or {k: v for k, v in previous["figures"].items() if not k.startswith("policy_regression/")}
-                    != {k: v for k, v in pngs.items() if not k.startswith("policy_regression/")}):
-                raise ValueError("SPECTRE publication refresh changed unrelated sealed evidence")
-        for path in paths:
-            destination = figures / path.relative_to(staging)
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            path.replace(destination)
-        write_json(PUBLICATION, release)
-    print("Published revised DQN, eight-ADS reports and 14 paper figures", flush=True)
+    release = {"status": "published", "training_run": REVISED.training_run, "checkpoint_sha256": study.sha(admission()),
+               "qualification": (STUDY / "base/qualification/qualification.json").relative_to(study.ROOT).as_posix(),
+               "report_receipts": receipts, "figures": pngs}
+    if PUBLICATION.is_file():
+        previous = read_json(PUBLICATION)
+        fixed_keys = ("status", "training_run", "checkpoint_sha256", "qualification")
+        prefix = root.relative_to(study.ROOT).as_posix() + "/"
+        if (any(previous[k] != release[k] for k in fixed_keys)
+                or {k: v for k, v in previous["report_receipts"].items() if not k.startswith(prefix)}
+                != {k: v for k, v in receipts.items() if not k.startswith(prefix)}):
+            raise ValueError("DQN publication refresh changed sealed policy or eight-ADS reports")
+    write_json(PUBLICATION, release)
+    print(f"Published revised DQN, eight-ADS reports and {len(pngs)} fixed-suite figures", flush=True)
 
 
 if __name__ == "__main__":
@@ -411,16 +393,9 @@ if __name__ == "__main__":
         experiments = {"prediction": combine_prediction, "budget": combine_budget, "ablation": combine_ablation}
         for name in ([options.experiment] if options.experiment else experiments):
             experiments[name]()
-            if options.figures:
-                if name == "prediction":
-                    from experiments.plotting.k_shot import render
-                    render(PREDICTION, options.figures / PREDICTION.name)
-                elif name == "budget":
-                    from experiments.plotting.budget_discovery import render
-                    render(source_root=BUDGET, destination=options.figures / BUDGET.name)
-                else:
-                    from experiments.plotting.weight_effectiveness import plot
-                    plot(ABLATION / "reports", options.figures / ABLATION.name)
+            if options.figures and name == "prediction":
+                from experiments.plotting.k_shot import render
+                render(PREDICTION, options.figures / PREDICTION.name)
     else:
         if options.experiment or options.figures:
             parser.error("Choose combine for a paper summary or its figures")

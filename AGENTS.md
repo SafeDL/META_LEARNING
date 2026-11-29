@@ -11,7 +11,7 @@
 | **1. 分来源联合风险先验构建** | 采用共享–专属双输出深度核高斯过程（`SharedPrivateKernel`）联合建模二值碰撞（Bernoulli）与连续 RSS 裕度（Gaussian），通过坐标严格互斥的逐源留出顺序元训练学习共享特征表征，并独立保留各历史 ADS 的候选内联合响应后验 |
 | **2. 少样本目标适配与空间局部可信度选例** | 冻结共享深度表征，每次查询后以六标量十步轻量拟合目标残差核（先 RSS 高斯条件化、后碰撞 Laplace 推断）；结合指数遗忘、核平滑局部似然残差与目标分支保底下限（`Tempered Local Reliability`）动态更新各历史来源与两条目标分支权重，在借力共性危险区加速的同时消除跨架构负迁移 |
 | **3. 同谱系策略更新的高召回复测** | 将联合响应迁移与在线适配无缝用于学习型策略多轮修复后的固定套件回归复测，优先定位残留高危场景以更少查询达到 90% 碰撞召回（$Q_{90}$），并区分总体高召回与相对前代新增碰撞的早期发现 |
-| **4. 偏差感知归档与门控持续演化** | 任务完成后保留随机初始化前缀、按查询前碰撞概率对主动选例执行倾向去偏加权并锚定基线碰撞率，按有效样本量（ESS）配权归档；通过 L2-SP 锚定轻量微调与零泄漏留一来源门控（LOSO Gate）跨任务更新共享模型，改善后续任务的零反馈先验与早期发现效率并防止表征退化 |
+| **4. 风险重加权归档与门控持续演化** | 任务完成后保留随机初始化前缀、按查询前碰撞预测概率对主动选例执行风险富集缓解重加权并锚定基线碰撞率，按有效样本量（ESS）配权归档；通过 L2-SP 锚定轻量微调与零泄漏留一来源门控（LOSO Gate）跨任务更新共享模型，改善后续任务的零反馈先验与早期发现效率并防止表征退化 |
 
 ---
 
@@ -19,7 +19,7 @@
 
 | 目录 / 文件 | 核心职责 |
 |---|---|
-| [docs/](docs/) | [正式实验协议](docs/experiment_plan.md)、[代码与目录维护规范](docs/style.md)及[参考论文](docs/references/) |
+| [docs/](docs/) | [HighwayEnv 主实验协议](docs/experiment_plan.md)、[MetaDrive 跨平台补充实验计划](docs/metadrive_experiment_plan.md)、[代码与目录维护规范](docs/style.md)及[参考论文](docs/references/) |
 | [simulator/](simulator/README.md) | 闭环交通仿真环境。[simulator/highway/](simulator/highway/README.md) 实现 HighwayEnv 原生 20 Hz 物理／5 Hz 控制闭环环境、可见观测遮挡与策略修复课程；[simulator/metadrive/](simulator/metadrive/README.md) 预留独立跨平台场景搜索实现 |
 | [controllers/](controllers/README.md) | 被测 ADS 控制器与统一可见状态决策接口，包含 8 个历史来源与 12 个目标 ADS（规则、优化、搜索、离散强化学习 `PPO`/`Continual DQN`，以及跨架构 `OnlineMC PPO`、`Social Attention DDQN`、`Decision Transformer` 与连续动作 `Continuous SAC`） |
 | [testing_methods/](testing_methods/README.md) | 有限候选库下的场景选择算法。[testing_methods/history_transfer/](testing_methods/history_transfer/README.md) 实现本文方法各核心模块；[testing_methods/baselines/](testing_methods/baselines/README.md) 实现 `Target-only GP`、`Pooled GP`、`Random`、`ScenarioFuzz`、配对系统主动评估及 `DETOUR`、`Birchler`、`SDC-Scissor`、`SPECTRE` 回归基线 |

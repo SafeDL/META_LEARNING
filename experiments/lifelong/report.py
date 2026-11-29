@@ -535,7 +535,7 @@ def write_readme(report):
     continuing, regression_summary = report["continual"], report["regression"]
     live = budget["methods"].index("lifelong_full")
     labels = {
-        "full": "Ours v1", "target_only": "Target-only GP", "pooled_history": "Pooled GP",
+        "full": "全局似然加权", "target_only": "Target-only GP", "pooled_history": "Pooled GP",
         "scenario_fuzz": "ScenarioFuzz", "paired_system_active_evaluation": "配对系统",
         "static_prior": "静态先验", "random": "Random",
     }
@@ -561,13 +561,13 @@ def write_readme(report):
             for i in range(2)
         ]
         lines.append(f"| {labels[method]} | {' | '.join(effects)} |")
-    lines.extend(("", "六项领域对照的两项主指标使用 12 项 Bonferroni 同时区间。v1 行使用边际区间。"))
+    lines.extend(("", "六项领域对照的两项主指标使用 12 项 Bonferroni 同时区间。全局似然加权行使用边际区间。"))
     for label, key in (("同范式 8 ADS", "in_family_mean"), ("跨范式 4 ADS", "cross_architecture_mean")):
         c200, auc = budget[key][live]
         lines.extend(("", f"{label}的 Ours method 平均 C(200) 为 {c200:.2f}，Discovery AUC 为 {auc:.2f}。"))
     criteria = budget["criteria"]
     specific_gain = criteria["specific_region_gain_ratio_over_v1"]
-    ratio = "基准分母为零" if specific_gain is None else f"为 v1 的 {specific_gain:.2f} 倍"
+    ratio = "基准分母为零" if specific_gain is None else f"为全局似然加权的 {specific_gain:.2f} 倍"
     learning = prediction["few_shot_paired"]["paired"]
     calibrated = prediction["methods"].index("lifelong_full")
     cold = continuing["studies"]["cold_start"]["comparisons"]
@@ -602,7 +602,7 @@ def write_readme(report):
         "E05-A 第 2 至 4 轮的差值为左侧方法减右侧方法。NLL 越低越好，"
         "召回和发现指标越高越好。区间按目标 ADS 整块重采样。",
         "",
-        "| 指标 | 朴素 − 固定 | 去偏 − 朴素 | 完整 − 去偏 | 完整 − 固定 |",
+        "| 指标 | 朴素 − 固定 | 重加权 − 朴素 | 完整 − 重加权 | 完整 − 固定 |",
         "|---|---:|---:|---:|---:|",
     ))
     order = ("naive_append_minus_fixed", "debiased_append_minus_naive_append",
@@ -642,7 +642,7 @@ def write_readme(report):
         "前 100 次新增碰撞按当前版本相对上一版本的同坐标碰撞差集统计。",
         f"正式回放的计算设备分布为 {devices}。",
         "",
-        "| 策略 | Ours method | Ours v1 | SDC-Scissor | 相对 v1 差值 [95% 区间] |",
+        "| 策略 | Ours method | 全局似然加权 | SDC-Scissor | 相对全局加权差值 [95% 区间] |",
         "|---|---:|---:|---:|---:|",
     ))
     for policy, totals in regression_summary["new_in_first_100"].items():
@@ -667,11 +667,15 @@ def write_readme(report):
         "权重图在每个任务的 2,000 个候选上汇总历史来源权重，按 ADS 与场景等权。"
         " [预测热图](../../figures/lifelong_transfer/prediction_gain_heatmaps.png) · "
         "[校准与权重](../../figures/lifelong_transfer/calibration_and_weights.png)",
-        "- **冷启动积累。** 图中给出四项对照的后续三轮轨迹和 ADS 整块 95% 区间，每轮含三个目标 ADS。"
-        " [成长与消融](../../figures/lifelong_transfer/cold_start_growth.png)",
+        "- **冷启动与持续演化。** 冷启动图给出四项对照的后续三轮轨迹和 ADS 整块 95% 区间；"
+        "稳健性图汇总 E05-B 末端 PPO 防遗忘与 E05-C 满历史先验校准和排序改善。"
+        " [成长与消融](../../figures/lifelong_transfer/cold_start_growth.png) · "
+        "[防遗忘与防崩盘](../../figures/lifelong_transfer/continual_robustness_summary.png)",
         "- **局部可信度。** 使用共同前 20 条反馈计算概率差和局部历史权重，"
         "同二维坐标的其他参数与类别取实际候选均值，星号表示归档案例所在二维坐标。"
         " [局部可信度空间分布](../../figures/lifelong_transfer/local_reliability_surface.png)",
+        "- **同谱系版本回归。** 汇总三类在线 RL 策略在 36 个版本任务上的平均 Q90 查询数与 AUC@500。"
+        " [版本回归汇总](../../figures/lifelong_transfer/policy_regression_summary.png)",
         "",
         "[配对统计、分层结果、区域分解和计算资源](reports/summary.json)",
         "[执行计划](../../docs/experiment_plan.md)",

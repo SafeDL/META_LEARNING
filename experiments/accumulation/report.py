@@ -611,10 +611,7 @@ def report():
         "files": {p.name: sha(p) for p in files}, "summary": summary,
     }
     write_json(REPORTS / "completion.json", result)
-    from experiments.plotting.transfer_sequence import render
-
-    figure = render()
-    write_interpretation(result, pairs, figure)
+    write_interpretation(result, pairs, ROOT / "figures/lifelong_transfer/continual_robustness_summary.png")
     return result
 
 

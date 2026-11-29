@@ -49,7 +49,8 @@ def record_completion():
     audits = OUTPUT / "reports/figures"
     names = (
         "discovery_by_ads", "discovery_region_composition", "cross_architecture_regions",
-        "prediction_gain_heatmaps", "calibration_and_weights", "cold_start_growth", "local_reliability_surface",
+        "prediction_gain_heatmaps", "calibration_and_weights", "cold_start_growth",
+        "local_reliability_surface", "policy_regression_summary", "continual_robustness_summary",
     )
     outputs = [report]
     for name in names:

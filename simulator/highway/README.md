@@ -1,6 +1,6 @@
 # HighwayEnv 场景执行
 
-本目录提供注册环境 `response-highway-v2`，按照 `highway-env` 官方 `AbstractEnv` 接口执行直道交通交互，记录原生碰撞事件、最小车身净距、TTC 和 20 Hz 车辆轨迹。
+本目录按照 `highway-env` 官方 `AbstractEnv` 接口执行直道交通交互，记录原生碰撞事件、最小车身净距、TTC 和 20 Hz 车辆轨迹。
 
 ## 文件职责
 

@@ -96,7 +96,7 @@ def replay_case(task, *, device="cpu", root=ROOT, workers=None):
         for method in methods_for(policy)
     }
     controls = {method: read_json(path) for method, path in control_paths.items()}
-    # The response-model prior must match the archive actually used by v1.
+    # The response-model prior must match the archive used by the global-weighting comparator.
     sources = _source(source_path, registration["candidates"], controls["full"]["specification"]["source_snapshot"])
     spec = {
         "method": "lifelong_full", "version": version, "policy": policy, "scenario": kind,

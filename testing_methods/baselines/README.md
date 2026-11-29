@@ -25,8 +25,8 @@
 
 ## 三、实验覆盖与结果链接
 
-- **E01（12-ADS 少反馈预测，48 任务）**：对比 `Target-only GP`、`Pooled historical GP`、`Ours v1` 与 `Ours method`（含 E03 `Frozen weights`）。
-- **E02（12-ADS 预算内碰撞发现，48 任务）**：对比全部 6 项外部基线（`Target-only GP`、`Pooled historical GP`、`ScenarioFuzz`、配对系统主动评估、`Static prior`、`Random`）与 4 个本文消融变体（`Ours v1`、`+LocalRel`、`+Risk-UCB`、`Ours method`）。
-- **E04（3 策略固定套件回归，36 任务）**：在 `PPO`、`Continual DQN` 与 `Social Attention DDQN` 的 `R0–R2` 版本上全面对比 `DETOUR`、`Birchler`、`SDC-Scissor`、交通属性 `SPECTRE`、`Ours v1` 与 `Ours method`。
+- **E01（12-ADS 少反馈预测，48 任务）**：对比 `Target-only GP`、`Pooled historical GP`、`Global weighting` 与 `Ours method`（含 E03 `Frozen weights`）。
+- **E02（12-ADS 预算内碰撞发现，48 任务）**：对比全部 6 项外部基线（`Target-only GP`、`Pooled historical GP`、`ScenarioFuzz`、配对系统主动评估、`Static prior`、`Random`）与组件消融变体（`Global weighting`、`+LocalRel`、`+Risk-UCB`、`Ours method`）。
+- **E04（3 策略固定套件回归，36 任务）**：在 `PPO`、`Continual DQN` 与 `Social Attention DDQN` 的 `R0–R2` 版本上全面对比 `DETOUR`、`Birchler`、`SDC-Scissor`、交通属性 `SPECTRE`、`Global weighting` 与 `Ours method`。
 
 所有实验均以仿真引擎原生碰撞判定真实失效。[统一 12-ADS 结果](../../results/lifelong_transfer/README.md) · [原 8-ADS E01](../../results/k_shot_adaptation/README.md) · [原 8-ADS E02](../../results/budget_discovery/README.md) · [PPO 回归](../../results/policy_regression/fixed_suite/README.md) · [Continual DQN 回归](../../results/dqn_continual_learning/policy_regression/README.md) · [Social Attention DDQN 回归](../../results/public_ads/policy_regression/README.md) · [实验计划](../../docs/experiment_plan.md)
