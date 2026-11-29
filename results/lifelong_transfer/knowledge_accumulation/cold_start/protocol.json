@@ -1,0 +1,65 @@
+{
+  "scenes": [
+    "car_following_braking_onset",
+    "cut_in_onset",
+    "cut_out_rear_gap",
+    "side_encroachment"
+  ],
+  "partition_seed": 76011,
+  "branches": {
+    "forward_policy": {
+      "targets": [
+        "target_idm_mobil",
+        "target_linear_mpc",
+        "target_uct",
+        "online_mc_ppo"
+      ],
+      "block_ids": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "reverse_policy": {
+      "targets": [
+        "social_attention_ddqn",
+        "target_ppo",
+        "target_nonlinear_trajectory",
+        "target_fvdm_lane"
+      ],
+      "block_ids": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "forward_learning": {
+      "targets": [
+        "target_beam",
+        "target_dqn",
+        "decision_transformer",
+        "continuous_sac"
+      ],
+      "block_ids": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "regimes": [
+    "fixed",
+    "naive_append",
+    "debiased_append",
+    "full_lifelong"
+  ],
+  "archive_order": "paid sequence within each branch",
+  "candidates_per_block": 500,
+  "physical_calls": 0,
+  "initial_queries": 20,
+  "budget": 200,
+  "naive_append": "v1 archive posterior and equal source weights with shared acquisition"
+}

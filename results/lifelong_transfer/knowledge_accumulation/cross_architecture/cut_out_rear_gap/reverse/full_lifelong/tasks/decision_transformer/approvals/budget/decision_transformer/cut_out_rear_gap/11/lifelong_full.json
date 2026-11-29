@@ -1,0 +1,4849 @@
+{
+  "key": [
+    "budget",
+    "decision_transformer",
+    "cut_out_rear_gap",
+    11,
+    "lifelong_full"
+  ],
+  "specification": {
+    "task_snapshot": {
+      "sut_id": "decision_transformer",
+      "scenario": "cut_out_rear_gap",
+      "method": "full",
+      "method_contract": {
+        "method": "full",
+        "source_files": {
+          "experiments/executions.py": "825cab89876b4f3556cca77c5eec9979aac65305fa81593f3dc9fd627199467a",
+          "experiments/history.py": "37c58025520ac8370820c9618981c7834730931de43e3cff38bfdb980a8682fa",
+          "experiments/history_transfer_experiment.py": "55799f05c3891389e67e046dfa629b68b4923f128c9cd5c433beda2b507a3758",
+          "experiments/method_contracts.py": "5df79936e102aeaf5569672c192f111209c433d8d2827c5d240074fd0c8b8091",
+          "experiments/parallel.py": "713fd89948483c5fcef06ef28fef59aa04e0ec46c60773910b253e5b4a5f88d5",
+          "experiments/query.py": "fd9c7024dc29f515be1b5bb702048499a92fdc5535f8cf242a218cb6e4de5b8c",
+          "experiments/resume.py": "3a2f2cab29af9ad2f5024c93011b79dbb61cdef421350aa7d29e1705305b3ded",
+          "experiments/rss.py": "f7fbd90f94e5de5da99a1d93c8728013be07491fe6e4f12569b32869a440afe0",
+          "experiments/scenarios.py": "c21f12059ed80d04e17765a5ec706b6dc1f03d2cfda8be68f40395e915661da9",
+          "experiments/schema.py": "55648a0195c9d340960766471e4eb68fc25838aa796475d06003c364b452f335",
+          "testing_methods/common/classification.py": "502917fc4a0b811d630c4a08a65263352e6b95fe0c23bf24da21361b9dfbc4b4",
+          "testing_methods/common/gp_classifier.py": "22064358a60999f8fb94d796c42c94a13b1e5f05cfb4e9dd00327c9def0cce91",
+          "testing_methods/common/gp_laplace.py": "f45ee9f487df6e913e81b3325bc1866ea3be7086563c7b3594a6bd10d79d6456",
+          "testing_methods/common/response.py": "46627c6f4a854999613d8bfcc54a95c1f693ef0525b96dce06abaa632bcf727f",
+          "testing_methods/history_transfer/adaptation.py": "0158328f99cc4fbc8c26e479ce6d08b401c9fead6f57131c4067fea69745f7f2",
+          "testing_methods/history_transfer/inference.py": "da3118c4b4111c483958606ce5fbd939a54909be838313bfe114a974a6597a25",
+          "testing_methods/history_transfer/model.py": "6897bd29871bd9acd1b70df5913342cae0038ba2661aa39d6e0567bd32e03912",
+          "testing_methods/history_transfer/selection.py": "2d2888ff5d322c6143122920b6a6b6701b8fd486f3756315287226716d3c0ef0",
+          "testing_methods/history_transfer/shared_private.py": "8d1272572fbb705a32c4d039dc94ba99e6e55cb249996c7d0c5229c226dd769c"
+        },
+        "packages": {
+          "numpy": "2.2.6",
+          "scipy": "1.15.3",
+          "torch": "2.5.0+cu118",
+          "scikit-learn": "1.7.2"
+        }
+      },
+      "bank_snapshot": "5cbc08dd0cdf0fe0bee25d8f85cbbb466934141ca375325b72b2af5cdeda916b"
+    },
+    "bank_contract": {
+      "public_ads": {
+        "sut_id": "decision_transformer",
+        "upstream_revision": "96a1dd3fd0ec8fb489f857eeafd07df4f212e654",
+        "checkpoint_sha256": "a8151dcd0e5c279ebd9d52ff92e282f4bb77c5414d90376dcce67f6f420669d5",
+        "timing": {
+          "simulation_frequency": 20,
+          "policy_frequency": 5
+        },
+        "dependencies": {
+          "highway-env": "1.9.1",
+          "torch": "2.5.0+cu118",
+          "numpy": "2.2.6",
+          "transformers": "4.26.1"
+        },
+        "source_files": {
+          "controllers/highway/public_agents.py": "63359cb58811ab9feba221be3fc90195d8159486acb3ea19e68d3dc00e746eb9",
+          "controllers/highway/decision_interface.py": "32a1c818de393262546da45e4e4391a32f6cac64cfe5b8f7bb333743173fde81",
+          "controllers/highway/control.py": "1303652975cf7f6c819019daec862fa05caa694a709a613bc1d58c8c688469e2",
+          "simulator/highway/collision_env.py": "c819cce723c9a9a3568dc37b73c49720b3dcc29246a0a9e4ad7f00a195ac588a",
+          "simulator/highway/observation.py": "3a814eaee7e23efc8796ba3a00f81ca6cf9db2e948a4b581ca955f1764b98fae",
+          "simulator/highway/timing.py": "2d3574d2205e75be3e4428ed18c007ddaaba1da5cadb4ee5238ec464424dce7c",
+          "experiments/scenarios.py": "c21f12059ed80d04e17765a5ec706b6dc1f03d2cfda8be68f40395e915661da9",
+          "controllers/highway/adapted_agents.py": "9661f18c156553b3dd63698ab00922062f17037ca3a5f86ab9efd8c107d5dbeb",
+          "controllers/highway/learning.py": "872ab1ab7811832ddf958504191b68f54ab72edc8109737e0c9dfb6034ab0dbc",
+          "simulator/highway/training_env.py": "d77d9542829ae0cde5687280645bbba4fd3f8fde656430ac1f73f99cdbc8fed8"
+        },
+        "upstream_assets": {
+          "modules.decision_transformer": "f68386420c0f52cf2a2a4f0abb7719c87591c6304179ff0ac8c49ad5102fd710",
+          "modules.model": "7ae8659cfff47d8193b40828a89cff668d8dcfa3e147a9cbffd3bfce6ef366cd",
+          "modules.trajectory_gpt2": "86127214e51b3fd422e2890e895eddf2f63141cb479964b7f6fc51b96c72ef4e",
+          "training.json": "ceee0eeb7e970c3e264d13264d729964f173ce24bab9ed375f93555334a1c632"
+        }
+      },
+      "acceptance_sha256": "1fd5b4cb9f6cd7d21d556d22194fd767c387ab5e0def8fe2fb3bf340aff2eee0",
+      "scenario_kind": "cut_out_rear_gap",
+      "episode_duration_s": 10.0
+    },
+    "environment_seed": 81001,
+    "candidates": [
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000309",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 38,
+          "rear_gap_m": 48,
+          "obstacle_distance_m": 85,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000416",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "rear_gap_m": 37,
+          "obstacle_distance_m": 85,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000146",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "rear_gap_m": 31,
+          "obstacle_distance_m": 107,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000177",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 64,
+          "obstacle_distance_m": 111,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001902",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 39,
+          "obstacle_distance_m": 100,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001531",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "rear_gap_m": 29,
+          "obstacle_distance_m": 144,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001740",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "rear_gap_m": 32,
+          "obstacle_distance_m": 123,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001491",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 36,
+          "obstacle_distance_m": 130,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000972",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 39,
+          "obstacle_distance_m": 133,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000386",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "rear_gap_m": 29,
+          "obstacle_distance_m": 105,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001717",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 45,
+          "obstacle_distance_m": 99,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000842",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "rear_gap_m": 18,
+          "obstacle_distance_m": 108,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000748",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 18,
+          "obstacle_distance_m": 152,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001907",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "rear_gap_m": 65,
+          "obstacle_distance_m": 135,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000400",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "rear_gap_m": 27,
+          "obstacle_distance_m": 149,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000642",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "rear_gap_m": 48,
+          "obstacle_distance_m": 175,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000371",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 31,
+          "obstacle_distance_m": 116,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000823",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "rear_gap_m": 63,
+          "obstacle_distance_m": 105,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001318",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "rear_gap_m": 23,
+          "obstacle_distance_m": 107,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000874",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 38,
+          "rear_gap_m": 37,
+          "obstacle_distance_m": 108,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001431",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 38,
+          "obstacle_distance_m": 97,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000844",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "rear_gap_m": 21,
+          "obstacle_distance_m": 98,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001873",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 62,
+          "obstacle_distance_m": 157,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001046",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 16,
+          "obstacle_distance_m": 167,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000081",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "rear_gap_m": 32,
+          "obstacle_distance_m": 167,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001732",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "rear_gap_m": 38,
+          "obstacle_distance_m": 154,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000128",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "rear_gap_m": 66,
+          "obstacle_distance_m": 109,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001868",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 34,
+          "obstacle_distance_m": 138,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000864",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 16,
+          "obstacle_distance_m": 169,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001284",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "rear_gap_m": 28,
+          "obstacle_distance_m": 101,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000538",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 36,
+          "rear_gap_m": 42,
+          "obstacle_distance_m": 156,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000805",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 36,
+          "rear_gap_m": 13,
+          "obstacle_distance_m": 143,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001991",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 57,
+          "obstacle_distance_m": 92,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001499",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 55,
+          "obstacle_distance_m": 150,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001232",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "rear_gap_m": 45,
+          "obstacle_distance_m": 154,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001337",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "rear_gap_m": 10,
+          "obstacle_distance_m": 85,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000156",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 36,
+          "obstacle_distance_m": 145,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000551",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "rear_gap_m": 38,
+          "obstacle_distance_m": 174,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001561",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 46,
+          "obstacle_distance_m": 151,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000903",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "rear_gap_m": 26,
+          "obstacle_distance_m": 163,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001188",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 36,
+          "rear_gap_m": 53,
+          "obstacle_distance_m": 112,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001789",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "rear_gap_m": 47,
+          "obstacle_distance_m": 169,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001511",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "rear_gap_m": 14,
+          "obstacle_distance_m": 153,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000687",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 27,
+          "obstacle_distance_m": 144,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001171",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 53,
+          "obstacle_distance_m": 158,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000180",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 37,
+          "rear_gap_m": 16,
+          "obstacle_distance_m": 88,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001900",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 20,
+          "obstacle_distance_m": 102,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000420",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "rear_gap_m": 16,
+          "obstacle_distance_m": 139,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000715",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "rear_gap_m": 40,
+          "obstacle_distance_m": 168,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000291",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "rear_gap_m": 20,
+          "obstacle_distance_m": 97,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000047",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 38,
+          "rear_gap_m": 19,
+          "obstacle_distance_m": 148,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001375",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 31,
+          "obstacle_distance_m": 107,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001273",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "rear_gap_m": 49,
+          "obstacle_distance_m": 87,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000160",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 57,
+          "obstacle_distance_m": 139,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001890",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 37,
+          "rear_gap_m": 38,
+          "obstacle_distance_m": 150,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001616",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "rear_gap_m": 59,
+          "obstacle_distance_m": 156,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001602",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "rear_gap_m": 57,
+          "obstacle_distance_m": 168,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000311",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "rear_gap_m": 12,
+          "obstacle_distance_m": 147,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001926",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 45,
+          "obstacle_distance_m": 95,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000947",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 36,
+          "obstacle_distance_m": 110,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001749",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 12,
+          "obstacle_distance_m": 133,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001300",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "rear_gap_m": 45,
+          "obstacle_distance_m": 112,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000189",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "rear_gap_m": 27,
+          "obstacle_distance_m": 101,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000302",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 36,
+          "rear_gap_m": 16,
+          "obstacle_distance_m": 93,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000792",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "rear_gap_m": 65,
+          "obstacle_distance_m": 103,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001706",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "rear_gap_m": 39,
+          "obstacle_distance_m": 113,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001385",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "rear_gap_m": 43,
+          "obstacle_distance_m": 144,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000819",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "rear_gap_m": 58,
+          "obstacle_distance_m": 140,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001395",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 36,
+          "rear_gap_m": 45,
+          "obstacle_distance_m": 145,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000526",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 60,
+          "obstacle_distance_m": 118,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000995",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "rear_gap_m": 13,
+          "obstacle_distance_m": 171,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001424",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 55,
+          "obstacle_distance_m": 137,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000119",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "rear_gap_m": 19,
+          "obstacle_distance_m": 105,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001513",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 36,
+          "rear_gap_m": 64,
+          "obstacle_distance_m": 90,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001298",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "rear_gap_m": 15,
+          "obstacle_distance_m": 91,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000749",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "rear_gap_m": 21,
+          "obstacle_distance_m": 133,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001187",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 38,
+          "rear_gap_m": 45,
+          "obstacle_distance_m": 112,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000390",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "rear_gap_m": 28,
+          "obstacle_distance_m": 152,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001127",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 46,
+          "obstacle_distance_m": 105,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000064",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "rear_gap_m": 65,
+          "obstacle_distance_m": 152,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000410",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "rear_gap_m": 46,
+          "obstacle_distance_m": 86,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000388",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "rear_gap_m": 40,
+          "obstacle_distance_m": 105,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000126",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 23,
+          "obstacle_distance_m": 101,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000765",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "rear_gap_m": 14,
+          "obstacle_distance_m": 86,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001473",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 67,
+          "obstacle_distance_m": 102,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001936",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "rear_gap_m": 25,
+          "obstacle_distance_m": 89,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000673",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "rear_gap_m": 52,
+          "obstacle_distance_m": 95,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000793",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "rear_gap_m": 38,
+          "obstacle_distance_m": 102,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001965",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 31,
+          "obstacle_distance_m": 126,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000489",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "rear_gap_m": 11,
+          "obstacle_distance_m": 112,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001946",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 34,
+          "obstacle_distance_m": 148,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001549",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "rear_gap_m": 21,
+          "obstacle_distance_m": 149,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000723",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 65,
+          "obstacle_distance_m": 115,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001611",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "rear_gap_m": 70,
+          "obstacle_distance_m": 130,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001117",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "rear_gap_m": 24,
+          "obstacle_distance_m": 120,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001518",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 38,
+          "obstacle_distance_m": 149,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000804",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 14,
+          "obstacle_distance_m": 85,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000948",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "rear_gap_m": 60,
+          "obstacle_distance_m": 118,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001546",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "rear_gap_m": 21,
+          "obstacle_distance_m": 159,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001681",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "rear_gap_m": 13,
+          "obstacle_distance_m": 136,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000277",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 29,
+          "obstacle_distance_m": 101,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001164",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 34,
+          "obstacle_distance_m": 88,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001374",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 38,
+          "rear_gap_m": 66,
+          "obstacle_distance_m": 142,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001475",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 49,
+          "obstacle_distance_m": 96,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001012",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "rear_gap_m": 44,
+          "obstacle_distance_m": 119,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000006",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "rear_gap_m": 19,
+          "obstacle_distance_m": 132,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000102",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "rear_gap_m": 54,
+          "obstacle_distance_m": 156,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000552",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 35,
+          "rear_gap_m": 36,
+          "obstacle_distance_m": 166,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000480",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 35,
+          "rear_gap_m": 66,
+          "obstacle_distance_m": 119,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001101",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 38,
+          "rear_gap_m": 68,
+          "obstacle_distance_m": 137,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001870",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "rear_gap_m": 26,
+          "obstacle_distance_m": 161,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000082",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "rear_gap_m": 57,
+          "obstacle_distance_m": 88,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001452",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "rear_gap_m": 39,
+          "obstacle_distance_m": 115,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000696",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "rear_gap_m": 27,
+          "obstacle_distance_m": 111,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000230",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "rear_gap_m": 66,
+          "obstacle_distance_m": 127,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001605",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "rear_gap_m": 22,
+          "obstacle_distance_m": 135,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001889",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "rear_gap_m": 59,
+          "obstacle_distance_m": 93,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000625",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 35,
+          "rear_gap_m": 44,
+          "obstacle_distance_m": 136,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000922",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 37,
+          "rear_gap_m": 36,
+          "obstacle_distance_m": 171,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000641",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 36,
+          "rear_gap_m": 57,
+          "obstacle_distance_m": 141,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001271",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 18,
+          "obstacle_distance_m": 110,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000574",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 66,
+          "obstacle_distance_m": 108,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000567",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "rear_gap_m": 65,
+          "obstacle_distance_m": 98,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001994",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 42,
+          "obstacle_distance_m": 114,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001569",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 36,
+          "rear_gap_m": 12,
+          "obstacle_distance_m": 130,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000647",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 28,
+          "obstacle_distance_m": 115,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001417",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 35,
+          "rear_gap_m": 53,
+          "obstacle_distance_m": 101,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000734",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 39,
+          "obstacle_distance_m": 118,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000616",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "rear_gap_m": 46,
+          "obstacle_distance_m": 91,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001812",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 25,
+          "obstacle_distance_m": 139,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001950",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "rear_gap_m": 45,
+          "obstacle_distance_m": 155,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001948",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 37,
+          "rear_gap_m": 53,
+          "obstacle_distance_m": 151,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001808",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "rear_gap_m": 18,
+          "obstacle_distance_m": 113,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000598",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 30,
+          "obstacle_distance_m": 145,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001694",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "rear_gap_m": 65,
+          "obstacle_distance_m": 135,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001787",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 36,
+          "obstacle_distance_m": 166,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001106",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "rear_gap_m": 44,
+          "obstacle_distance_m": 105,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001030",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 35,
+          "rear_gap_m": 27,
+          "obstacle_distance_m": 152,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001069",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "rear_gap_m": 54,
+          "obstacle_distance_m": 159,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001083",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 45,
+          "obstacle_distance_m": 131,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000651",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "rear_gap_m": 49,
+          "obstacle_distance_m": 166,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001624",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 55,
+          "obstacle_distance_m": 95,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001079",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 36,
+          "rear_gap_m": 13,
+          "obstacle_distance_m": 148,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000790",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "rear_gap_m": 47,
+          "obstacle_distance_m": 93,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001593",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "rear_gap_m": 16,
+          "obstacle_distance_m": 107,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001047",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 65,
+          "obstacle_distance_m": 124,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001770",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "rear_gap_m": 43,
+          "obstacle_distance_m": 155,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000181",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "rear_gap_m": 14,
+          "obstacle_distance_m": 166,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000333",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "rear_gap_m": 18,
+          "obstacle_distance_m": 150,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001339",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 23,
+          "obstacle_distance_m": 175,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001934",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "rear_gap_m": 63,
+          "obstacle_distance_m": 132,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001181",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 40,
+          "obstacle_distance_m": 146,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001639",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 70,
+          "obstacle_distance_m": 158,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001382",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "rear_gap_m": 44,
+          "obstacle_distance_m": 118,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001532",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 25,
+          "obstacle_distance_m": 86,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000721",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "rear_gap_m": 17,
+          "obstacle_distance_m": 170,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001895",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 38,
+          "rear_gap_m": 35,
+          "obstacle_distance_m": 109,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001560",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 38,
+          "rear_gap_m": 33,
+          "obstacle_distance_m": 166,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001701",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "rear_gap_m": 38,
+          "obstacle_distance_m": 149,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001165",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 36,
+          "rear_gap_m": 45,
+          "obstacle_distance_m": 165,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001213",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 37,
+          "rear_gap_m": 40,
+          "obstacle_distance_m": 157,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001548",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 57,
+          "obstacle_distance_m": 121,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000759",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "rear_gap_m": 31,
+          "obstacle_distance_m": 139,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000602",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "rear_gap_m": 69,
+          "obstacle_distance_m": 115,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001456",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 23,
+          "obstacle_distance_m": 98,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000028",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "rear_gap_m": 66,
+          "obstacle_distance_m": 172,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000318",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "rear_gap_m": 42,
+          "obstacle_distance_m": 114,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001084",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 35,
+          "rear_gap_m": 32,
+          "obstacle_distance_m": 103,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001359",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "rear_gap_m": 65,
+          "obstacle_distance_m": 168,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001847",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "rear_gap_m": 14,
+          "obstacle_distance_m": 114,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000572",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "rear_gap_m": 11,
+          "obstacle_distance_m": 123,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001760",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "rear_gap_m": 22,
+          "obstacle_distance_m": 160,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001793",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 55,
+          "obstacle_distance_m": 111,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001722",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "rear_gap_m": 63,
+          "obstacle_distance_m": 145,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001393",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 70,
+          "obstacle_distance_m": 151,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000816",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 37,
+          "rear_gap_m": 57,
+          "obstacle_distance_m": 172,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000326",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "rear_gap_m": 21,
+          "obstacle_distance_m": 98,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001297",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 64,
+          "obstacle_distance_m": 114,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000312",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 39,
+          "obstacle_distance_m": 110,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000154",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "rear_gap_m": 64,
+          "obstacle_distance_m": 114,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000933",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 36,
+          "obstacle_distance_m": 125,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000428",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "rear_gap_m": 60,
+          "obstacle_distance_m": 174,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000851",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 49,
+          "obstacle_distance_m": 174,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001807",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 38,
+          "rear_gap_m": 32,
+          "obstacle_distance_m": 134,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001420",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 44,
+          "obstacle_distance_m": 89,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001168",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 15,
+          "obstacle_distance_m": 146,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000636",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 34,
+          "obstacle_distance_m": 149,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001830",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 50,
+          "obstacle_distance_m": 167,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000013",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "rear_gap_m": 31,
+          "obstacle_distance_m": 118,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001963",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 11,
+          "obstacle_distance_m": 162,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001175",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 66,
+          "obstacle_distance_m": 129,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000672",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 36,
+          "rear_gap_m": 66,
+          "obstacle_distance_m": 99,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001464",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "rear_gap_m": 70,
+          "obstacle_distance_m": 120,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001601",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "rear_gap_m": 56,
+          "obstacle_distance_m": 137,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001331",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "rear_gap_m": 21,
+          "obstacle_distance_m": 114,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001061",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 38,
+          "rear_gap_m": 48,
+          "obstacle_distance_m": 128,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000688",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "rear_gap_m": 59,
+          "obstacle_distance_m": 140,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001973",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 22,
+          "obstacle_distance_m": 136,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000994",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 49,
+          "obstacle_distance_m": 141,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001045",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "rear_gap_m": 40,
+          "obstacle_distance_m": 106,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000910",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "rear_gap_m": 38,
+          "obstacle_distance_m": 103,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001780",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 40,
+          "obstacle_distance_m": 94,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001959",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 22,
+          "obstacle_distance_m": 149,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001380",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "rear_gap_m": 58,
+          "obstacle_distance_m": 174,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000839",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 38,
+          "rear_gap_m": 50,
+          "obstacle_distance_m": 143,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000506",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "rear_gap_m": 15,
+          "obstacle_distance_m": 169,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000236",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 25,
+          "obstacle_distance_m": 130,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000109",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 48,
+          "obstacle_distance_m": 110,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000735",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 37,
+          "rear_gap_m": 45,
+          "obstacle_distance_m": 145,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001968",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 38,
+          "rear_gap_m": 15,
+          "obstacle_distance_m": 164,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001376",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 37,
+          "rear_gap_m": 35,
+          "obstacle_distance_m": 114,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001987",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "rear_gap_m": 45,
+          "obstacle_distance_m": 90,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000585",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 32,
+          "obstacle_distance_m": 151,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001363",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "rear_gap_m": 56,
+          "obstacle_distance_m": 146,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001774",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 65,
+          "obstacle_distance_m": 129,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001514",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 36,
+          "rear_gap_m": 39,
+          "obstacle_distance_m": 115,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001033",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 40,
+          "obstacle_distance_m": 124,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001632",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "rear_gap_m": 31,
+          "obstacle_distance_m": 112,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000511",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "rear_gap_m": 46,
+          "obstacle_distance_m": 147,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000791",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 24,
+          "obstacle_distance_m": 87,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000740",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "rear_gap_m": 11,
+          "obstacle_distance_m": 171,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001665",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 56,
+          "obstacle_distance_m": 95,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000539",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "rear_gap_m": 10,
+          "obstacle_distance_m": 153,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001306",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "rear_gap_m": 59,
+          "obstacle_distance_m": 101,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000899",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "rear_gap_m": 41,
+          "obstacle_distance_m": 140,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001009",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 36,
+          "rear_gap_m": 51,
+          "obstacle_distance_m": 144,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000960",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "rear_gap_m": 57,
+          "obstacle_distance_m": 97,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000722",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "rear_gap_m": 15,
+          "obstacle_distance_m": 101,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000867",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "rear_gap_m": 33,
+          "obstacle_distance_m": 121,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000314",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "rear_gap_m": 48,
+          "obstacle_distance_m": 119,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001109",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "rear_gap_m": 30,
+          "obstacle_distance_m": 103,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000599",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 31,
+          "obstacle_distance_m": 115,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001403",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "rear_gap_m": 63,
+          "obstacle_distance_m": 98,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001198",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "rear_gap_m": 31,
+          "obstacle_distance_m": 138,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001494",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "rear_gap_m": 21,
+          "obstacle_distance_m": 146,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000429",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 36,
+          "rear_gap_m": 70,
+          "obstacle_distance_m": 155,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000836",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 46,
+          "obstacle_distance_m": 86,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000984",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 38,
+          "rear_gap_m": 64,
+          "obstacle_distance_m": 150,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001535",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 36,
+          "obstacle_distance_m": 97,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001719",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "rear_gap_m": 43,
+          "obstacle_distance_m": 144,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000914",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "rear_gap_m": 37,
+          "obstacle_distance_m": 88,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001280",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 41,
+          "obstacle_distance_m": 88,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000215",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 37,
+          "rear_gap_m": 68,
+          "obstacle_distance_m": 102,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001953",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "rear_gap_m": 43,
+          "obstacle_distance_m": 168,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001361",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "rear_gap_m": 21,
+          "obstacle_distance_m": 93,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001067",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "rear_gap_m": 14,
+          "obstacle_distance_m": 113,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000848",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "rear_gap_m": 16,
+          "obstacle_distance_m": 115,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000158",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "rear_gap_m": 40,
+          "obstacle_distance_m": 164,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000898",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 57,
+          "obstacle_distance_m": 173,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001865",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 68,
+          "obstacle_distance_m": 150,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001697",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "rear_gap_m": 56,
+          "obstacle_distance_m": 174,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001120",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "rear_gap_m": 64,
+          "obstacle_distance_m": 163,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000021",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 13,
+          "obstacle_distance_m": 107,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001615",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 37,
+          "rear_gap_m": 67,
+          "obstacle_distance_m": 150,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000027",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "rear_gap_m": 53,
+          "obstacle_distance_m": 91,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000206",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 38,
+          "obstacle_distance_m": 119,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000258",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 47,
+          "obstacle_distance_m": 106,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000674",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "rear_gap_m": 14,
+          "obstacle_distance_m": 128,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000247",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 45,
+          "obstacle_distance_m": 148,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000558",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 48,
+          "obstacle_distance_m": 140,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001202",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "rear_gap_m": 47,
+          "obstacle_distance_m": 143,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001149",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 62,
+          "obstacle_distance_m": 116,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000409",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "rear_gap_m": 42,
+          "obstacle_distance_m": 169,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000724",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 38,
+          "obstacle_distance_m": 165,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000862",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "rear_gap_m": 38,
+          "obstacle_distance_m": 103,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000518",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 37,
+          "rear_gap_m": 41,
+          "obstacle_distance_m": 175,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001481",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 57,
+          "obstacle_distance_m": 151,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000034",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "rear_gap_m": 59,
+          "obstacle_distance_m": 106,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000533",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 45,
+          "obstacle_distance_m": 86,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001389",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 35,
+          "rear_gap_m": 65,
+          "obstacle_distance_m": 90,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000467",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 36,
+          "rear_gap_m": 25,
+          "obstacle_distance_m": 96,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000669",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 65,
+          "obstacle_distance_m": 146,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000032",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 60,
+          "obstacle_distance_m": 125,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000253",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "rear_gap_m": 68,
+          "obstacle_distance_m": 111,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001800",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 33,
+          "obstacle_distance_m": 153,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000813",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "rear_gap_m": 25,
+          "obstacle_distance_m": 121,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001366",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 16,
+          "obstacle_distance_m": 129,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000920",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 68,
+          "obstacle_distance_m": 95,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001145",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 36,
+          "rear_gap_m": 58,
+          "obstacle_distance_m": 100,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000107",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 35,
+          "rear_gap_m": 53,
+          "obstacle_distance_m": 102,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000306",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "rear_gap_m": 50,
+          "obstacle_distance_m": 88,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001189",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "rear_gap_m": 58,
+          "obstacle_distance_m": 102,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000129",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 31,
+          "obstacle_distance_m": 121,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001201",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "rear_gap_m": 13,
+          "obstacle_distance_m": 169,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000380",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "rear_gap_m": 43,
+          "obstacle_distance_m": 103,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001060",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 12,
+          "obstacle_distance_m": 135,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001881",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "rear_gap_m": 25,
+          "obstacle_distance_m": 128,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000366",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 38,
+          "rear_gap_m": 34,
+          "obstacle_distance_m": 91,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001606",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 25,
+          "obstacle_distance_m": 175,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000093",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "rear_gap_m": 42,
+          "obstacle_distance_m": 150,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001128",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "rear_gap_m": 24,
+          "obstacle_distance_m": 146,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000905",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 55,
+          "obstacle_distance_m": 145,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000522",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "rear_gap_m": 35,
+          "obstacle_distance_m": 175,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000395",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "rear_gap_m": 52,
+          "obstacle_distance_m": 95,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001899",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "rear_gap_m": 58,
+          "obstacle_distance_m": 131,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000415",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "rear_gap_m": 33,
+          "obstacle_distance_m": 100,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000042",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 54,
+          "obstacle_distance_m": 119,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000613",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 38,
+          "rear_gap_m": 48,
+          "obstacle_distance_m": 91,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000313",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 31,
+          "obstacle_distance_m": 103,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001482",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 41,
+          "obstacle_distance_m": 169,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000976",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 66,
+          "obstacle_distance_m": 157,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001097",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 26,
+          "obstacle_distance_m": 112,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001552",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "rear_gap_m": 44,
+          "obstacle_distance_m": 108,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001521",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 52,
+          "obstacle_distance_m": 138,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000143",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 64,
+          "obstacle_distance_m": 128,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000841",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 42,
+          "obstacle_distance_m": 124,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001583",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "rear_gap_m": 51,
+          "obstacle_distance_m": 153,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000175",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "rear_gap_m": 32,
+          "obstacle_distance_m": 95,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000728",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "rear_gap_m": 62,
+          "obstacle_distance_m": 121,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000331",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "rear_gap_m": 24,
+          "obstacle_distance_m": 111,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000726",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 35,
+          "rear_gap_m": 57,
+          "obstacle_distance_m": 111,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001629",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 39,
+          "obstacle_distance_m": 117,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000353",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "rear_gap_m": 48,
+          "obstacle_distance_m": 116,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000038",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "rear_gap_m": 13,
+          "obstacle_distance_m": 113,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001544",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 26,
+          "obstacle_distance_m": 100,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001461",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "rear_gap_m": 60,
+          "obstacle_distance_m": 163,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001356",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 36,
+          "rear_gap_m": 60,
+          "obstacle_distance_m": 161,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001928",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "rear_gap_m": 23,
+          "obstacle_distance_m": 116,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001677",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "rear_gap_m": 52,
+          "obstacle_distance_m": 142,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001829",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "rear_gap_m": 14,
+          "obstacle_distance_m": 162,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001453",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 39,
+          "obstacle_distance_m": 113,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001698",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 37,
+          "rear_gap_m": 58,
+          "obstacle_distance_m": 123,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000774",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 35,
+          "rear_gap_m": 51,
+          "obstacle_distance_m": 95,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001849",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "rear_gap_m": 62,
+          "obstacle_distance_m": 102,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000747",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "rear_gap_m": 62,
+          "obstacle_distance_m": 95,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001146",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 66,
+          "obstacle_distance_m": 99,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000012",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 40,
+          "obstacle_distance_m": 124,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001066",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 61,
+          "obstacle_distance_m": 167,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000497",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "rear_gap_m": 33,
+          "obstacle_distance_m": 167,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001517",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 52,
+          "obstacle_distance_m": 89,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000048",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 58,
+          "obstacle_distance_m": 158,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001399",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 14,
+          "obstacle_distance_m": 119,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000946",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 37,
+          "obstacle_distance_m": 139,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000193",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "rear_gap_m": 19,
+          "obstacle_distance_m": 101,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000134",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 39,
+          "obstacle_distance_m": 130,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001133",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "rear_gap_m": 65,
+          "obstacle_distance_m": 172,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001129",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "rear_gap_m": 21,
+          "obstacle_distance_m": 85,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001728",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 37,
+          "rear_gap_m": 13,
+          "obstacle_distance_m": 104,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001477",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 36,
+          "rear_gap_m": 59,
+          "obstacle_distance_m": 122,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000618",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 43,
+          "obstacle_distance_m": 86,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000938",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "rear_gap_m": 14,
+          "obstacle_distance_m": 158,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000195",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "rear_gap_m": 61,
+          "obstacle_distance_m": 137,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001939",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "rear_gap_m": 19,
+          "obstacle_distance_m": 98,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001447",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 66,
+          "obstacle_distance_m": 145,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000088",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 37,
+          "rear_gap_m": 61,
+          "obstacle_distance_m": 113,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001192",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "rear_gap_m": 21,
+          "obstacle_distance_m": 119,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001404",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "rear_gap_m": 13,
+          "obstacle_distance_m": 159,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000435",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 23,
+          "obstacle_distance_m": 175,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000895",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "rear_gap_m": 48,
+          "obstacle_distance_m": 143,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000504",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 67,
+          "obstacle_distance_m": 149,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001178",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "rear_gap_m": 37,
+          "obstacle_distance_m": 154,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001416",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 36,
+          "rear_gap_m": 41,
+          "obstacle_distance_m": 139,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001408",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "rear_gap_m": 15,
+          "obstacle_distance_m": 114,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000219",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "rear_gap_m": 47,
+          "obstacle_distance_m": 118,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001423",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 48,
+          "obstacle_distance_m": 131,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000707",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 37,
+          "rear_gap_m": 12,
+          "obstacle_distance_m": 106,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000788",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "rear_gap_m": 66,
+          "obstacle_distance_m": 118,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001805",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "rear_gap_m": 68,
+          "obstacle_distance_m": 167,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000675",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 63,
+          "obstacle_distance_m": 174,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001783",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "rear_gap_m": 65,
+          "obstacle_distance_m": 85,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001016",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 36,
+          "rear_gap_m": 58,
+          "obstacle_distance_m": 149,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001277",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 58,
+          "obstacle_distance_m": 151,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000512",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 63,
+          "obstacle_distance_m": 102,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000484",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "rear_gap_m": 31,
+          "obstacle_distance_m": 103,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000951",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "rear_gap_m": 58,
+          "obstacle_distance_m": 117,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000989",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 36,
+          "rear_gap_m": 55,
+          "obstacle_distance_m": 125,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001607",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "rear_gap_m": 44,
+          "obstacle_distance_m": 138,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000806",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "rear_gap_m": 43,
+          "obstacle_distance_m": 104,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001004",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "rear_gap_m": 54,
+          "obstacle_distance_m": 116,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001179",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 44,
+          "obstacle_distance_m": 139,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001525",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 38,
+          "rear_gap_m": 29,
+          "obstacle_distance_m": 93,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000615",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "rear_gap_m": 36,
+          "obstacle_distance_m": 128,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000439",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 38,
+          "rear_gap_m": 63,
+          "obstacle_distance_m": 144,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000592",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "rear_gap_m": 50,
+          "obstacle_distance_m": 139,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000080",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "rear_gap_m": 38,
+          "obstacle_distance_m": 88,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001650",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 41,
+          "obstacle_distance_m": 147,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000361",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "rear_gap_m": 42,
+          "obstacle_distance_m": 169,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000638",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "rear_gap_m": 12,
+          "obstacle_distance_m": 86,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001857",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 12,
+          "obstacle_distance_m": 107,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001571",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "rear_gap_m": 13,
+          "obstacle_distance_m": 169,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001092",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "rear_gap_m": 50,
+          "obstacle_distance_m": 147,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001541",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 61,
+          "obstacle_distance_m": 166,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000847",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "rear_gap_m": 51,
+          "obstacle_distance_m": 103,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000221",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 38,
+          "rear_gap_m": 64,
+          "obstacle_distance_m": 146,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000831",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 16,
+          "obstacle_distance_m": 167,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000937",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "rear_gap_m": 35,
+          "obstacle_distance_m": 141,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000176",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "rear_gap_m": 38,
+          "obstacle_distance_m": 153,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000916",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "rear_gap_m": 63,
+          "obstacle_distance_m": 170,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001853",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "rear_gap_m": 34,
+          "obstacle_distance_m": 120,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000097",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 21,
+          "obstacle_distance_m": 148,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000163",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "rear_gap_m": 39,
+          "obstacle_distance_m": 169,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001438",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 35,
+          "rear_gap_m": 59,
+          "obstacle_distance_m": 158,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000372",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 36,
+          "rear_gap_m": 35,
+          "obstacle_distance_m": 155,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001828",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 34,
+          "obstacle_distance_m": 174,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001608",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 38,
+          "rear_gap_m": 36,
+          "obstacle_distance_m": 139,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000268",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 47,
+          "obstacle_distance_m": 121,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000150",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "rear_gap_m": 47,
+          "obstacle_distance_m": 101,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001264",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "rear_gap_m": 64,
+          "obstacle_distance_m": 169,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:000968",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "rear_gap_m": 40,
+          "obstacle_distance_m": 165,
+          "lateral_duration_s": 2
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "cut_out_rear_gap:integer:target:61001:001861",
+        "kind": "cut_out_rear_gap",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "rear_gap_m": 10,
+          "obstacle_distance_m": 113,
+          "lateral_duration_s": 1
+        },
+        "categories": {}
+      }
+    ],
+    "budget": 200,
+    "initial_count": 20,
+    "initial_indices": [
+      137,
+      367,
+      164,
+      324,
+      313,
+      274,
+      365,
+      3,
+      304,
+      82,
+      298,
+      178,
+      288,
+      47,
+      139,
+      161,
+      143,
+      316,
+      331,
+      61
+    ],
+    "seed": 11,
+    "metric_contract": "candidate-id-and-normalized-parameter-distance",
+    "execution_contract": {
+      "source_sha256": "1674c7608c17ecb685137166881480ddc236c7b1cfd596c3abc38de66c7903f1",
+      "limits": {
+        "wall_s": 7200,
+        "child_memory_bytes": 8589934592
+      },
+      "resources_scope": "Selector wall includes query waits; per-query adaptation/selection costs are saved separately"
+    },
+    "evaluate_complete_bank": true,
+    "target_model_version": "f927e3a34e3ce04a733583060bfb404f9d45882bfb8309e38221152eee083a5a",
+    "encoder_version": "0361631f818d57425f912cddc1805c7fdf8b418a447ede63971e7d64ceebf11e",
+    "source_snapshot": {
+      "scenario": "cut_out_rear_gap",
+      "parameter_definition": null,
+      "archives": {
+        "history_idm_mobil": "93831955f8d5b6847f05c905d57423a318f4fc5111111507165603f871344605",
+        "history_fvdm_lane": "21888c057eac7ebf84daea033caf5b98400dd637e7c48f7d3d1fdee0000d312a",
+        "history_linear_mpc": "e1e750f370f7aa52f5f995758efecac2810186b0c3144321c2df75dd04e8b71e",
+        "history_nonlinear_trajectory": "6fd5dbf55d6814a0a536eb6b398472e802f3d5ca0ffff7322125f38a73ae1871",
+        "history_uct": "20d58ef411a2bb2705032625d1421cef3c3414a403fe63fa329e8eb1f60e5fe3",
+        "history_beam": "a2c7be877c126e60317789100db8c444ed0d8ca3d50c734945fc08b5600dd294",
+        "history_ppo": "70140979ff67108eb40df74ef6a67746b71a101e3f6cd66e5da9873137a78d29",
+        "history_dqn_native": "269a64f51fbb9cfa15d4d941c2faa1251dd9f9c74c3e2775a9abe7e9df1ace8d",
+        "paid_continuous_sac": "ce774fe59d6bc18a022633982305c9381a8021118e1201c3220ba5aec0e481d4"
+      },
+      "rss_contract": {
+        "measure": "ego-normalized-rss-distance-margin",
+        "parameters": {
+          "ego_response_s": 1.0,
+          "other_response_s": 2.0,
+          "acceleration_mps2": 3.5,
+          "braking_min_mps2": 4.0,
+          "braking_max_mps2": 8.0,
+          "lateral_acceleration_mps2": 0.2,
+          "lateral_braking_mps2": 0.8,
+          "lateral_buffer_m": 0.1
+        },
+        "actor_scope": "ego-versus-each-other-object; exclude NPC-NPC pairs",
+        "geometry": "road-axis enclosing body projections",
+        "normalization": "directional centre separation / required centre separation - 1",
+        "aggregation": "max over directions, min over ego-object pairs and recorded times",
+        "orientation": "larger margin means safer; risk is negative margin",
+        "response_assumption": "Intel fixed roles: evaluated ADS 1 s; every other object 2 s",
+        "lateral_stopping": "only inward velocity after response; original paper buffer floor"
+      },
+      "weighting": {
+        "paid_continuous_sac": {
+          "weights": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.8723279685484284,
+            0.8602731698695039,
+            0.8472942765818131,
+            0.8563432400804689,
+            0.8557064572593073,
+            0.8534227173334045,
+            0.8460210066496527,
+            0.8542535476810517,
+            0.8445057904964025,
+            0.8362233810804747,
+            0.8498191763697022,
+            0.8532253670650488,
+            0.8448670742803235,
+            0.8422877361565856,
+            0.84286627132707,
+            0.8357082145682443,
+            0.8515265497386204,
+            0.8259920701184149,
+            0.8269005739208971,
+            0.8357729877288301,
+            0.8417075828620703,
+            0.8427582500055367,
+            0.8334682845564798,
+            0.8410297706053719,
+            0.8366827515946154,
+            0.8365608130355688,
+            0.8422162393664396,
+            0.8318919961571051,
+            0.8366541191724793,
+            0.8420253669951472,
+            0.8271419126929146,
+            0.8465740765898939,
+            0.8473747277741536,
+            0.8425089905266102,
+            0.8431511279850484,
+            0.8411404217561449,
+            0.8426664501026222,
+            0.8394520636031368,
+            0.8417315694077878,
+            0.8420597741379702,
+            0.8421847695246559,
+            0.8450199744125267,
+            0.8244286961024989,
+            0.8566003899585544,
+            0.8372845995574079,
+            0.8470997058823503,
+            0.8449408311413846,
+            0.827279021195737,
+            0.8274034855895017,
+            0.818903649645291,
+            0.8175050159804642,
+            0.8330851371942755,
+            0.8147035085135497,
+            0.8077910104827536,
+            0.8113349715516931,
+            0.8248577846058158,
+            0.8054046314530514,
+            0.8095941015670456,
+            0.817341660776125,
+            0.8163281597382354,
+            0.7976830865601093,
+            0.7960604510687193,
+            0.8257089155704852,
+            0.8294625875625506,
+            0.8335997004417144,
+            0.7988574085401695,
+            0.8303393159733007,
+            0.8459795244613859,
+            0.83704428836208,
+            0.8139626507523909,
+            0.8223952854888917,
+            0.8192141138637361,
+            0.8213177289151661,
+            0.8206396553931681,
+            0.7931458428470182,
+            0.8044780169491794,
+            0.8066462439269485,
+            0.8202971548966634,
+            0.8090508519672746,
+            0.8096320139985357,
+            0.8036495317944577,
+            0.8219628630410432,
+            0.8042829858015264,
+            0.8133288741772934,
+            0.8121897662180773,
+            0.8056520188115048,
+            0.802031682464842,
+            0.8099055607119403,
+            0.8113872578556973,
+            0.8188433820385207,
+            0.8058131684693133,
+            0.8012607057119521,
+            0.8047109357473576,
+            0.8132546960464304,
+            0.8142517217294329,
+            0.8085171962928188,
+            0.8123007508721412,
+            0.824103637781529,
+            0.815276248591292,
+            0.822511994437211,
+            0.8111242354211956,
+            0.8197171109488911,
+            0.8204048681926656,
+            0.8286500605869721,
+            0.8227636468615812,
+            0.8221163489366846,
+            0.8189302938871722,
+            0.8159865615360975,
+            0.8225712678686551,
+            0.814848954030066,
+            0.8149345326234437,
+            0.8157416423154114,
+            0.8181425470123248,
+            0.8158076344413334,
+            0.8122538065919218,
+            0.810659389012685,
+            0.8224377579959434,
+            0.8179229130788269,
+            0.8183651133233727,
+            0.8155355651849834,
+            0.8102789194008388,
+            0.8091779026969581,
+            0.8120428080564852,
+            0.8118019421930417,
+            0.8084175024993758,
+            0.8100714396619181,
+            0.8186292010228563,
+            0.8197435606347928,
+            0.816597297422805,
+            0.8151047244281157,
+            0.8159681370911986,
+            0.816927499574402,
+            0.8187073470787831,
+            0.8114239367936843,
+            0.8134657992713855,
+            0.8183028001829662,
+            0.8129478411499035,
+            0.8163068948493575,
+            0.8237590267840449,
+            0.8194516986981147,
+            0.8188323303414732,
+            0.8184740929551372,
+            0.8194777406919511,
+            0.8269743427302434,
+            0.8213495958656017,
+            0.8204761386259594,
+            0.8237948910388585,
+            0.822591051464724,
+            0.8187127988631357,
+            0.8205765166792417,
+            0.8186660934886311,
+            0.8226758113302911,
+            0.8234362227740207,
+            0.8228200302711262,
+            0.8238159544141577,
+            0.8266540524390931,
+            0.8241644022430572,
+            0.8262681644580145,
+            0.8227512690267439,
+            0.8234706025314926,
+            0.8266044542413662,
+            0.8272896446997124,
+            0.8271502716775984,
+            0.8255408903503482,
+            0.826323013359249,
+            0.8263251499974961,
+            0.8271503588978775,
+            0.829462491336087,
+            0.8259323157923586,
+            0.8271942097582312,
+            0.8251883382001968,
+            0.8240618864451166,
+            0.822318575109605,
+            0.8203340255017472,
+            0.8217265229000278,
+            0.8205213686474059,
+            0.8197194423575823,
+            0.8207195391587825,
+            0.8196811397108127,
+            0.8186278666631398
+          ],
+          "collision_anchor": 1.2237754316221154
+        }
+      }
+    },
+    "feedback_mode": "joint",
+    "prior_mode": "sources",
+    "historical_rss": true,
+    "update_source_weights": true,
+    "feedback_contract": "paid-collision-rss-actual-trajectory",
+    "batch_size": 128,
+    "device": "cpu",
+    "prediction_snapshot_counts": [
+      0,
+      20,
+      50,
+      100,
+      200
+    ],
+    "native_feedback": true,
+    "online_settings": {
+      "raw": {
+        "steps": 10,
+        "learning_rate": 0.01,
+        "parameters": [
+          "mean",
+          "margin_mean",
+          "log_lengthscale",
+          "log_scale",
+          "log_margin_scale",
+          "raw_correlation"
+        ]
+      },
+      "learned": {
+        "steps": 10,
+        "learning_rate": 0.003,
+        "parameters": [
+          "mean",
+          "margin_mean",
+          "log_lengthscale",
+          "log_scale",
+          "log_margin_scale",
+          "raw_correlation"
+        ]
+      },
+      "raw_initial_mean": -1.4
+    },
+    "lifelong_configuration": "lifelong_full",
+    "lifelong_selector_contract": {
+      "method": "full",
+      "source_files": {
+        "experiments/executions.py": "825cab89876b4f3556cca77c5eec9979aac65305fa81593f3dc9fd627199467a",
+        "experiments/history.py": "37c58025520ac8370820c9618981c7834730931de43e3cff38bfdb980a8682fa",
+        "experiments/history_transfer_experiment.py": "55799f05c3891389e67e046dfa629b68b4923f128c9cd5c433beda2b507a3758",
+        "experiments/method_contracts.py": "5df79936e102aeaf5569672c192f111209c433d8d2827c5d240074fd0c8b8091",
+        "experiments/parallel.py": "713fd89948483c5fcef06ef28fef59aa04e0ec46c60773910b253e5b4a5f88d5",
+        "experiments/query.py": "fd9c7024dc29f515be1b5bb702048499a92fdc5535f8cf242a218cb6e4de5b8c",
+        "experiments/resume.py": "3a2f2cab29af9ad2f5024c93011b79dbb61cdef421350aa7d29e1705305b3ded",
+        "experiments/rss.py": "f7fbd90f94e5de5da99a1d93c8728013be07491fe6e4f12569b32869a440afe0",
+        "experiments/scenarios.py": "c21f12059ed80d04e17765a5ec706b6dc1f03d2cfda8be68f40395e915661da9",
+        "experiments/schema.py": "55648a0195c9d340960766471e4eb68fc25838aa796475d06003c364b452f335",
+        "testing_methods/common/classification.py": "502917fc4a0b811d630c4a08a65263352e6b95fe0c23bf24da21361b9dfbc4b4",
+        "testing_methods/common/gp_classifier.py": "22064358a60999f8fb94d796c42c94a13b1e5f05cfb4e9dd00327c9def0cce91",
+        "testing_methods/common/gp_laplace.py": "f45ee9f487df6e913e81b3325bc1866ea3be7086563c7b3594a6bd10d79d6456",
+        "testing_methods/common/response.py": "46627c6f4a854999613d8bfcc54a95c1f693ef0525b96dce06abaa632bcf727f",
+        "testing_methods/history_transfer/adaptation.py": "0158328f99cc4fbc8c26e479ce6d08b401c9fead6f57131c4067fea69745f7f2",
+        "testing_methods/history_transfer/inference.py": "da3118c4b4111c483958606ce5fbd939a54909be838313bfe114a974a6597a25",
+        "testing_methods/history_transfer/model.py": "6897bd29871bd9acd1b70df5913342cae0038ba2661aa39d6e0567bd32e03912",
+        "testing_methods/history_transfer/selection.py": "2d2888ff5d322c6143122920b6a6b6701b8fd486f3756315287226716d3c0ef0",
+        "testing_methods/history_transfer/shared_private.py": "8d1272572fbb705a32c4d039dc94ba99e6e55cb249996c7d0c5229c226dd769c",
+        "experiments/budget/protocol.py": "ba57457fb3462405819c33f699259c41498b932c3c99ffc2892c469b7b82fd34",
+        "experiments/budget/execution.py": "11267ed84523c8edf417f21e16d949120f534cb0b926d1d5c88852a968229ec9",
+        "experiments/budget/selectors.py": "d1c351775c33ae4d8bddf5530786d95d011b1da1669dde3f97363394384fb5d5"
+      },
+      "packages": {
+        "numpy": "2.2.6",
+        "scipy": "1.15.3",
+        "torch": "2.5.0+cu118",
+        "scikit-learn": "1.7.2"
+      },
+      "extensions": {
+        "experiments/lifelong_transfer.py": "a3efd5adc93ed12609fa9dbdf9d503e538a3cf69c07d5d92ce8681b03f224f8f",
+        "testing_methods/history_transfer/lifelong_reliability.py": "1402baf839699996ea4d623762820cf9c807fdffbe672b7b39a290a94fdcbe83",
+        "testing_methods/history_transfer/lifelong_selection.py": "cd921d6c4f2f871b49a88125ec04295d55d0eb559dee8a0cdf67065a8b34312f"
+      }
+    }
+  },
+  "scope": "lifelong_transfer"
+}

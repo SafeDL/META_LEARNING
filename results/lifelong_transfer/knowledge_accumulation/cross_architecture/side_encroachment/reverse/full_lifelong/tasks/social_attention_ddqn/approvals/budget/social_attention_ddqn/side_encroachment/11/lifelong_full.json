@@ -1,0 +1,5851 @@
+{
+  "key": [
+    "budget",
+    "social_attention_ddqn",
+    "side_encroachment",
+    11,
+    "lifelong_full"
+  ],
+  "specification": {
+    "task_snapshot": {
+      "sut_id": "social_attention_ddqn",
+      "scenario": "side_encroachment",
+      "method": "full",
+      "method_contract": {
+        "method": "full",
+        "source_files": {
+          "experiments/executions.py": "825cab89876b4f3556cca77c5eec9979aac65305fa81593f3dc9fd627199467a",
+          "experiments/history.py": "37c58025520ac8370820c9618981c7834730931de43e3cff38bfdb980a8682fa",
+          "experiments/history_transfer_experiment.py": "55799f05c3891389e67e046dfa629b68b4923f128c9cd5c433beda2b507a3758",
+          "experiments/method_contracts.py": "5df79936e102aeaf5569672c192f111209c433d8d2827c5d240074fd0c8b8091",
+          "experiments/parallel.py": "713fd89948483c5fcef06ef28fef59aa04e0ec46c60773910b253e5b4a5f88d5",
+          "experiments/query.py": "fd9c7024dc29f515be1b5bb702048499a92fdc5535f8cf242a218cb6e4de5b8c",
+          "experiments/resume.py": "3a2f2cab29af9ad2f5024c93011b79dbb61cdef421350aa7d29e1705305b3ded",
+          "experiments/rss.py": "f7fbd90f94e5de5da99a1d93c8728013be07491fe6e4f12569b32869a440afe0",
+          "experiments/scenarios.py": "c21f12059ed80d04e17765a5ec706b6dc1f03d2cfda8be68f40395e915661da9",
+          "experiments/schema.py": "55648a0195c9d340960766471e4eb68fc25838aa796475d06003c364b452f335",
+          "testing_methods/common/classification.py": "502917fc4a0b811d630c4a08a65263352e6b95fe0c23bf24da21361b9dfbc4b4",
+          "testing_methods/common/gp_classifier.py": "22064358a60999f8fb94d796c42c94a13b1e5f05cfb4e9dd00327c9def0cce91",
+          "testing_methods/common/gp_laplace.py": "f45ee9f487df6e913e81b3325bc1866ea3be7086563c7b3594a6bd10d79d6456",
+          "testing_methods/common/response.py": "46627c6f4a854999613d8bfcc54a95c1f693ef0525b96dce06abaa632bcf727f",
+          "testing_methods/history_transfer/adaptation.py": "0158328f99cc4fbc8c26e479ce6d08b401c9fead6f57131c4067fea69745f7f2",
+          "testing_methods/history_transfer/inference.py": "da3118c4b4111c483958606ce5fbd939a54909be838313bfe114a974a6597a25",
+          "testing_methods/history_transfer/model.py": "6897bd29871bd9acd1b70df5913342cae0038ba2661aa39d6e0567bd32e03912",
+          "testing_methods/history_transfer/selection.py": "2d2888ff5d322c6143122920b6a6b6701b8fd486f3756315287226716d3c0ef0",
+          "testing_methods/history_transfer/shared_private.py": "8d1272572fbb705a32c4d039dc94ba99e6e55cb249996c7d0c5229c226dd769c"
+        },
+        "packages": {
+          "numpy": "2.2.6",
+          "scipy": "1.15.3",
+          "torch": "2.5.0+cu118",
+          "scikit-learn": "1.7.2"
+        }
+      },
+      "bank_snapshot": "195ed1ebf8419a8453d4d372648d432fa146e4a145799078d4c96c80c7606323"
+    },
+    "bank_contract": {
+      "public_ads": {
+        "sut_id": "social_attention_ddqn",
+        "upstream_revision": "84df15ea977271e6a4d015f10f9f355f7e866890",
+        "checkpoint_sha256": "a41576a069724b884ecd013bde5ddbde45bafed7e50ea285299d771c40126c11",
+        "timing": {
+          "simulation_frequency": 20,
+          "policy_frequency": 5
+        },
+        "dependencies": {
+          "highway-env": "1.9.1",
+          "torch": "2.5.0+cu118",
+          "numpy": "2.2.6"
+        },
+        "source_files": {
+          "controllers/highway/public_agents.py": "63359cb58811ab9feba221be3fc90195d8159486acb3ea19e68d3dc00e746eb9",
+          "controllers/highway/decision_interface.py": "32a1c818de393262546da45e4e4391a32f6cac64cfe5b8f7bb333743173fde81",
+          "controllers/highway/control.py": "1303652975cf7f6c819019daec862fa05caa694a709a613bc1d58c8c688469e2",
+          "simulator/highway/collision_env.py": "c819cce723c9a9a3568dc37b73c49720b3dcc29246a0a9e4ad7f00a195ac588a",
+          "simulator/highway/observation.py": "3a814eaee7e23efc8796ba3a00f81ca6cf9db2e948a4b581ca955f1764b98fae",
+          "simulator/highway/timing.py": "2d3574d2205e75be3e4428ed18c007ddaaba1da5cadb4ee5238ec464424dce7c",
+          "experiments/scenarios.py": "c21f12059ed80d04e17765a5ec706b6dc1f03d2cfda8be68f40395e915661da9",
+          "controllers/highway/adapted_agents.py": "9661f18c156553b3dd63698ab00922062f17037ca3a5f86ab9efd8c107d5dbeb",
+          "controllers/highway/learning.py": "872ab1ab7811832ddf958504191b68f54ab72edc8109737e0c9dfb6034ab0dbc"
+        },
+        "upstream_assets": {
+          "rl_agents.agents.common.models": "6f616f4bb2922e851070e69487fb93c4ce81a717a34f21b032927df58368b851",
+          "training.json": "9ae04c73f0742ba2aed0084b665f123e9a965b8bcc3c833a20858f4725378e82"
+        }
+      },
+      "acceptance_sha256": "20c54ed9070f81a28d172ec2fa8965292f10ba89d5696df3e9585263c6aa8cd0",
+      "scenario_kind": "side_encroachment",
+      "episode_duration_s": 10.0
+    },
+    "environment_seed": 81001,
+    "candidates": [
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000220",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": -4,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001754",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001353",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000303",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001781",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000500",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": 6,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000520",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001975",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000475",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001537",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000133",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000062",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000023",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000424",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": -1,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001858",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000095",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": -4,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000462",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000482",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000131",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000199",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001409",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": 6,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001034",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": 6,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001649",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001005",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000514",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001504",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "longitudinal_offset_m": 1,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001916",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000770",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000870",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000501",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000802",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000391",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000363",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001437",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "longitudinal_offset_m": -1,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001373",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001105",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000507",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": -1,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000417",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001668",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001075",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": -8,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001508",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": -7,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001229",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": 6,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001124",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": 1,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000405",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001913",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000098",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000708",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001013",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": -8,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000614",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001735",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": 1,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000031",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": -7,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001744",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": -1,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000222",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001625",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001183",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": -8,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000891",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000466",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000587",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000549",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001688",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001379",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": -7,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000884",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001503",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000352",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000944",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000166",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000743",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001962",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001766",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000689",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000566",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000860",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000224",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001617",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000197",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000983",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000690",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000335",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": -1,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001180",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001960",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000624",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000204",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000646",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000297",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001429",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001791",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": -8,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001886",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001160",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001442",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000278",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000384",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": -8,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000755",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": -7,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001655",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001691",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000317",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001972",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000323",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000502",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001007",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001204",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000334",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": -8,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001451",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001152",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001157",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001077",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000559",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000376",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001483",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001432",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001448",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000639",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "longitudinal_offset_m": 1,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000171",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000919",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "longitudinal_offset_m": -1,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001476",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": -8,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001562",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "longitudinal_offset_m": 1,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001627",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001274",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001577",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001290",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": -7,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000737",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": -4,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000547",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": -1,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001443",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000085",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000711",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000965",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001896",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000606",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": -8,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000878",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001251",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": -7,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001086",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000527",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001788",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": -7,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000850",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000881",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": 1,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001626",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": 1,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000768",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001143",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001977",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001040",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000617",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001354",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001001",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000123",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000427",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000457",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": -8,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001799",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000911",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001036",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000998",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000794",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001771",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": 1,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001687",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000661",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001640",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": -7,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001418",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001056",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001173",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": 6,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000964",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001523",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000650",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "longitudinal_offset_m": -1,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001035",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": -8,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000913",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000838",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001882",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": -1,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000103",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000753",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001893",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "longitudinal_offset_m": -4,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001534",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001671",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001509",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000866",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": -1,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000403",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001500",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000202",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000730",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000310",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000648",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001102",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000016",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000712",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000360",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000583",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000776",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000072",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000694",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001803",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000822",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001729",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001230",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001469",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000142",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": 6,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001542",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000282",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001496",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": 1,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000490",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000852",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001493",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": -4,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001324",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "longitudinal_offset_m": 1,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000214",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": 1,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001622",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": -7,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000812",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": -8,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000958",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000094",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001450",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000503",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000925",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001536",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001919",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": 1,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001348",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": -8,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001076",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "longitudinal_offset_m": -7,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001854",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001237",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001328",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": 1,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000858",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": 6,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001876",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001223",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001506",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001642",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000626",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": 6,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001855",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": 6,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000237",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001391",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000436",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001490",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001193",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000932",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001743",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001319",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000276",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001470",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000762",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": -7,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000381",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000010",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001321",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": -7,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000238",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000174",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001967",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001598",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001942",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "longitudinal_offset_m": 1,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001653",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001637",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000364",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "longitudinal_offset_m": 1,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001029",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000700",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": -1,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001044",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000719",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": -1,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000954",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000923",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001995",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": -7,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000799",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000001",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": -7,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001840",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000886",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001272",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": 6,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000213",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001478",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": -1,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000608",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000610",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001025",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000368",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000155",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000885",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001576",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": 6,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000496",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000157",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001905",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001445",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000000",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000868",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "longitudinal_offset_m": -8,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000099",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": -7,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001723",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001154",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001507",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "longitudinal_offset_m": 1,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001372",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001924",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000402",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "longitudinal_offset_m": -1,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001305",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": -7,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001831",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001343",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001329",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": 6,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001050",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001197",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001925",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": 1,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001573",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001702",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001775",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001937",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": -8,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001998",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001566",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000007",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001020",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": -8,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000135",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000548",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": -8,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001826",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001558",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000250",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001795",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": 1,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001612",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000196",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000957",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": -1,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001844",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001884",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001488",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000242",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001292",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001010",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000710",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001842",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000705",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001957",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "longitudinal_offset_m": 6,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000217",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000918",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001087",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001909",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000295",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": 6,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001526",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001267",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001943",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000718",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000950",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000764",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000887",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000406",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000284",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001955",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": -1,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001769",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001572",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001620",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001254",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001908",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000676",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": -1,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001712",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000553",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001342",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": 6,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000930",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000771",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001015",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000807",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001325",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": 1,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000044",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": -8,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000066",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001014",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000110",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000861",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001505",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000981",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001543",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001484",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001582",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "longitudinal_offset_m": 1,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001721",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": 6,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001136",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000980",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001122",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001095",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": -1,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000928",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000351",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": -7,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000477",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001918",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000442",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000739",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": 1,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000785",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001578",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001074",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001515",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001867",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": 2,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001603",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000835",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000422",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000545",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "longitudinal_offset_m": -1,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001786",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": -8,
+          "relative_speed_mps": 3,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000469",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000797",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "longitudinal_offset_m": -8,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001062",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "longitudinal_offset_m": -1,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000304",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": 2,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000173",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000470",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": 6,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001414",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": -4,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000153",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": -8,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000596",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "longitudinal_offset_m": 0,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001555",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001370",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000350",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001038",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "longitudinal_offset_m": -7,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001000",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "longitudinal_offset_m": -7,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001522",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": 6,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001421",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": -2,
+          "relative_speed_mps": 5,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000622",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": -5,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000492",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "longitudinal_offset_m": -4,
+          "relative_speed_mps": -1,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001618",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "longitudinal_offset_m": 4,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001169",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": 4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001027",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "longitudinal_offset_m": 6,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001265",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001658",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "longitudinal_offset_m": 5,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000828",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": -2,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001538",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "longitudinal_offset_m": 8,
+          "relative_speed_mps": -4,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000286",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "longitudinal_offset_m": -3,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000345",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": 7,
+          "relative_speed_mps": 0,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:001352",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "longitudinal_offset_m": 1,
+          "relative_speed_mps": -3,
+          "lateral_duration_s": 2
+        },
+        "categories": {
+          "side": "right"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000249",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "longitudinal_offset_m": 3,
+          "relative_speed_mps": -6,
+          "lateral_duration_s": 1
+        },
+        "categories": {
+          "side": "left"
+        }
+      },
+      {
+        "scenario_id": "side_encroachment:integer:target:61001:000419",
+        "kind": "side_encroachment",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "longitudinal_offset_m": -6,
+          "relative_speed_mps": -5,
+          "lateral_duration_s": 3
+        },
+        "categories": {
+          "side": "left"
+        }
+      }
+    ],
+    "budget": 200,
+    "initial_count": 20,
+    "initial_indices": [
+      137,
+      367,
+      164,
+      324,
+      313,
+      274,
+      365,
+      3,
+      304,
+      82,
+      298,
+      178,
+      288,
+      47,
+      139,
+      161,
+      143,
+      316,
+      331,
+      61
+    ],
+    "seed": 11,
+    "metric_contract": "candidate-id-and-normalized-parameter-distance",
+    "execution_contract": {
+      "source_sha256": "1674c7608c17ecb685137166881480ddc236c7b1cfd596c3abc38de66c7903f1",
+      "limits": {
+        "wall_s": 7200,
+        "child_memory_bytes": 8589934592
+      },
+      "resources_scope": "Selector wall includes query waits; per-query adaptation/selection costs are saved separately"
+    },
+    "evaluate_complete_bank": true,
+    "target_model_version": "a52da59e45743385f7d59d4826251b3766fc79db896e27e58780d06c2d87a9e1",
+    "encoder_version": "63b0cc90b1ba113a8cbabfc8eb07905d9219ee0f27a0febdc06ff9e5bf2d73ad",
+    "source_snapshot": {
+      "scenario": "side_encroachment",
+      "parameter_definition": null,
+      "archives": {
+        "history_idm_mobil": "b014663783e181884ce66ee4c2421368d46b4288ccdd0d106b11b4cf0624188b",
+        "history_fvdm_lane": "c788815fa4f0a0ab2d7d60cd82257389ab24ee3256e6393d89d6375566ad57fb",
+        "history_linear_mpc": "60e37b6d65313e48498f7e4a1e718a7d5ff769538c16289adcc56894a500bae1",
+        "history_nonlinear_trajectory": "1bd9bb2c7f792292b62ed0aca26b3d6b2f1593d9c6664bf50f6c656b50764b26",
+        "history_uct": "bfe4dd665276f7ac9f84276949ae404266433aa43e5aa7fcbf532c485100f5e0",
+        "history_beam": "bf89afe74b19dd8d54c5307a367177b61fe1e1d92c3961eb78f018d289cfac8a",
+        "history_ppo": "bd5739071eed7f1c3eee98dabec507b8772e7a2cab7f798175b8cdd6ff612151",
+        "history_dqn_native": "0520c50b86c4e36c381a6dab447934e5aa0241e22f9da1c6d62f74cf31221493",
+        "paid_continuous_sac": "9a8c907de02c8332eaab2959a7cb5226feae3db04ce1cbe2a29bf174f514aee7",
+        "paid_decision_transformer": "2c3352bb15d703172160b325644239bc3e5ca91e85e1bc26356a112c05a0c7bd"
+      },
+      "rss_contract": {
+        "measure": "ego-normalized-rss-distance-margin",
+        "parameters": {
+          "ego_response_s": 1.0,
+          "other_response_s": 2.0,
+          "acceleration_mps2": 3.5,
+          "braking_min_mps2": 4.0,
+          "braking_max_mps2": 8.0,
+          "lateral_acceleration_mps2": 0.2,
+          "lateral_braking_mps2": 0.8,
+          "lateral_buffer_m": 0.1
+        },
+        "actor_scope": "ego-versus-each-other-object; exclude NPC-NPC pairs",
+        "geometry": "road-axis enclosing body projections",
+        "normalization": "directional centre separation / required centre separation - 1",
+        "aggregation": "max over directions, min over ego-object pairs and recorded times",
+        "orientation": "larger margin means safer; risk is negative margin",
+        "response_assumption": "Intel fixed roles: evaluated ADS 1 s; every other object 2 s",
+        "lateral_stopping": "only inward velocity after response; original paper buffer floor"
+      },
+      "weighting": {
+        "paid_continuous_sac": {
+          "weights": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.570344335527448,
+            0.5611867877484411,
+            0.5492139805601552,
+            0.5524918329663931,
+            0.5497430929190068,
+            0.5603317364443118,
+            0.545742571250918,
+            0.5404395956035661,
+            0.541574898926585,
+            0.5364220444576029,
+            0.5424012567071274,
+            0.5375783893457331,
+            0.5329835501675371,
+            0.5299832321986384,
+            0.5308223237683525,
+            0.5417949480237153,
+            0.5394064663961176,
+            0.5405307967416347,
+            0.5393742614484485,
+            0.5620056765482913,
+            0.5616637766736182,
+            0.5591789910439068,
+            0.5576167068410832,
+            0.552501725213855,
+            0.5523087421132149,
+            0.5467090358425664,
+            0.5528817520097127,
+            0.5580721614772246,
+            0.5540095516680686,
+            0.5574773240951898,
+            0.5620821629539057,
+            0.555862452200525,
+            0.5607327816007075,
+            0.5616488360991609,
+            0.5583232423322084,
+            0.5699921463952329,
+            0.5688771613713027,
+            0.5574999361308037,
+            0.5617322393966617,
+            0.5617375763229249,
+            0.5646336463971746,
+            0.5484171407780714,
+            0.5476956413506423,
+            0.5448669116178931,
+            0.545107422679913,
+            0.5564821785042336,
+            0.5490441731377795,
+            0.5403881989291346,
+            0.5421999551466563,
+            0.5456332703381652,
+            0.5610959070754586,
+            0.5646058056895671,
+            0.5415768954196505,
+            0.5463562760287013,
+            0.5444185074491541,
+            0.5391697803197618,
+            0.5445116133720167,
+            0.5465116961949585,
+            0.5401213904066005,
+            0.5428065563027558,
+            0.5416212256280262,
+            0.541249997878282,
+            0.5400993156481058,
+            0.5419848853279808,
+            0.5521309931459817,
+            0.5484972610521397,
+            0.543447412846918,
+            0.5448322270773501,
+            0.5517858536990653,
+            0.5518623773981671,
+            0.5532606382583944,
+            0.5484556934379916,
+            0.545923749085751,
+            0.547921978015413,
+            0.5515342164836919,
+            0.549640624748503,
+            0.5610485061793823,
+            0.5395378264026849,
+            0.5339049734997335,
+            0.5486821144626219,
+            0.5429275447652073,
+            0.5417757444495768,
+            0.5481491567916479,
+            0.5464324514114526,
+            0.5386103203937342,
+            0.5620833357480025,
+            0.5543001851438217,
+            0.5573480939504809,
+            0.5629150413722358,
+            0.5620259466960026,
+            0.5635417586705683,
+            0.5766007963688083,
+            0.5702733879976576,
+            0.5833195375526011,
+            0.5809864445407036,
+            0.5786691390656962,
+            0.5786921320549878,
+            0.5889400597554559,
+            0.5871793449605296,
+            0.5884785568421854,
+            0.5824609107867472,
+            0.5816911816154252,
+            0.5872449028936046,
+            0.5792448756316636,
+            0.5909918439870432,
+            0.5890871916334357,
+            0.6019273744515357,
+            0.6103721826664024,
+            0.5852193984528156,
+            0.5699876486942954,
+            0.5689952813765854,
+            0.5678090205027391,
+            0.5686548609125858,
+            0.558610709285924,
+            0.5617930383251843,
+            0.5646316829237177,
+            0.5605953036623424,
+            0.5647451619805892,
+            0.5657992850147808,
+            0.5612937456540261,
+            0.5678896824772752,
+            0.6005244260647037,
+            0.6010713196565198,
+            0.6011317549237589,
+            0.6089144004152134,
+            0.6082185085101071,
+            0.6019204083700121,
+            0.5986312052197212,
+            0.5987932784306125,
+            0.5989754520448202,
+            0.6025430770091205,
+            0.5964793151441898,
+            0.6014819057561946,
+            0.593594123796894,
+            0.5877606702470428,
+            0.5816420163960795,
+            0.5920563248403421,
+            0.590267269329731,
+            0.5928814992205407,
+            0.5941539701960156,
+            0.5925795399624232,
+            0.5948337815343957,
+            0.6022009544671565,
+            0.6117048820313962,
+            0.615054614203566,
+            0.6175165484502088,
+            0.6208731913079778,
+            0.6159678094238623,
+            0.6124455695702608,
+            0.635063512451728,
+            0.6306570568919552,
+            0.6441845590436922,
+            0.635582184902576,
+            0.6396967841477148,
+            0.648147033247985,
+            0.6581249778570988,
+            0.6651841850372434,
+            0.6683713283738274,
+            0.6635222885695001,
+            0.6525192825188917,
+            0.649290559077876,
+            0.6579559044956871,
+            0.6651104762413913,
+            0.6494219071552957,
+            0.6311324120416331,
+            0.6555317804581049,
+            0.6503880728731908,
+            0.6299726217892054,
+            0.6467106031579463,
+            0.6692342680984624,
+            0.6714072305429996,
+            0.6681734085775021,
+            0.6620981696700154,
+            0.6530101199518284,
+            0.6845357620214751,
+            0.6942469352138133,
+            0.6898173831709719,
+            0.6804575632070795,
+            0.6962539707770383,
+            0.7002949330531664
+          ],
+          "collision_anchor": 0.0
+        },
+        "paid_decision_transformer": {
+          "weights": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.5473938061159145,
+            0.5406584897412329,
+            0.5328309245937972,
+            0.534071943147219,
+            0.528728079434403,
+            0.5242838829235708,
+            0.5343886778796836,
+            0.5222848898539346,
+            0.5177850026882992,
+            0.5166432161848021,
+            0.5181385110923719,
+            0.5160853433810788,
+            0.5241787288122941,
+            0.5150602566059034,
+            0.5163666307179147,
+            0.5200993338799248,
+            0.5224530766272808,
+            0.5247821330912338,
+            0.5291026233248034,
+            0.5235181902928446,
+            0.5240916850690065,
+            0.5299853811995435,
+            0.5277337515366554,
+            0.5268974836046703,
+            0.5273215452499359,
+            0.5265982947958857,
+            0.5368209533984982,
+            0.53344236407918,
+            0.5320582348868277,
+            0.5303385928956137,
+            0.5372181674094888,
+            0.5336698574566292,
+            0.5315283191016745,
+            0.5300269057826107,
+            0.5340265164164995,
+            0.533957259459112,
+            0.5324128875702371,
+            0.5346876630361447,
+            0.5284640073761343,
+            0.5284465222896095,
+            0.5272804685598528,
+            0.5296933188411745,
+            0.5295374500770282,
+            0.5395576137641954,
+            0.5308921195646081,
+            0.5323738509349163,
+            0.5304413212836452,
+            0.5286193388892959,
+            0.5272274617487415,
+            0.5291521811733608,
+            0.5281453837224649,
+            0.5285058768467653,
+            0.524376136303109,
+            0.5248377490535037,
+            0.5277798245486991,
+            0.5263959457792307,
+            0.526224433170334,
+            0.528112398197754,
+            0.5286376511058285,
+            0.5277948247120152,
+            0.5277498993712584,
+            0.5307607583291105,
+            0.5608613118312116,
+            0.5574899438430314,
+            0.5520588887987384,
+            0.5504538841257421,
+            0.5533722972427644,
+            0.5521572262376725,
+            0.5457612204754464,
+            0.5459256222091791,
+            0.5447539351613016,
+            0.5444101612287302,
+            0.5447703855689662,
+            0.546744545204065,
+            0.5461673482011941,
+            0.5445846040422364,
+            0.5434675606443145,
+            0.5419025256868123,
+            0.5435337453504354,
+            0.5399802983118926,
+            0.5451960663131117,
+            0.5565243675829555,
+            0.5511889097021166,
+            0.5554862883881273,
+            0.5544445226015049,
+            0.5488712196733576,
+            0.5479504974990886,
+            0.5501438702381681,
+            0.5457274340296722,
+            0.5466132367736729,
+            0.5489198024839096,
+            0.5458278161167364,
+            0.5431524224768245,
+            0.5454397542299615,
+            0.5476255162098956,
+            0.5410646565484475,
+            0.537936971404614,
+            0.541644253557733,
+            0.5467076910293645,
+            0.5505127705398639,
+            0.5552642314603895,
+            0.5549511826116287,
+            0.5563200997979474,
+            0.5503279095734104,
+            0.5510080972961224,
+            0.5485052393721029,
+            0.5445051276992858,
+            0.5535283813302336,
+            0.5522673373457956,
+            0.5464028163724265,
+            0.5400777841480452,
+            0.540533607018245,
+            0.5366644345579032,
+            0.5398974348788897,
+            0.5444093846288547,
+            0.5534598655632673,
+            0.5485815150785516,
+            0.5526817360444659,
+            0.56042337931934,
+            0.5713679419158193,
+            0.5740013353166684,
+            0.5749033443119091,
+            0.5709993235436516,
+            0.5739603079270236,
+            0.5835637503198089,
+            0.581467549990551,
+            0.5830179669550859,
+            0.5825033447409368,
+            0.573691268872318,
+            0.5803233747687804,
+            0.5880898289981696,
+            0.5908974594635934,
+            0.5857744630095849,
+            0.5967992323441682,
+            0.5970029701922974,
+            0.5958686436070918,
+            0.6023830416665172,
+            0.6011993301446419,
+            0.5970818278331886,
+            0.5935755220742883,
+            0.5920205091255465,
+            0.5867527524667419,
+            0.5944701703505663,
+            0.5947928227449307,
+            0.5930612110001648,
+            0.5983421526489399,
+            0.5911375160789255,
+            0.5973233981478195,
+            0.6014060329800907,
+            0.5994054341713367,
+            0.592183826343008,
+            0.5977364892800993,
+            0.5932703659870707,
+            0.6092787752613649,
+            0.5906222612630904,
+            0.5872127874976233,
+            0.6177889585426859,
+            0.6192445881793487,
+            0.6133970193067273,
+            0.6245406160224573,
+            0.6403323366837106,
+            0.6365658947945153,
+            0.6335791960751449,
+            0.6290210915162704,
+            0.6477004460085032,
+            0.6593943264953336,
+            0.6507042472817027,
+            0.6799436350920637,
+            0.63240354079772,
+            0.7136383392760806,
+            0.7009458821440738,
+            0.7362647874127569,
+            0.7279202175366215,
+            0.6602522158802108,
+            0.6302365312421409,
+            0.6145588076977315,
+            0.596554182005491,
+            0.6400972111383968,
+            0.6327637354332902,
+            0.6489464010205382
+          ],
+          "collision_anchor": 0.0
+        }
+      }
+    },
+    "feedback_mode": "joint",
+    "prior_mode": "sources",
+    "historical_rss": true,
+    "update_source_weights": true,
+    "feedback_contract": "paid-collision-rss-actual-trajectory",
+    "batch_size": 128,
+    "device": "cpu",
+    "prediction_snapshot_counts": [
+      0,
+      20,
+      50,
+      100,
+      200
+    ],
+    "native_feedback": true,
+    "online_settings": {
+      "raw": {
+        "steps": 10,
+        "learning_rate": 0.01,
+        "parameters": [
+          "mean",
+          "margin_mean",
+          "log_lengthscale",
+          "log_scale",
+          "log_margin_scale",
+          "raw_correlation"
+        ]
+      },
+      "learned": {
+        "steps": 10,
+        "learning_rate": 0.003,
+        "parameters": [
+          "mean",
+          "margin_mean",
+          "log_lengthscale",
+          "log_scale",
+          "log_margin_scale",
+          "raw_correlation"
+        ]
+      },
+      "raw_initial_mean": -1.4
+    },
+    "lifelong_configuration": "lifelong_full",
+    "lifelong_selector_contract": {
+      "method": "full",
+      "source_files": {
+        "experiments/executions.py": "825cab89876b4f3556cca77c5eec9979aac65305fa81593f3dc9fd627199467a",
+        "experiments/history.py": "37c58025520ac8370820c9618981c7834730931de43e3cff38bfdb980a8682fa",
+        "experiments/history_transfer_experiment.py": "55799f05c3891389e67e046dfa629b68b4923f128c9cd5c433beda2b507a3758",
+        "experiments/method_contracts.py": "5df79936e102aeaf5569672c192f111209c433d8d2827c5d240074fd0c8b8091",
+        "experiments/parallel.py": "713fd89948483c5fcef06ef28fef59aa04e0ec46c60773910b253e5b4a5f88d5",
+        "experiments/query.py": "fd9c7024dc29f515be1b5bb702048499a92fdc5535f8cf242a218cb6e4de5b8c",
+        "experiments/resume.py": "3a2f2cab29af9ad2f5024c93011b79dbb61cdef421350aa7d29e1705305b3ded",
+        "experiments/rss.py": "f7fbd90f94e5de5da99a1d93c8728013be07491fe6e4f12569b32869a440afe0",
+        "experiments/scenarios.py": "c21f12059ed80d04e17765a5ec706b6dc1f03d2cfda8be68f40395e915661da9",
+        "experiments/schema.py": "55648a0195c9d340960766471e4eb68fc25838aa796475d06003c364b452f335",
+        "testing_methods/common/classification.py": "502917fc4a0b811d630c4a08a65263352e6b95fe0c23bf24da21361b9dfbc4b4",
+        "testing_methods/common/gp_classifier.py": "22064358a60999f8fb94d796c42c94a13b1e5f05cfb4e9dd00327c9def0cce91",
+        "testing_methods/common/gp_laplace.py": "f45ee9f487df6e913e81b3325bc1866ea3be7086563c7b3594a6bd10d79d6456",
+        "testing_methods/common/response.py": "46627c6f4a854999613d8bfcc54a95c1f693ef0525b96dce06abaa632bcf727f",
+        "testing_methods/history_transfer/adaptation.py": "0158328f99cc4fbc8c26e479ce6d08b401c9fead6f57131c4067fea69745f7f2",
+        "testing_methods/history_transfer/inference.py": "da3118c4b4111c483958606ce5fbd939a54909be838313bfe114a974a6597a25",
+        "testing_methods/history_transfer/model.py": "6897bd29871bd9acd1b70df5913342cae0038ba2661aa39d6e0567bd32e03912",
+        "testing_methods/history_transfer/selection.py": "2d2888ff5d322c6143122920b6a6b6701b8fd486f3756315287226716d3c0ef0",
+        "testing_methods/history_transfer/shared_private.py": "8d1272572fbb705a32c4d039dc94ba99e6e55cb249996c7d0c5229c226dd769c",
+        "experiments/budget/protocol.py": "ba57457fb3462405819c33f699259c41498b932c3c99ffc2892c469b7b82fd34",
+        "experiments/budget/execution.py": "11267ed84523c8edf417f21e16d949120f534cb0b926d1d5c88852a968229ec9",
+        "experiments/budget/selectors.py": "d1c351775c33ae4d8bddf5530786d95d011b1da1669dde3f97363394384fb5d5"
+      },
+      "packages": {
+        "numpy": "2.2.6",
+        "scipy": "1.15.3",
+        "torch": "2.5.0+cu118",
+        "scikit-learn": "1.7.2"
+      },
+      "extensions": {
+        "experiments/lifelong_transfer.py": "a3efd5adc93ed12609fa9dbdf9d503e538a3cf69c07d5d92ce8681b03f224f8f",
+        "testing_methods/history_transfer/lifelong_reliability.py": "1402baf839699996ea4d623762820cf9c807fdffbe672b7b39a290a94fdcbe83",
+        "testing_methods/history_transfer/lifelong_selection.py": "cd921d6c4f2f871b49a88125ec04295d55d0eb559dee8a0cdf67065a8b34312f"
+      }
+    }
+  },
+  "scope": "lifelong_transfer"
+}

@@ -1,0 +1,5760 @@
+{
+  "key": [
+    "budget",
+    "target_beam",
+    "car_following_braking_onset",
+    11,
+    "lifelong_full"
+  ],
+  "specification": {
+    "task_snapshot": {
+      "sut_id": "target_beam",
+      "scenario": "car_following_braking_onset",
+      "method": "full",
+      "method_contract": {
+        "method": "full",
+        "source_files": {
+          "experiments/executions.py": "825cab89876b4f3556cca77c5eec9979aac65305fa81593f3dc9fd627199467a",
+          "experiments/history.py": "37c58025520ac8370820c9618981c7834730931de43e3cff38bfdb980a8682fa",
+          "experiments/history_transfer_experiment.py": "55799f05c3891389e67e046dfa629b68b4923f128c9cd5c433beda2b507a3758",
+          "experiments/method_contracts.py": "5df79936e102aeaf5569672c192f111209c433d8d2827c5d240074fd0c8b8091",
+          "experiments/parallel.py": "713fd89948483c5fcef06ef28fef59aa04e0ec46c60773910b253e5b4a5f88d5",
+          "experiments/query.py": "fd9c7024dc29f515be1b5bb702048499a92fdc5535f8cf242a218cb6e4de5b8c",
+          "experiments/resume.py": "3a2f2cab29af9ad2f5024c93011b79dbb61cdef421350aa7d29e1705305b3ded",
+          "experiments/rss.py": "f7fbd90f94e5de5da99a1d93c8728013be07491fe6e4f12569b32869a440afe0",
+          "experiments/scenarios.py": "c21f12059ed80d04e17765a5ec706b6dc1f03d2cfda8be68f40395e915661da9",
+          "experiments/schema.py": "55648a0195c9d340960766471e4eb68fc25838aa796475d06003c364b452f335",
+          "testing_methods/common/classification.py": "502917fc4a0b811d630c4a08a65263352e6b95fe0c23bf24da21361b9dfbc4b4",
+          "testing_methods/common/gp_classifier.py": "22064358a60999f8fb94d796c42c94a13b1e5f05cfb4e9dd00327c9def0cce91",
+          "testing_methods/common/gp_laplace.py": "f45ee9f487df6e913e81b3325bc1866ea3be7086563c7b3594a6bd10d79d6456",
+          "testing_methods/common/response.py": "46627c6f4a854999613d8bfcc54a95c1f693ef0525b96dce06abaa632bcf727f",
+          "testing_methods/history_transfer/adaptation.py": "0158328f99cc4fbc8c26e479ce6d08b401c9fead6f57131c4067fea69745f7f2",
+          "testing_methods/history_transfer/inference.py": "da3118c4b4111c483958606ce5fbd939a54909be838313bfe114a974a6597a25",
+          "testing_methods/history_transfer/model.py": "6897bd29871bd9acd1b70df5913342cae0038ba2661aa39d6e0567bd32e03912",
+          "testing_methods/history_transfer/selection.py": "2d2888ff5d322c6143122920b6a6b6701b8fd486f3756315287226716d3c0ef0",
+          "testing_methods/history_transfer/shared_private.py": "8d1272572fbb705a32c4d039dc94ba99e6e55cb249996c7d0c5229c226dd769c"
+        },
+        "packages": {
+          "numpy": "2.2.6",
+          "scipy": "1.15.3",
+          "torch": "2.5.0+cu118",
+          "scikit-learn": "1.7.2"
+        }
+      },
+      "bank_snapshot": "3e8d208315e255ebd02a0cbd0f2c6496b3572d3d2823be9083995bff9c976b57"
+    },
+    "bank_contract": {
+      "runtime_contract": {
+        "implementation_version": "ads-native-highway-v2",
+        "sut_id": "target_beam",
+        "parameters": {
+          "horizon_steps": 6,
+          "beam_width": 14,
+          "desired_speed_mps": 31
+        },
+        "highway_env": "1.9.1",
+        "timing": {
+          "simulation_frequency": 20,
+          "policy_frequency": 5
+        },
+        "source_files": {
+          "simulator/highway/collision_env.py": "c819cce723c9a9a3568dc37b73c49720b3dcc29246a0a9e4ad7f00a195ac588a",
+          "simulator/highway/timing.py": "2d3574d2205e75be3e4428ed18c007ddaaba1da5cadb4ee5238ec464424dce7c",
+          "simulator/highway/observation.py": "3a814eaee7e23efc8796ba3a00f81ca6cf9db2e948a4b581ca955f1764b98fae",
+          "controllers/highway/control.py": "1303652975cf7f6c819019daec862fa05caa694a709a613bc1d58c8c688469e2",
+          "controllers/highway/decision_interface.py": "32a1c818de393262546da45e4e4391a32f6cac64cfe5b8f7bb333743173fde81",
+          "controllers/highway/factory.py": "cc322fd8342dc63463d5156863aa552c9c0988fcee218a39d89575195f115a35",
+          "controllers/highway/contracts.py": "33a8e46dc6b93898963d7e58910901640a1d7a549b19dac9115f1e164709adcb",
+          "experiments/scenarios.py": "c21f12059ed80d04e17765a5ec706b6dc1f03d2cfda8be68f40395e915661da9",
+          "controllers/highway/search.py": "50bee1c713cd5e853003173663054cf9197c9d17619e7bdb78bbf5ffab7ab192",
+          "controllers/highway/planning.py": "e1498bfd162273d6b5df2ca7646d762f61d14ab4cc3f66cd9c569705134ebb3a"
+        }
+      },
+      "source_files": {
+        "simulator/highway/collision_env.py": "c819cce723c9a9a3568dc37b73c49720b3dcc29246a0a9e4ad7f00a195ac588a",
+        "simulator/highway/observation.py": "3a814eaee7e23efc8796ba3a00f81ca6cf9db2e948a4b581ca955f1764b98fae",
+        "controllers/highway/control.py": "1303652975cf7f6c819019daec862fa05caa694a709a613bc1d58c8c688469e2",
+        "controllers/highway/factory.py": "cc322fd8342dc63463d5156863aa552c9c0988fcee218a39d89575195f115a35",
+        "controllers/highway/decision_interface.py": "32a1c818de393262546da45e4e4391a32f6cac64cfe5b8f7bb333743173fde81",
+        "controllers/highway/search.py": "50bee1c713cd5e853003173663054cf9197c9d17619e7bdb78bbf5ffab7ab192",
+        "controllers/highway/planning.py": "e1498bfd162273d6b5df2ca7646d762f61d14ab4cc3f66cd9c569705134ebb3a",
+        "simulator/highway/timing.py": "2d3574d2205e75be3e4428ed18c007ddaaba1da5cadb4ee5238ec464424dce7c"
+      },
+      "object": {
+        "sut_id": "target_beam",
+        "family": "search",
+        "lineage": "beam",
+        "version": "registered-native",
+        "role": "independent",
+        "parameters": {
+          "horizon_steps": 6,
+          "beam_width": 14,
+          "desired_speed_mps": 31
+        },
+        "training_run": null,
+        "training_seed": null,
+        "reference_id": "history_beam",
+        "supported_scenarios": [
+          "car_following_braking_onset",
+          "cut_in_onset",
+          "cut_out_rear_gap",
+          "side_encroachment"
+        ]
+      },
+      "episode_duration_s": 14.0,
+      "highway_env": "1.9.1",
+      "numpy": "2.2.6"
+    },
+    "environment_seed": 81001,
+    "candidates": [
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001293",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 12,
+          "gap_m": 55,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001055",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 0,
+          "gap_m": 25,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000430",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 7,
+          "gap_m": 30,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000632",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 2,
+          "gap_m": 24,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000980",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 0,
+          "gap_m": 34,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001877",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 2,
+          "gap_m": 15,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000110",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 0,
+          "gap_m": 31,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001899",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 5,
+          "gap_m": 49,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000160",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 12,
+          "gap_m": 50,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001468",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 12,
+          "gap_m": 28,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001883",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 7,
+          "gap_m": 12,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000213",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 0,
+          "gap_m": 36,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001531",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 11,
+          "gap_m": 14,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000098",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 12,
+          "gap_m": 31,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000504",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 8,
+          "gap_m": 31,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001897",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 2,
+          "gap_m": 28,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001973",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 10,
+          "gap_m": 48,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001057",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 6,
+          "gap_m": 36,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001483",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 4,
+          "gap_m": 18,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000945",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 5,
+          "gap_m": 41,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001914",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 0,
+          "gap_m": 25,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000916",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 9,
+          "gap_m": 54,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001559",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 10,
+          "gap_m": 60,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000269",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 6,
+          "gap_m": 58,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001220",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 11,
+          "gap_m": 45,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000839",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 6,
+          "gap_m": 30,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000978",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 10,
+          "gap_m": 28,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001731",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 4,
+          "gap_m": 29,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000314",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 10,
+          "gap_m": 22,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000563",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 9,
+          "gap_m": 32,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001045",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 9,
+          "gap_m": 54,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000782",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 8,
+          "gap_m": 16,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000973",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 10,
+          "gap_m": 15,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001542",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 3,
+          "gap_m": 20,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000268",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 9,
+          "gap_m": 38,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000120",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 1,
+          "gap_m": 19,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001637",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 7,
+          "gap_m": 26,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001016",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 12,
+          "gap_m": 15,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000507",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 9,
+          "gap_m": 35,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000703",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 10,
+          "gap_m": 56,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001384",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 7,
+          "gap_m": 26,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000998",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 1,
+          "gap_m": 33,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000437",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 11,
+          "gap_m": 15,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001516",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 9,
+          "gap_m": 38,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000229",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 12,
+          "gap_m": 48,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001781",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 10,
+          "gap_m": 19,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000711",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 7,
+          "gap_m": 12,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000137",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 12,
+          "gap_m": 13,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001863",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 10,
+          "gap_m": 51,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000514",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 6,
+          "gap_m": 50,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001737",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 9,
+          "gap_m": 57,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000953",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 8,
+          "gap_m": 51,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000741",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 2,
+          "gap_m": 36,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001714",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 0,
+          "gap_m": 13,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000352",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 2,
+          "gap_m": 37,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001154",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 9,
+          "gap_m": 30,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000819",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 3,
+          "gap_m": 54,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001585",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 1,
+          "gap_m": 32,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001988",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 0,
+          "gap_m": 23,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000773",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 6,
+          "gap_m": 58,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000875",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 4,
+          "gap_m": 37,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000628",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 12,
+          "gap_m": 45,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001551",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 10,
+          "gap_m": 49,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001675",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 8,
+          "gap_m": 37,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000085",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 3,
+          "gap_m": 27,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000877",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 11,
+          "gap_m": 43,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000224",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 12,
+          "gap_m": 23,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001660",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 7,
+          "gap_m": 20,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000010",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 12,
+          "gap_m": 25,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000236",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 12,
+          "gap_m": 35,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000493",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 7,
+          "gap_m": 31,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000732",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 11,
+          "gap_m": 27,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000912",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 0,
+          "gap_m": 49,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000993",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 7,
+          "gap_m": 28,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001283",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 2,
+          "gap_m": 29,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000778",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 11,
+          "gap_m": 36,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000180",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 3,
+          "gap_m": 47,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001337",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 8,
+          "gap_m": 32,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000511",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 0,
+          "gap_m": 33,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000492",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 5,
+          "gap_m": 17,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001928",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 9,
+          "gap_m": 43,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000278",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 10,
+          "gap_m": 50,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001233",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 12,
+          "gap_m": 35,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000772",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 0,
+          "gap_m": 60,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001771",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 11,
+          "gap_m": 58,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001704",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 12,
+          "gap_m": 16,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001238",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 6,
+          "gap_m": 44,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000143",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 11,
+          "gap_m": 56,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000503",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 4,
+          "gap_m": 60,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001815",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 3,
+          "gap_m": 50,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001851",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 9,
+          "gap_m": 14,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001724",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 8,
+          "gap_m": 25,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001335",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 11,
+          "gap_m": 34,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001252",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 12,
+          "gap_m": 33,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000992",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 7,
+          "gap_m": 32,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001567",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 2,
+          "gap_m": 35,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001363",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 5,
+          "gap_m": 39,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001006",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 0,
+          "gap_m": 35,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001524",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 12,
+          "gap_m": 56,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001459",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 6,
+          "gap_m": 22,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000470",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 2,
+          "gap_m": 12,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000613",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 1,
+          "gap_m": 26,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001556",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 12,
+          "gap_m": 33,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000930",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 9,
+          "gap_m": 41,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001451",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 0,
+          "gap_m": 27,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000729",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 11,
+          "gap_m": 60,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001672",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 5,
+          "gap_m": 60,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001798",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 7,
+          "gap_m": 36,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000095",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 4,
+          "gap_m": 56,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000737",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 6,
+          "gap_m": 30,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001288",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 1,
+          "gap_m": 46,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000769",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 7,
+          "gap_m": 23,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001352",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 9,
+          "gap_m": 39,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001365",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 7,
+          "gap_m": 46,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001743",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 5,
+          "gap_m": 37,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001038",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 3,
+          "gap_m": 14,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001776",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 12,
+          "gap_m": 18,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000612",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 9,
+          "gap_m": 45,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001958",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 12,
+          "gap_m": 34,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000705",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 2,
+          "gap_m": 58,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001574",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 0,
+          "gap_m": 19,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001254",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 9,
+          "gap_m": 27,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001161",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 1,
+          "gap_m": 27,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001193",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 4,
+          "gap_m": 13,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001854",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 0,
+          "gap_m": 32,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001014",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 2,
+          "gap_m": 41,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000908",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 10,
+          "gap_m": 44,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001313",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 5,
+          "gap_m": 38,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001763",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 4,
+          "gap_m": 18,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000125",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 7,
+          "gap_m": 18,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001862",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 1,
+          "gap_m": 33,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000194",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 7,
+          "gap_m": 39,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000050",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 0,
+          "gap_m": 25,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001319",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 0,
+          "gap_m": 49,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000740",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 7,
+          "gap_m": 47,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001610",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 8,
+          "gap_m": 59,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001753",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 4,
+          "gap_m": 25,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000220",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 10,
+          "gap_m": 53,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000096",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 0,
+          "gap_m": 48,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000691",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 6,
+          "gap_m": 27,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000289",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 11,
+          "gap_m": 37,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001797",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 10,
+          "gap_m": 58,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001446",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 4,
+          "gap_m": 12,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000621",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 11,
+          "gap_m": 37,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001056",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 4,
+          "gap_m": 47,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001340",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 2,
+          "gap_m": 43,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000459",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 3,
+          "gap_m": 40,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001740",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 6,
+          "gap_m": 23,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001527",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 3,
+          "gap_m": 38,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001773",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 3,
+          "gap_m": 25,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000300",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 10,
+          "gap_m": 20,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000109",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 0,
+          "gap_m": 58,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001752",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 6,
+          "gap_m": 29,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000568",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 5,
+          "gap_m": 45,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000755",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 11,
+          "gap_m": 50,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001902",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 5,
+          "gap_m": 12,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001249",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 1,
+          "gap_m": 36,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000455",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 5,
+          "gap_m": 29,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001876",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 5,
+          "gap_m": 27,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001719",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 1,
+          "gap_m": 51,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000735",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 11,
+          "gap_m": 36,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000569",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 4,
+          "gap_m": 52,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000811",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 8,
+          "gap_m": 38,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001941",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 3,
+          "gap_m": 20,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001580",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 3,
+          "gap_m": 31,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000710",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 0,
+          "gap_m": 48,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001412",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 3,
+          "gap_m": 22,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001012",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 12,
+          "gap_m": 40,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001395",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 10,
+          "gap_m": 44,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001816",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 7,
+          "gap_m": 36,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000530",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 1,
+          "gap_m": 14,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000537",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 1,
+          "gap_m": 40,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000756",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 8,
+          "gap_m": 13,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001278",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 5,
+          "gap_m": 55,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000413",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 9,
+          "gap_m": 49,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000928",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 0,
+          "gap_m": 23,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001334",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 3,
+          "gap_m": 43,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001166",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 4,
+          "gap_m": 41,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001329",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 6,
+          "gap_m": 16,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000267",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 8,
+          "gap_m": 28,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000904",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 3,
+          "gap_m": 53,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000779",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 2,
+          "gap_m": 45,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001867",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 2,
+          "gap_m": 44,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000275",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 2,
+          "gap_m": 24,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001910",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 5,
+          "gap_m": 19,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000367",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 0,
+          "gap_m": 36,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001853",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 9,
+          "gap_m": 12,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000789",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 4,
+          "gap_m": 53,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001103",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 3,
+          "gap_m": 28,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000357",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 8,
+          "gap_m": 50,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000890",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 7,
+          "gap_m": 29,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001046",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 4,
+          "gap_m": 37,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000663",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 9,
+          "gap_m": 27,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000153",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 3,
+          "gap_m": 19,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001757",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 6,
+          "gap_m": 60,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001751",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 3,
+          "gap_m": 20,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001429",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 2,
+          "gap_m": 52,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001198",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 5,
+          "gap_m": 32,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000673",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 9,
+          "gap_m": 46,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001843",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 7,
+          "gap_m": 59,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000543",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 8,
+          "gap_m": 45,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000167",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 10,
+          "gap_m": 28,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001037",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 12,
+          "gap_m": 32,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001456",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 7,
+          "gap_m": 19,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000554",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 5,
+          "gap_m": 24,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001929",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 6,
+          "gap_m": 37,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000497",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 7,
+          "gap_m": 60,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000532",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 10,
+          "gap_m": 49,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001893",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 6,
+          "gap_m": 26,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001260",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 2,
+          "gap_m": 30,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001787",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 10,
+          "gap_m": 55,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000204",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 11,
+          "gap_m": 28,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001972",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 4,
+          "gap_m": 17,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000675",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 9,
+          "gap_m": 12,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001356",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 3,
+          "gap_m": 18,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000699",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 12,
+          "gap_m": 31,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001150",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 9,
+          "gap_m": 60,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000026",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 6,
+          "gap_m": 45,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000006",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 6,
+          "gap_m": 26,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000598",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 10,
+          "gap_m": 42,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000722",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 2,
+          "gap_m": 13,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000918",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 3,
+          "gap_m": 36,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001665",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 5,
+          "gap_m": 13,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000408",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 4,
+          "gap_m": 18,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000704",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 1,
+          "gap_m": 53,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001387",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 5,
+          "gap_m": 25,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000751",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 7,
+          "gap_m": 26,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001273",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 11,
+          "gap_m": 41,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001269",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 10,
+          "gap_m": 44,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001196",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 2,
+          "gap_m": 43,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001821",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 6,
+          "gap_m": 37,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001409",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 8,
+          "gap_m": 60,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001109",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 11,
+          "gap_m": 36,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000385",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 11,
+          "gap_m": 50,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000288",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 3,
+          "gap_m": 37,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001010",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 10,
+          "gap_m": 28,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000645",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 6,
+          "gap_m": 57,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001413",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 7,
+          "gap_m": 12,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001987",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 10,
+          "gap_m": 44,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000361",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 9,
+          "gap_m": 29,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001285",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 8,
+          "gap_m": 28,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000958",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 4,
+          "gap_m": 35,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001186",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 9,
+          "gap_m": 46,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000484",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 0,
+          "gap_m": 52,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000485",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 4,
+          "gap_m": 47,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000759",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 12,
+          "gap_m": 45,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001205",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 9,
+          "gap_m": 19,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001857",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 9,
+          "gap_m": 22,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000970",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 4,
+          "gap_m": 23,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000446",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 0,
+          "gap_m": 38,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001767",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 4,
+          "gap_m": 55,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000616",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 2,
+          "gap_m": 30,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001712",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 12,
+          "gap_m": 53,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000901",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 11,
+          "gap_m": 22,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000466",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 6,
+          "gap_m": 34,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000842",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 11,
+          "gap_m": 12,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001093",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 9,
+          "gap_m": 13,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000284",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 7,
+          "gap_m": 51,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000495",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 9,
+          "gap_m": 43,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000502",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 11,
+          "gap_m": 40,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001208",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 1,
+          "gap_m": 56,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001841",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 12,
+          "gap_m": 45,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000746",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 0,
+          "gap_m": 20,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001677",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 3,
+          "gap_m": 51,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001794",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 11,
+          "gap_m": 35,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001498",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 4,
+          "gap_m": 38,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000343",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 7,
+          "gap_m": 54,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001613",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 12,
+          "gap_m": 46,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001824",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 9,
+          "gap_m": 45,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000038",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 4,
+          "gap_m": 14,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001214",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 6,
+          "gap_m": 28,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001873",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 8,
+          "gap_m": 40,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000337",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 4,
+          "gap_m": 21,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001548",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 12,
+          "gap_m": 59,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001989",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 2,
+          "gap_m": 28,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000353",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 10,
+          "gap_m": 43,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001276",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 6,
+          "gap_m": 23,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000770",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 0,
+          "gap_m": 15,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001290",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 5,
+          "gap_m": 47,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001565",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 0,
+          "gap_m": 44,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001554",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 10,
+          "gap_m": 26,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001529",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 8,
+          "gap_m": 57,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001496",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 0,
+          "gap_m": 57,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000528",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 1,
+          "gap_m": 27,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000072",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 6,
+          "gap_m": 30,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001932",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 5,
+          "gap_m": 33,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000444",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 12,
+          "gap_m": 15,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000931",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 9,
+          "gap_m": 53,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001155",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 2,
+          "gap_m": 40,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001272",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 6,
+          "gap_m": 32,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001119",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 2,
+          "gap_m": 48,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001084",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 3,
+          "gap_m": 17,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001457",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 8,
+          "gap_m": 55,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001256",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 9,
+          "gap_m": 13,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001734",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 8,
+          "gap_m": 23,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000748",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 0,
+          "gap_m": 58,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001316",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 0,
+          "gap_m": 23,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001995",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 7,
+          "gap_m": 24,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000496",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 9,
+          "gap_m": 22,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001172",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 4,
+          "gap_m": 26,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000560",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 7,
+          "gap_m": 45,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000071",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 0,
+          "gap_m": 32,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000664",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 7,
+          "gap_m": 24,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000252",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 1,
+          "gap_m": 37,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001194",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 9,
+          "gap_m": 59,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001300",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 3,
+          "gap_m": 25,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001497",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 4,
+          "gap_m": 44,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000954",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 2,
+          "gap_m": 27,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001488",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 9,
+          "gap_m": 26,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001534",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 0,
+          "gap_m": 45,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001667",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 3,
+          "gap_m": 28,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000279",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 6,
+          "gap_m": 12,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001699",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 10,
+          "gap_m": 45,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000432",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 1,
+          "gap_m": 51,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001538",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 7,
+          "gap_m": 40,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001419",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 12,
+          "gap_m": 30,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001160",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 9,
+          "gap_m": 47,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001248",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 9,
+          "gap_m": 46,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001227",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 1,
+          "gap_m": 23,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000951",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 3,
+          "gap_m": 57,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001758",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 11,
+          "gap_m": 12,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001698",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 9,
+          "gap_m": 60,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001878",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 9,
+          "gap_m": 17,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000505",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 5,
+          "gap_m": 22,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001742",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 5,
+          "gap_m": 18,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000764",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 2,
+          "gap_m": 25,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001961",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 5,
+          "gap_m": 15,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000340",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 0,
+          "gap_m": 48,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001177",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 2,
+          "gap_m": 33,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000416",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 2,
+          "gap_m": 38,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000957",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 1,
+          "gap_m": 54,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001183",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 0,
+          "gap_m": 46,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000833",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 5,
+          "gap_m": 53,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001460",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 10,
+          "gap_m": 52,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001896",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 2,
+          "gap_m": 53,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000017",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 12,
+          "gap_m": 48,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000955",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 11,
+          "gap_m": 42,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000321",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 4,
+          "gap_m": 47,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001986",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 6,
+          "gap_m": 29,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000238",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 3,
+          "gap_m": 16,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001748",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 0,
+          "gap_m": 60,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000555",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 9,
+          "gap_m": 20,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000757",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 7,
+          "gap_m": 20,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001770",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 9,
+          "gap_m": 43,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001818",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 1,
+          "gap_m": 37,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001796",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 1,
+          "gap_m": 35,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000677",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 2,
+          "gap_m": 12,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001000",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 8,
+          "gap_m": 40,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000879",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 3,
+          "gap_m": 20,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001813",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 2,
+          "gap_m": 41,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000332",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 5,
+          "gap_m": 46,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001374",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 1,
+          "gap_m": 18,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001191",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 8,
+          "gap_m": 56,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000525",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 5,
+          "gap_m": 42,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000818",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 11,
+          "gap_m": 42,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000580",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 10,
+          "gap_m": 46,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000666",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 7,
+          "gap_m": 36,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000418",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 7,
+          "gap_m": 58,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001312",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 8,
+          "gap_m": 27,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000501",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 10,
+          "gap_m": 34,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000305",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 5,
+          "gap_m": 19,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000417",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 11,
+          "gap_m": 34,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000441",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 12,
+          "gap_m": 52,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000228",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 7,
+          "gap_m": 57,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001707",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 9,
+          "gap_m": 39,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001311",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 5,
+          "gap_m": 17,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001026",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 11,
+          "gap_m": 54,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000900",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 11,
+          "gap_m": 46,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001077",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 7,
+          "gap_m": 21,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001848",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 8,
+          "gap_m": 46,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001569",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 5,
+          "gap_m": 52,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000247",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 0,
+          "gap_m": 24,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000927",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 12,
+          "gap_m": 47,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000582",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 9,
+          "gap_m": 19,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001229",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 10,
+          "gap_m": 45,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000636",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 2,
+          "gap_m": 55,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001271",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 12,
+          "gap_m": 42,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000154",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 6,
+          "gap_m": 45,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001314",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 5,
+          "gap_m": 51,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001835",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 0,
+          "gap_m": 58,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000820",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 11,
+          "gap_m": 33,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000762",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 2,
+          "gap_m": 38,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001390",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 12,
+          "gap_m": 43,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001545",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 3,
+          "gap_m": 17,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000004",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 1,
+          "gap_m": 53,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001450",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 6,
+          "gap_m": 34,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000535",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 5,
+          "gap_m": 34,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001157",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 2,
+          "gap_m": 52,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000020",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 2,
+          "gap_m": 17,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001135",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 0,
+          "gap_m": 54,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000093",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 1,
+          "gap_m": 42,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000069",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 9,
+          "gap_m": 55,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001607",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 3,
+          "gap_m": 58,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000480",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 7,
+          "gap_m": 48,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001980",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 10,
+          "gap_m": 25,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000287",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 5,
+          "gap_m": 53,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000200",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 3,
+          "gap_m": 51,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001859",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 3,
+          "gap_m": 58,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000882",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 0,
+          "gap_m": 13,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000155",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 3,
+          "gap_m": 12,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000849",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 4,
+          "gap_m": 42,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000679",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 5,
+          "gap_m": 47,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001709",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 4,
+          "gap_m": 48,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000308",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 9,
+          "gap_m": 51,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000201",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 11,
+          "gap_m": 33,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001622",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 9,
+          "gap_m": 44,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000338",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 2,
+          "gap_m": 40,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000689",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 11,
+          "gap_m": 40,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000014",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 2,
+          "gap_m": 48,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001923",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 7,
+          "gap_m": 46,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001073",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 4,
+          "gap_m": 38,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000240",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 2,
+          "gap_m": 20,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000214",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 9,
+          "gap_m": 32,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001630",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 0,
+          "gap_m": 55,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000165",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 6,
+          "gap_m": 60,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000479",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 2,
+          "gap_m": 36,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001912",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 4,
+          "gap_m": 31,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001515",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 10,
+          "gap_m": 12,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000103",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 1,
+          "gap_m": 53,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001891",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 6,
+          "gap_m": 33,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000519",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 9,
+          "gap_m": 58,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000084",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 10,
+          "gap_m": 43,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001645",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 7,
+          "gap_m": 18,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001562",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 11,
+          "gap_m": 24,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001099",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 11,
+          "gap_m": 29,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000250",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 1,
+          "gap_m": 41,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001244",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 0,
+          "gap_m": 54,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000403",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 0,
+          "gap_m": 52,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000007",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 5,
+          "gap_m": 58,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001657",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 10,
+          "gap_m": 33,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001228",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 10,
+          "gap_m": 42,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001473",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 10,
+          "gap_m": 59,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000631",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 3,
+          "gap_m": 28,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000067",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 2,
+          "gap_m": 17,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000898",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 6,
+          "gap_m": 31,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000999",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 12,
+          "gap_m": 52,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000443",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 8,
+          "gap_m": 35,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000678",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 12,
+          "gap_m": 18,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000108",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 6,
+          "gap_m": 46,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000771",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 5,
+          "gap_m": 37,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001779",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 6,
+          "gap_m": 46,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000812",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 2,
+          "gap_m": 19,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001385",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 3,
+          "gap_m": 53,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000150",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 3,
+          "gap_m": 52,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001953",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 11,
+          "gap_m": 16,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001432",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 12,
+          "gap_m": 32,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001071",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 5,
+          "gap_m": 52,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000876",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 11,
+          "gap_m": 20,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000731",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 4,
+          "gap_m": 53,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000115",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 12,
+          "gap_m": 52,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000584",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 2,
+          "gap_m": 48,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000246",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 1,
+          "gap_m": 14,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000857",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 10,
+          "gap_m": 57,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000049",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 11,
+          "gap_m": 59,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001729",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 0,
+          "gap_m": 38,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000169",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 10,
+          "gap_m": 16,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001786",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 11,
+          "gap_m": 36,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000599",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 6,
+          "gap_m": 21,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000956",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 11,
+          "gap_m": 41,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000452",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 1,
+          "gap_m": 40,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000375",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 10,
+          "gap_m": 14,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001028",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 33,
+          "closing_speed_mps": 11,
+          "gap_m": 38,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001661",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 10,
+          "gap_m": 36,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001577",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 5,
+          "gap_m": 13,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000788",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 12,
+          "gap_m": 24,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000891",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 12,
+          "gap_m": 29,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000614",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 3,
+          "gap_m": 55,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000576",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 27,
+          "closing_speed_mps": 7,
+          "gap_m": 36,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001239",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 7,
+          "gap_m": 60,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001405",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 0,
+          "gap_m": 51,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000963",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 9,
+          "gap_m": 14,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000051",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 25,
+          "closing_speed_mps": 2,
+          "gap_m": 40,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000910",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 11,
+          "gap_m": 36,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000324",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 7,
+          "gap_m": 14,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001730",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 9,
+          "gap_m": 37,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001024",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 12,
+          "gap_m": 31,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000122",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 8,
+          "gap_m": 40,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001533",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 0,
+          "gap_m": 25,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000862",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 2,
+          "gap_m": 19,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000387",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 20,
+          "closing_speed_mps": 4,
+          "gap_m": 14,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001437",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 11,
+          "gap_m": 59,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000011",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 24,
+          "closing_speed_mps": 2,
+          "gap_m": 16,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000701",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 8,
+          "gap_m": 42,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000589",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 29,
+          "closing_speed_mps": 1,
+          "gap_m": 56,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000562",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 3,
+          "gap_m": 47,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001650",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 21,
+          "closing_speed_mps": 0,
+          "gap_m": 48,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001465",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 12,
+          "gap_m": 19,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001048",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 28,
+          "closing_speed_mps": 9,
+          "gap_m": 36,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001608",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 22,
+          "closing_speed_mps": 11,
+          "gap_m": 59,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001823",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 34,
+          "closing_speed_mps": 7,
+          "gap_m": 48,
+          "deceleration_mps2": 6
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000700",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 9,
+          "gap_m": 58,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000062",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 12,
+          "gap_m": 47,
+          "deceleration_mps2": 7
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001118",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 7,
+          "gap_m": 24,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000708",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 26,
+          "closing_speed_mps": 9,
+          "gap_m": 16,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000647",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 32,
+          "closing_speed_mps": 9,
+          "gap_m": 36,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001372",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 10,
+          "gap_m": 42,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:001715",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 3,
+          "gap_m": 50,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000126",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 23,
+          "closing_speed_mps": 7,
+          "gap_m": 45,
+          "deceleration_mps2": 4
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000364",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 30,
+          "closing_speed_mps": 9,
+          "gap_m": 59,
+          "deceleration_mps2": 8
+        },
+        "categories": {}
+      },
+      {
+        "scenario_id": "car_following_braking_onset:integer:target:61001:000159",
+        "kind": "car_following_braking_onset",
+        "parameters": {
+          "ego_speed_mps": 31,
+          "closing_speed_mps": 7,
+          "gap_m": 20,
+          "deceleration_mps2": 5
+        },
+        "categories": {}
+      }
+    ],
+    "budget": 200,
+    "initial_count": 20,
+    "initial_indices": [
+      47,
+      353,
+      430,
+      293,
+      472,
+      234,
+      132,
+      352,
+      196,
+      344,
+      209,
+      242,
+      264,
+      285,
+      159,
+      290,
+      30,
+      436,
+      385,
+      9
+    ],
+    "seed": 11,
+    "metric_contract": "candidate-id-and-normalized-parameter-distance",
+    "execution_contract": {
+      "source_sha256": "1674c7608c17ecb685137166881480ddc236c7b1cfd596c3abc38de66c7903f1",
+      "limits": {
+        "wall_s": 7200,
+        "child_memory_bytes": 8589934592
+      },
+      "resources_scope": "Selector wall includes query waits; per-query adaptation/selection costs are saved separately"
+    },
+    "evaluate_complete_bank": true,
+    "target_model_version": "0a71b077344764e74da4ba09745a5aedbc520883b186b2247de2c63039cfa296",
+    "encoder_version": "6a6252f199fe72a71b27f7c6921ad2305733db7f59357a1bdb3edc1e74c3b831",
+    "source_snapshot": {
+      "scenario": "car_following_braking_onset",
+      "parameter_definition": null,
+      "archives": {
+        "history_idm_mobil": "cdc73ca86107dc0e7f9531014b6c707ab73ba1d1427bf9b4fe51e7f8e48d2815",
+        "history_fvdm_lane": "1209c5e35d12b76a9de7eb7b842166bed497c695c72c203a72ee91ebc0258a95"
+      },
+      "rss_contract": {
+        "measure": "ego-normalized-rss-distance-margin",
+        "parameters": {
+          "ego_response_s": 1.0,
+          "other_response_s": 2.0,
+          "acceleration_mps2": 3.5,
+          "braking_min_mps2": 4.0,
+          "braking_max_mps2": 8.0,
+          "lateral_acceleration_mps2": 0.2,
+          "lateral_braking_mps2": 0.8,
+          "lateral_buffer_m": 0.1
+        },
+        "actor_scope": "ego-versus-each-other-object; exclude NPC-NPC pairs",
+        "geometry": "road-axis enclosing body projections",
+        "normalization": "directional centre separation / required centre separation - 1",
+        "aggregation": "max over directions, min over ego-object pairs and recorded times",
+        "orientation": "larger margin means safer; risk is negative margin",
+        "response_assumption": "Intel fixed roles: evaluated ADS 1 s; every other object 2 s",
+        "lateral_stopping": "only inward velocity after response; original paper buffer floor"
+      },
+      "weighting": {}
+    },
+    "feedback_mode": "joint",
+    "prior_mode": "sources",
+    "historical_rss": true,
+    "update_source_weights": true,
+    "feedback_contract": "paid-collision-rss-actual-trajectory",
+    "batch_size": 128,
+    "device": "cpu",
+    "prediction_snapshot_counts": [
+      0,
+      20,
+      50,
+      100,
+      200
+    ],
+    "native_feedback": true,
+    "online_settings": {
+      "raw": {
+        "steps": 10,
+        "learning_rate": 0.01,
+        "parameters": [
+          "mean",
+          "margin_mean",
+          "log_lengthscale",
+          "log_scale",
+          "log_margin_scale",
+          "raw_correlation"
+        ]
+      },
+      "learned": {
+        "steps": 10,
+        "learning_rate": 0.003,
+        "parameters": [
+          "mean",
+          "margin_mean",
+          "log_lengthscale",
+          "log_scale",
+          "log_margin_scale",
+          "raw_correlation"
+        ]
+      },
+      "raw_initial_mean": -1.4
+    },
+    "lifelong_configuration": "lifelong_full",
+    "lifelong_selector_contract": {
+      "method": "full",
+      "source_files": {
+        "experiments/executions.py": "825cab89876b4f3556cca77c5eec9979aac65305fa81593f3dc9fd627199467a",
+        "experiments/history.py": "37c58025520ac8370820c9618981c7834730931de43e3cff38bfdb980a8682fa",
+        "experiments/history_transfer_experiment.py": "55799f05c3891389e67e046dfa629b68b4923f128c9cd5c433beda2b507a3758",
+        "experiments/method_contracts.py": "5df79936e102aeaf5569672c192f111209c433d8d2827c5d240074fd0c8b8091",
+        "experiments/parallel.py": "713fd89948483c5fcef06ef28fef59aa04e0ec46c60773910b253e5b4a5f88d5",
+        "experiments/query.py": "fd9c7024dc29f515be1b5bb702048499a92fdc5535f8cf242a218cb6e4de5b8c",
+        "experiments/resume.py": "3a2f2cab29af9ad2f5024c93011b79dbb61cdef421350aa7d29e1705305b3ded",
+        "experiments/rss.py": "f7fbd90f94e5de5da99a1d93c8728013be07491fe6e4f12569b32869a440afe0",
+        "experiments/scenarios.py": "c21f12059ed80d04e17765a5ec706b6dc1f03d2cfda8be68f40395e915661da9",
+        "experiments/schema.py": "55648a0195c9d340960766471e4eb68fc25838aa796475d06003c364b452f335",
+        "testing_methods/common/classification.py": "502917fc4a0b811d630c4a08a65263352e6b95fe0c23bf24da21361b9dfbc4b4",
+        "testing_methods/common/gp_classifier.py": "22064358a60999f8fb94d796c42c94a13b1e5f05cfb4e9dd00327c9def0cce91",
+        "testing_methods/common/gp_laplace.py": "f45ee9f487df6e913e81b3325bc1866ea3be7086563c7b3594a6bd10d79d6456",
+        "testing_methods/common/response.py": "46627c6f4a854999613d8bfcc54a95c1f693ef0525b96dce06abaa632bcf727f",
+        "testing_methods/history_transfer/adaptation.py": "0158328f99cc4fbc8c26e479ce6d08b401c9fead6f57131c4067fea69745f7f2",
+        "testing_methods/history_transfer/inference.py": "da3118c4b4111c483958606ce5fbd939a54909be838313bfe114a974a6597a25",
+        "testing_methods/history_transfer/model.py": "6897bd29871bd9acd1b70df5913342cae0038ba2661aa39d6e0567bd32e03912",
+        "testing_methods/history_transfer/selection.py": "2d2888ff5d322c6143122920b6a6b6701b8fd486f3756315287226716d3c0ef0",
+        "testing_methods/history_transfer/shared_private.py": "8d1272572fbb705a32c4d039dc94ba99e6e55cb249996c7d0c5229c226dd769c",
+        "experiments/budget/protocol.py": "ba57457fb3462405819c33f699259c41498b932c3c99ffc2892c469b7b82fd34",
+        "experiments/budget/execution.py": "11267ed84523c8edf417f21e16d949120f534cb0b926d1d5c88852a968229ec9",
+        "experiments/budget/selectors.py": "d1c351775c33ae4d8bddf5530786d95d011b1da1669dde3f97363394384fb5d5"
+      },
+      "packages": {
+        "numpy": "2.2.6",
+        "scipy": "1.15.3",
+        "torch": "2.5.0+cu118",
+        "scikit-learn": "1.7.2"
+      },
+      "extensions": {
+        "experiments/lifelong_transfer.py": "a3efd5adc93ed12609fa9dbdf9d503e538a3cf69c07d5d92ce8681b03f224f8f",
+        "testing_methods/history_transfer/lifelong_reliability.py": "1402baf839699996ea4d623762820cf9c807fdffbe672b7b39a290a94fdcbe83",
+        "testing_methods/history_transfer/lifelong_selection.py": "cd921d6c4f2f871b49a88125ec04295d55d0eb559dee8a0cdf67065a8b34312f"
+      }
+    }
+  },
+  "scope": "lifelong_transfer"
+}

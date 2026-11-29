@@ -1,0 +1,79 @@
+{
+  "scenes": [
+    "car_following_braking_onset",
+    "cut_in_onset",
+    "cut_out_rear_gap",
+    "side_encroachment"
+  ],
+  "partition_seed": 71011,
+  "branches": {
+    "group_a_forward": {
+      "targets": [
+        "target_idm_mobil",
+        "target_linear_mpc",
+        "target_uct",
+        "target_ppo"
+      ],
+      "block_ids": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "group_a_reverse": {
+      "targets": [
+        "target_ppo",
+        "target_uct",
+        "target_linear_mpc",
+        "target_idm_mobil"
+      ],
+      "block_ids": [
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    "group_b_forward": {
+      "targets": [
+        "target_nonlinear_trajectory",
+        "target_fvdm_lane",
+        "target_dqn",
+        "target_beam"
+      ],
+      "block_ids": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "group_b_reverse": {
+      "targets": [
+        "target_beam",
+        "target_dqn",
+        "target_fvdm_lane",
+        "target_nonlinear_trajectory"
+      ],
+      "block_ids": [
+        3,
+        2,
+        1,
+        0
+      ]
+    }
+  },
+  "regimes": [
+    "fixed",
+    "naive_append",
+    "debiased_append",
+    "full_lifelong"
+  ],
+  "archive_order": "paid sequence within each branch",
+  "candidates_per_block": 500,
+  "physical_calls": 0,
+  "initial_queries": 20,
+  "budget": 200,
+  "naive_append": "reuse the sealed v1 update_shared branch"
+}
