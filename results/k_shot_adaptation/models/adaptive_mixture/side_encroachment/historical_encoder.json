@@ -1,0 +1,218 @@
+{
+  "status": "complete",
+  "specification": {
+    "scenario": "side_encroachment",
+    "history_fingerprints": {
+      "history_idm_mobil": "b014663783e181884ce66ee4c2421368d46b4288ccdd0d106b11b4cf0624188b",
+      "history_fvdm_lane": "c788815fa4f0a0ab2d7d60cd82257389ab24ee3256e6393d89d6375566ad57fb",
+      "history_linear_mpc": "60e37b6d65313e48498f7e4a1e718a7d5ff769538c16289adcc56894a500bae1",
+      "history_nonlinear_trajectory": "1bd9bb2c7f792292b62ed0aca26b3d6b2f1593d9c6664bf50f6c656b50764b26",
+      "history_uct": "bfe4dd665276f7ac9f84276949ae404266433aa43e5aa7fcbf532c485100f5e0",
+      "history_beam": "bf89afe74b19dd8d54c5307a367177b61fe1e1d92c3961eb78f018d289cfac8a",
+      "history_ppo": "bd5739071eed7f1c3eee98dabec507b8772e7a2cab7f798175b8cdd6ff612151",
+      "history_dqn_native": "0520c50b86c4e36c381a6dab447934e5aa0241e22f9da1c6d62f74cf31221493"
+    },
+    "held_family": null,
+    "config": {
+      "steps": 1500,
+      "learning_rate": 0.001,
+      "initial_count": 20,
+      "budget": 200,
+      "historical_context": 64,
+      "diagnostic_interval": 100,
+      "seed": 1301,
+      "device": "cpu",
+      "historical_rss": true
+    },
+    "covariance_mode": "point_joint_blocks",
+    "training_contract": {
+      "experiments/parallel.py": "713fd89948483c5fcef06ef28fef59aa04e0ec46c60773910b253e5b4a5f88d5",
+      "testing_methods/history_transfer/training.py": "feb4c24845f2b13953f4d1899c1060bff9ed267fdf6c3a6d98431bfaaf345817",
+      "testing_methods/history_transfer/inference.py": "38ad87be5312560ec67114ad7abbe1a8712f89fadaa8c259fc691697377d996f",
+      "testing_methods/history_transfer/model.py": "6897bd29871bd9acd1b70df5913342cae0038ba2661aa39d6e0567bd32e03912",
+      "testing_methods/history_transfer/selection.py": "d1f936c225192da1ae7f8f4ecc426a986c3e6ad05f2559d1ad00aca672f11cac",
+      "testing_methods/common/gp_classifier.py": "22064358a60999f8fb94d796c42c94a13b1e5f05cfb4e9dd00327c9def0cce91",
+      "testing_methods/common/gp_laplace.py": "fba807ca2e01c86c664853b47630a769b88b63938a691085fdb055b2e99041ba",
+      "testing_methods/common/classification.py": "502917fc4a0b811d630c4a08a65263352e6b95fe0c23bf24da21361b9dfbc4b4",
+      "testing_methods/common/response.py": "46627c6f4a854999613d8bfcc54a95c1f693ef0525b96dce06abaa632bcf727f",
+      "experiments/scenarios.py": "c21f12059ed80d04e17765a5ec706b6dc1f03d2cfda8be68f40395e915661da9",
+      "experiments/rss.py": "f7fbd90f94e5de5da99a1d93c8728013be07491fe6e4f12569b32869a440afe0",
+      "experiments/history.py": "37c58025520ac8370820c9618981c7834730931de43e3cff38bfdb980a8682fa",
+      "experiments/schema.py": "55648a0195c9d340960766471e4eb68fc25838aa796475d06003c364b452f335",
+      "experiments/query.py": "36a30823099a56895ca4ab5b2eec4b0e260d3692e2b641785c8c61a163177329",
+      "experiments/costs.py": "205e5236e0118c7a82bc3f8a70a4a4f71268a950d6de904e6a0fe5b081ebdef9",
+      "testing_methods/history_transfer/shared_private.py": "8d1272572fbb705a32c4d039dc94ba99e6e55cb249996c7d0c5229c226dd769c"
+    },
+    "online_features": "float64",
+    "training_device": "cpu",
+    "training_threads": 1,
+    "target_feedback": "paid collision and RSS",
+    "historical_feedback": "collision and ego-normalized RSS margin",
+    "continuous_response": {
+      "measure": "ego-normalized-rss-distance-margin",
+      "parameters": {
+        "ego_response_s": 1.0,
+        "other_response_s": 2.0,
+        "acceleration_mps2": 3.5,
+        "braking_min_mps2": 4.0,
+        "braking_max_mps2": 8.0,
+        "lateral_acceleration_mps2": 0.2,
+        "lateral_braking_mps2": 0.8,
+        "lateral_buffer_m": 0.1
+      },
+      "actor_scope": "ego-versus-each-other-object; exclude NPC-NPC pairs",
+      "geometry": "road-axis enclosing body projections",
+      "normalization": "directional centre separation / required centre separation - 1",
+      "aggregation": "max over directions, min over ego-object pairs and recorded times",
+      "orientation": "larger margin means safer; risk is negative margin",
+      "response_assumption": "Intel fixed roles: evaluated ADS 1 s; every other object 2 s",
+      "lateral_stopping": "only inward velocity after response; original paper buffer floor"
+    },
+    "supervision": "uniform next-response time after initialization; all preceding feedback",
+    "source_context": "other ADSs; exclude every coordinate in the simulated target episode",
+    "checkpoint": "final fixed step, no development data",
+    "response_kernel": "SharedPrivateKernel",
+    "new_source_ids": [],
+    "parent_version": null
+  },
+  "curve": [
+    {
+      "step": 100,
+      "training_nll": 0.24311209301506118,
+      "training_brier": 0.0702437752185613,
+      "diagnostic_steps": 100,
+      "source_id": "history_nonlinear_trajectory",
+      "prefix_count": 85,
+      "next_record_index": 414
+    },
+    {
+      "step": 200,
+      "training_nll": 0.17737895254471123,
+      "training_brier": 0.0465267432708537,
+      "diagnostic_steps": 100,
+      "source_id": "history_dqn_native",
+      "prefix_count": 99,
+      "next_record_index": 283
+    },
+    {
+      "step": 300,
+      "training_nll": 0.1889150962334031,
+      "training_brier": 0.052225261533991076,
+      "diagnostic_steps": 100,
+      "source_id": "history_nonlinear_trajectory",
+      "prefix_count": 90,
+      "next_record_index": 131
+    },
+    {
+      "step": 400,
+      "training_nll": 0.18007947633189172,
+      "training_brier": 0.04640253070550164,
+      "diagnostic_steps": 100,
+      "source_id": "history_dqn_native",
+      "prefix_count": 123,
+      "next_record_index": 157
+    },
+    {
+      "step": 500,
+      "training_nll": 0.21159199735307527,
+      "training_brier": 0.0625448666151605,
+      "diagnostic_steps": 100,
+      "source_id": "history_nonlinear_trajectory",
+      "prefix_count": 102,
+      "next_record_index": 250
+    },
+    {
+      "step": 600,
+      "training_nll": 0.20359882664475443,
+      "training_brier": 0.05349449586284433,
+      "diagnostic_steps": 100,
+      "source_id": "history_dqn_native",
+      "prefix_count": 112,
+      "next_record_index": 30
+    },
+    {
+      "step": 700,
+      "training_nll": 0.1692935552783615,
+      "training_brier": 0.04174005578424275,
+      "diagnostic_steps": 100,
+      "source_id": "history_nonlinear_trajectory",
+      "prefix_count": 55,
+      "next_record_index": 13
+    },
+    {
+      "step": 800,
+      "training_nll": 0.18967728918455165,
+      "training_brier": 0.049513885204121595,
+      "diagnostic_steps": 100,
+      "source_id": "history_dqn_native",
+      "prefix_count": 44,
+      "next_record_index": 18
+    },
+    {
+      "step": 900,
+      "training_nll": 0.19394559507622183,
+      "training_brier": 0.05211573758440413,
+      "diagnostic_steps": 100,
+      "source_id": "history_nonlinear_trajectory",
+      "prefix_count": 117,
+      "next_record_index": 36
+    },
+    {
+      "step": 1000,
+      "training_nll": 0.20556461892309724,
+      "training_brier": 0.05911890661853903,
+      "diagnostic_steps": 100,
+      "source_id": "history_dqn_native",
+      "prefix_count": 64,
+      "next_record_index": 411
+    },
+    {
+      "step": 1100,
+      "training_nll": 0.19381090329347525,
+      "training_brier": 0.04966077515989884,
+      "diagnostic_steps": 100,
+      "source_id": "history_nonlinear_trajectory",
+      "prefix_count": 108,
+      "next_record_index": 70
+    },
+    {
+      "step": 1200,
+      "training_nll": 0.12911432004391657,
+      "training_brier": 0.026432942799124858,
+      "diagnostic_steps": 100,
+      "source_id": "history_dqn_native",
+      "prefix_count": 137,
+      "next_record_index": 476
+    },
+    {
+      "step": 1300,
+      "training_nll": 0.1528027345252961,
+      "training_brier": 0.03726557210335944,
+      "diagnostic_steps": 100,
+      "source_id": "history_nonlinear_trajectory",
+      "prefix_count": 50,
+      "next_record_index": 247
+    },
+    {
+      "step": 1400,
+      "training_nll": 0.14535542799023993,
+      "training_brier": 0.03449054078427021,
+      "diagnostic_steps": 100,
+      "source_id": "history_dqn_native",
+      "prefix_count": 195,
+      "next_record_index": 179
+    },
+    {
+      "step": 1500,
+      "training_nll": 0.14498287558894113,
+      "training_brier": 0.03261803881002794,
+      "diagnostic_steps": 100,
+      "source_id": "history_nonlinear_trajectory",
+      "prefix_count": 25,
+      "next_record_index": 34
+    }
+  ],
+  "final_step": 1500,
+  "cached_episodes": 24,
+  "training_s": 14293.979270200012
+}
