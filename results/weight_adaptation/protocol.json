@@ -1,0 +1,136 @@
+{
+  "experiment": "weight_adaptation",
+  "scenes": [
+    "car_following_braking_onset",
+    "cut_in_onset",
+    "cut_out_rear_gap",
+    "side_encroachment"
+  ],
+  "targets": [
+    "target_idm_mobil",
+    "target_fvdm_lane",
+    "target_linear_mpc",
+    "target_nonlinear_trajectory",
+    "target_uct",
+    "target_beam",
+    "target_ppo",
+    "target_dqn"
+  ],
+  "modes": [
+    "prediction",
+    "budget"
+  ],
+  "seed": 11,
+  "budget": 200,
+  "initial_count": 20,
+  "evaluation_count": 1800,
+  "checkpoints": [
+    0,
+    5,
+    10,
+    20,
+    50,
+    100,
+    200
+  ],
+  "few_shot_summary": [
+    5,
+    10,
+    20,
+    50
+  ],
+  "metrics": [
+    "nll",
+    "recall_100",
+    "unique_collisions",
+    "discovery_auc"
+  ],
+  "settings": {
+    "online": {
+      "raw": {
+        "steps": 10,
+        "learning_rate": 0.01,
+        "parameters": [
+          "mean",
+          "margin_mean",
+          "log_lengthscale",
+          "log_scale",
+          "log_margin_scale",
+          "raw_correlation"
+        ]
+      },
+      "learned": {
+        "steps": 10,
+        "learning_rate": 0.003,
+        "parameters": [
+          "mean",
+          "margin_mean",
+          "log_lengthscale",
+          "log_scale",
+          "log_margin_scale",
+          "raw_correlation"
+        ]
+      },
+      "raw_initial_mean": -1.4
+    },
+    "pooled": {
+      "steps": 10,
+      "learning_rate": 0.003,
+      "parameters": [
+        "mean",
+        "margin_mean",
+        "log_lengthscale",
+        "log_scale",
+        "log_margin_scale",
+        "raw_correlation"
+      ]
+    }
+  },
+  "limits": {
+    "wall_s": 7200,
+    "child_memory_bytes": 8589934592
+  },
+  "update_source_weights": false,
+  "device": "cpu",
+  "threads_per_selector": 1,
+  "workers": 8,
+  "implicit_evidence": false,
+  "bootstrap_unit": "ADS",
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 1301,
+  "compatibility_tolerance": 1e-10,
+  "new_trajectories": 64,
+  "new_physical_executions": 0,
+  "method_contract": {
+    "method": "full",
+    "source_files": {
+      "experiments/executions.py": "825cab89876b4f3556cca77c5eec9979aac65305fa81593f3dc9fd627199467a",
+      "experiments/history.py": "37c58025520ac8370820c9618981c7834730931de43e3cff38bfdb980a8682fa",
+      "experiments/history_transfer_experiment.py": "55799f05c3891389e67e046dfa629b68b4923f128c9cd5c433beda2b507a3758",
+      "experiments/method_contracts.py": "5df79936e102aeaf5569672c192f111209c433d8d2827c5d240074fd0c8b8091",
+      "experiments/parallel.py": "713fd89948483c5fcef06ef28fef59aa04e0ec46c60773910b253e5b4a5f88d5",
+      "experiments/query.py": "fd9c7024dc29f515be1b5bb702048499a92fdc5535f8cf242a218cb6e4de5b8c",
+      "experiments/resume.py": "3a2f2cab29af9ad2f5024c93011b79dbb61cdef421350aa7d29e1705305b3ded",
+      "experiments/rss.py": "f7fbd90f94e5de5da99a1d93c8728013be07491fe6e4f12569b32869a440afe0",
+      "experiments/scenarios.py": "c21f12059ed80d04e17765a5ec706b6dc1f03d2cfda8be68f40395e915661da9",
+      "experiments/schema.py": "55648a0195c9d340960766471e4eb68fc25838aa796475d06003c364b452f335",
+      "testing_methods/common/classification.py": "502917fc4a0b811d630c4a08a65263352e6b95fe0c23bf24da21361b9dfbc4b4",
+      "testing_methods/common/gp_classifier.py": "22064358a60999f8fb94d796c42c94a13b1e5f05cfb4e9dd00327c9def0cce91",
+      "testing_methods/common/gp_laplace.py": "f45ee9f487df6e913e81b3325bc1866ea3be7086563c7b3594a6bd10d79d6456",
+      "testing_methods/common/response.py": "46627c6f4a854999613d8bfcc54a95c1f693ef0525b96dce06abaa632bcf727f",
+      "testing_methods/history_transfer/adaptation.py": "0158328f99cc4fbc8c26e479ce6d08b401c9fead6f57131c4067fea69745f7f2",
+      "testing_methods/history_transfer/inference.py": "da3118c4b4111c483958606ce5fbd939a54909be838313bfe114a974a6597a25",
+      "testing_methods/history_transfer/model.py": "6897bd29871bd9acd1b70df5913342cae0038ba2661aa39d6e0567bd32e03912",
+      "testing_methods/history_transfer/selection.py": "2d2888ff5d322c6143122920b6a6b6701b8fd486f3756315287226716d3c0ef0",
+      "testing_methods/history_transfer/shared_private.py": "8d1272572fbb705a32c4d039dc94ba99e6e55cb249996c7d0c5229c226dd769c"
+    },
+    "packages": {
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "torch": "2.5.0+cu118",
+      "scikit-learn": "1.7.2"
+    }
+  },
+  "budget_selector_sha256": "d1c351775c33ae4d8bddf5530786d95d011b1da1669dde3f97363394384fb5d5",
+  "driver_sha256": "31c1e88d0384a4b14354667346055cf041715bfa4ed9ca347265f0e4699e3dff"
+}

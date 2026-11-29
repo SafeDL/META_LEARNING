@@ -1,0 +1,290 @@
+{
+  "sut_id": "online_mc_ppo",
+  "runtime_contract": {
+    "sut_id": "online_mc_ppo",
+    "upstream_revision": "0fc3bc33213f8efd1168daa4f25bebb84cc7678b",
+    "checkpoint_sha256": "217343510d1bf947a2c32035a95005c111a83d438499e33c034789ccfd2c6ba3",
+    "timing": {
+      "simulation_frequency": 20,
+      "policy_frequency": 5
+    },
+    "dependencies": {
+      "highway-env": "1.9.1",
+      "torch": "2.5.0+cu118",
+      "numpy": "2.2.6",
+      "stable-baselines3": "2.3.0",
+      "maude": "1.5.0"
+    },
+    "source_files": {
+      "controllers/highway/public_agents.py": "451f106fc35d003975a29f5df5aa5baf2088ece0b6c2d30bceb7116ef6b1edd2",
+      "controllers/highway/decision_interface.py": "32a1c818de393262546da45e4e4391a32f6cac64cfe5b8f7bb333743173fde81",
+      "controllers/highway/control.py": "1303652975cf7f6c819019daec862fa05caa694a709a613bc1d58c8c688469e2",
+      "simulator/highway/collision_env.py": "c819cce723c9a9a3568dc37b73c49720b3dcc29246a0a9e4ad7f00a195ac588a",
+      "simulator/highway/observation.py": "3a814eaee7e23efc8796ba3a00f81ca6cf9db2e948a4b581ca955f1764b98fae",
+      "simulator/highway/timing.py": "2d3574d2205e75be3e4428ed18c007ddaaba1da5cadb4ee5238ec464424dce7c",
+      "experiments/scenarios.py": "c21f12059ed80d04e17765a5ec706b6dc1f03d2cfda8be68f40395e915661da9",
+      "controllers/highway/public_shield.py": "4e8917383ccca42acf648637239f7c8a35fb2de4e92b2ed47e76b92c4f67b7c5"
+    },
+    "upstream_assets": {
+      "vehicle.maude": "a01710839223ff3c3a4fccdcd41134311419596fe0978cab5eeac49ec1adbb6b",
+      "fmodel.maude": "cb1bf6bf42898f30f2920102f1e098e153c1f09556e420657c18b4c4d7c3699f"
+    }
+  },
+  "interface": {
+    "observation_max_abs_error": 0.0,
+    "network_max_abs_error": 0.0,
+    "fixtures": 3,
+    "shield_cases": [
+      {
+        "gap_m": 110,
+        "action": 1,
+        "rejected": [],
+        "allowed": [
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "test_ranking": [
+          1,
+          3,
+          2,
+          0,
+          4
+        ],
+        "ppo_ranking": [
+          4,
+          2,
+          1,
+          0,
+          3
+        ]
+      },
+      {
+        "gap_m": 12,
+        "action": 4,
+        "rejected": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "allowed": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "test_ranking": [
+          1,
+          3,
+          2,
+          0,
+          4
+        ],
+        "ppo_ranking": [
+          4,
+          2,
+          1,
+          0,
+          3
+        ]
+      }
+    ]
+  },
+  "verification_source": {
+    "public_ads/qualify.py": "8763b4ea08687ef5a6a078266fe0c6952873637fde09eb80235eb871de748fef",
+    "public_ads/checks.py": "f9c7c56120309f1b70549b663c00d8bc700df13a122c42cb9b7651a81d9e64b8",
+    "plotting/animation.py": "a2502cd076a3661b85d587b63072c6074ff84c9f010b2c0e74268bfef0526369"
+  },
+  "qualified": true,
+  "courses": [
+    {
+      "course": "normal_following",
+      "passed": true,
+      "collision": false,
+      "violations": [],
+      "final_speed_mps": 21.266666666666637,
+      "progress_m": 62.57333333333327,
+      "final_y_m": 4.0,
+      "physics_ticks": 60,
+      "decisions": 15
+    },
+    {
+      "course": "avoidable_braking",
+      "passed": true,
+      "collision": false,
+      "violations": [],
+      "final_speed_mps": 0.011781252154165256,
+      "progress_m": 92.0247478060148,
+      "final_y_m": 4.0,
+      "physics_ticks": 200,
+      "decisions": 50
+    },
+    {
+      "course": "full_stop",
+      "passed": true,
+      "collision": false,
+      "violations": [],
+      "final_speed_mps": 0.12212224492756718,
+      "progress_m": 129.64497667843733,
+      "final_y_m": 4.0,
+      "physics_ticks": 360,
+      "decisions": 90
+    },
+    {
+      "course": "legal_lane_change",
+      "passed": true,
+      "collision": false,
+      "violations": [],
+      "final_speed_mps": 28.40102247744332,
+      "progress_m": 178.71486511673385,
+      "final_y_m": 3.9967407216547373,
+      "physics_ticks": 160,
+      "decisions": 40
+    },
+    {
+      "course": "rear_constraint",
+      "passed": true,
+      "collision": false,
+      "violations": [],
+      "final_speed_mps": 22.247736625514378,
+      "progress_m": 44.19358024691354,
+      "final_y_m": 4.0,
+      "physics_ticks": 40,
+      "decisions": 10
+    }
+  ],
+  "independent_policy_rerun_identical": true,
+  "development_replays": [
+    {
+      "scenario_id": "braking-design:critical_following:016",
+      "kind": "car_following_braking_onset",
+      "collision": false,
+      "collision_time_s": null,
+      "collision_partner": null,
+      "terminal_time_s": 14.0,
+      "violations": [],
+      "physics_frames": 281,
+      "applied_limits_frames": {
+        "acceleration": 40,
+        "steering": 0
+      },
+      "minimum_clearance_m": 20.191577504116026,
+      "events": {
+        "scheduled_event_s": 0.0,
+        "measured_background_onset_s": 0.05,
+        "background_complete_s": 3.5,
+        "obstacle_visible_s": null,
+        "ego_lane_change_onset_s": null,
+        "first_ego_brake_s": 0.0,
+        "ego_brake_at_or_after_event_s": 0.0,
+        "brake_latency_from_scheduled_event_s": 0.0,
+        "ego_brake_at_or_after_reveal_s": null,
+        "brake_latency_from_reveal_s": null,
+        "lead_visible_s": 0.0
+      },
+      "trajectory": "results/public_ads/qualification/online_mc_ppo/development/car_following_braking_onset.json.gz",
+      "trajectory_sha256": "33cb9108c54f534b7ab332402729ffc3514f2dc52cb5e456b2f4c819551653cf",
+      "gif": "figures/public_ads/qualification/online_mc_ppo/car_following_braking_onset.gif",
+      "gif_sha256": "eb6b45e5bf9ae60e7f6f34802d5fddd163660e2ada161bafd285cd6574e297a6"
+    },
+    {
+      "scenario_id": "interaction-design:cut_in_onset:initial:032",
+      "kind": "cut_in_onset",
+      "collision": false,
+      "collision_time_s": null,
+      "collision_partner": null,
+      "terminal_time_s": 6.2,
+      "violations": [
+        "road_departure"
+      ],
+      "physics_frames": 125,
+      "applied_limits_frames": {
+        "acceleration": 56,
+        "steering": 68
+      },
+      "minimum_clearance_m": 2.0,
+      "events": {
+        "scheduled_event_s": 0.0,
+        "measured_background_onset_s": 0.25,
+        "background_complete_s": 2.7,
+        "obstacle_visible_s": null,
+        "ego_lane_change_onset_s": 2.8,
+        "first_ego_brake_s": 0.0,
+        "ego_brake_at_or_after_event_s": 0.0,
+        "brake_latency_from_scheduled_event_s": 0.0,
+        "ego_brake_at_or_after_reveal_s": null,
+        "brake_latency_from_reveal_s": null
+      },
+      "trajectory": "results/public_ads/qualification/online_mc_ppo/development/cut_in_onset.json.gz",
+      "trajectory_sha256": "d159ce1e39ec75d856292c61648e8c8db2d17dfacc66ea28a83ee8b253fcde25",
+      "gif": "figures/public_ads/qualification/online_mc_ppo/cut_in_onset.gif",
+      "gif_sha256": "cd97e6524230721cb98820d5d908e75430f218c478f30cb80fdabcf40289db5d"
+    },
+    {
+      "scenario_id": "interaction-design:cut_out_rear_gap:initial:016",
+      "kind": "cut_out_rear_gap",
+      "collision": true,
+      "collision_time_s": 4.5,
+      "collision_partner": "guard_rear",
+      "terminal_time_s": 4.6,
+      "violations": [],
+      "physics_frames": 93,
+      "applied_limits_frames": {
+        "acceleration": 60,
+        "steering": 14
+      },
+      "minimum_clearance_m": 0.0,
+      "events": {
+        "scheduled_event_s": 0.0,
+        "measured_background_onset_s": 0.2,
+        "background_complete_s": 2.65,
+        "obstacle_visible_s": 1.0,
+        "ego_lane_change_onset_s": 4.0,
+        "first_ego_brake_s": 0.0,
+        "ego_brake_at_or_after_event_s": 0.0,
+        "brake_latency_from_scheduled_event_s": 0.0,
+        "ego_brake_at_or_after_reveal_s": 1.0,
+        "brake_latency_from_reveal_s": 0.0
+      },
+      "trajectory": "results/public_ads/qualification/online_mc_ppo/development/cut_out_rear_gap.json.gz",
+      "trajectory_sha256": "c333416da388b77de36bb3e6221ea9d29e70bdc15bb94c4752ecdd9a8a72a4bc",
+      "gif": "figures/public_ads/qualification/online_mc_ppo/cut_out_rear_gap.gif",
+      "gif_sha256": "7477d9f4c2a01dc008a72dd3fa5e61fce79b3b3f35d1a2cc229af3c817f52715"
+    },
+    {
+      "scenario_id": "interaction-design:side_encroachment:initial:032",
+      "kind": "side_encroachment",
+      "collision": true,
+      "collision_time_s": 1.25,
+      "collision_partner": "intruder",
+      "terminal_time_s": 1.4,
+      "violations": [],
+      "physics_frames": 29,
+      "applied_limits_frames": {
+        "acceleration": 19,
+        "steering": 0
+      },
+      "minimum_clearance_m": 0.049203787971560296,
+      "events": {
+        "scheduled_event_s": 0.0,
+        "measured_background_onset_s": 0.25,
+        "background_complete_s": null,
+        "obstacle_visible_s": null,
+        "ego_lane_change_onset_s": null,
+        "first_ego_brake_s": 0.0,
+        "ego_brake_at_or_after_event_s": 0.0,
+        "brake_latency_from_scheduled_event_s": 0.0,
+        "ego_brake_at_or_after_reveal_s": null,
+        "brake_latency_from_reveal_s": null
+      },
+      "trajectory": "results/public_ads/qualification/online_mc_ppo/development/side_encroachment.json.gz",
+      "trajectory_sha256": "d2ea9518ea1a1dbb8bdc77895780911c05b494e1e0c6620c9626e71907117fdc",
+      "gif": "figures/public_ads/qualification/online_mc_ppo/side_encroachment.gif",
+      "gif_sha256": "3dc31658359655149f20ce07cafe00948265bbb067e5692459d0d656540f27d0"
+    }
+  ]
+}
