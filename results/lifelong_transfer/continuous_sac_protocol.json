@@ -1,0 +1,114 @@
+{
+  "target": "continuous_sac",
+  "scenarios": [
+    "car_following_braking_onset",
+    "cut_in_onset",
+    "cut_out_rear_gap",
+    "side_encroachment"
+  ],
+  "prediction_methods": [
+    "full",
+    "target_only",
+    "pooled_history"
+  ],
+  "budget_methods": [
+    "full",
+    "target_only",
+    "pooled_history",
+    "random",
+    "scenario_fuzz",
+    "paired_system_active_evaluation",
+    "static_prior"
+  ],
+  "seed": 11,
+  "budget": 200,
+  "initial_count": 20,
+  "prediction_checkpoints": [
+    0,
+    5,
+    10,
+    20,
+    50,
+    100,
+    200
+  ],
+  "settings": {
+    "online": {
+      "raw": {
+        "steps": 10,
+        "learning_rate": 0.01,
+        "parameters": [
+          "mean",
+          "margin_mean",
+          "log_lengthscale",
+          "log_scale",
+          "log_margin_scale",
+          "raw_correlation"
+        ]
+      },
+      "learned": {
+        "steps": 10,
+        "learning_rate": 0.003,
+        "parameters": [
+          "mean",
+          "margin_mean",
+          "log_lengthscale",
+          "log_scale",
+          "log_margin_scale",
+          "raw_correlation"
+        ]
+      },
+      "raw_initial_mean": -1.4
+    },
+    "pooled": {
+      "steps": 10,
+      "learning_rate": 0.003,
+      "parameters": [
+        "mean",
+        "margin_mean",
+        "log_lengthscale",
+        "log_scale",
+        "log_margin_scale",
+        "raw_correlation"
+      ]
+    }
+  },
+  "expected_prediction_trajectories": 12,
+  "expected_budget_trajectories": 28,
+  "frozen_prediction_pairs": 4,
+  "frozen_budget_pairs": 4,
+  "new_physical_executions": 0,
+  "runtime_contract": {
+    "sut_id": "continuous_sac",
+    "checkpoint_sha256": "161921f3bde7b89c0370bdcd51d58065f4243cb0d461c5428cae42b1aed4fd27",
+    "upstream_revision": null,
+    "upstream_assets": {},
+    "timing": {
+      "simulation_frequency": 20,
+      "policy_frequency": 5
+    },
+    "dependencies": {
+      "highway-env": "1.9.1",
+      "gymnasium": "0.29.1",
+      "numpy": "2.2.6",
+      "torch": "2.5.0+cu118",
+      "stable-baselines3": "2.3.0"
+    },
+    "source_files": {
+      "controllers/highway/adapted_agents.py": "9661f18c156553b3dd63698ab00922062f17037ca3a5f86ab9efd8c107d5dbeb",
+      "controllers/highway/continuous_sac.py": "c85875e094d240e5638caf8c5505d48662bcffe9b0df54b4a7f7740d3e4e7388",
+      "controllers/highway/control.py": "1303652975cf7f6c819019daec862fa05caa694a709a613bc1d58c8c688469e2",
+      "controllers/highway/decision_interface.py": "32a1c818de393262546da45e4e4391a32f6cac64cfe5b8f7bb333743173fde81",
+      "controllers/highway/learning.py": "872ab1ab7811832ddf958504191b68f54ab72edc8109737e0c9dfb6034ab0dbc",
+      "simulator/highway/collision_env.py": "c819cce723c9a9a3568dc37b73c49720b3dcc29246a0a9e4ad7f00a195ac588a",
+      "simulator/highway/observation.py": "3a814eaee7e23efc8796ba3a00f81ca6cf9db2e948a4b581ca955f1764b98fae",
+      "simulator/highway/timing.py": "2d3574d2205e75be3e4428ed18c007ddaaba1da5cadb4ee5238ec464424dce7c",
+      "simulator/highway/continuous_env.py": "62266752f0703b07cec54d816534003b4c0bd0e2d41bd154fbfbd80880fe59ec",
+      "simulator/highway/training_env.py": "d77d9542829ae0cde5687280645bbba4fd3f8fde656430ac1f73f99cdbc8fed8",
+      "experiments/scenarios.py": "c21f12059ed80d04e17765a5ec706b6dc1f03d2cfda8be68f40395e915661da9",
+      "experiments/public_ads/continuous_sac.py": "69bc5a664775d9d64fe8b63ab106b534813f12f0b3df786a4f3217ca94aefaf1",
+      "experiments/public_ads/qualify.py": "672d3adeb35a5162129ea16953378e1cc4204da36fa43f4a801b5441ee9bc5f1",
+      "experiments/qualification.py": "29eae956811d67d60d3040138fb1e07ba018e3dde6981ea87c98f409561e4cb5"
+    }
+  }
+}

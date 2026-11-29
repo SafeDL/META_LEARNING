@@ -1,0 +1,80 @@
+{
+  "scenes": {
+    "highway": [
+      "car_following_braking_onset",
+      "cut_in_onset",
+      "cut_out_rear_gap",
+      "side_encroachment"
+    ],
+    "metadrive": [
+      "ramp_merge",
+      "roundabout_yield",
+      "unsignalized_intersection"
+    ]
+  },
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "budget": {
+    "highway": 200,
+    "metadrive": 100
+  },
+  "initial_count": 20,
+  "modes": [
+    "joint",
+    "joint_pretrained_collision_online",
+    "collision_only"
+  ],
+  "highway_roster": [
+    "target_idm_mobil",
+    "target_fvdm_lane",
+    "target_linear_mpc",
+    "target_nonlinear_trajectory",
+    "target_uct",
+    "target_beam",
+    "target_ppo",
+    "target_dqn",
+    "online_mc_ppo",
+    "social_attention_ddqn",
+    "decision_transformer",
+    "continuous_sac"
+  ],
+  "metadrive_roster": [
+    "ccppo_round",
+    "di_drive_macro_dqn",
+    "shielded_policy",
+    "target_linear_mpc",
+    "md_idm_policy"
+  ],
+  "checkpoints": [
+    0,
+    5,
+    10,
+    20,
+    50
+  ],
+  "sparse_rule": "<10% candidate collisions; MetaDrive merge or roundabout",
+  "gate_metrics": [
+    "c_budget",
+    "discovery_auc",
+    "sparse_nll",
+    "sparse_recall"
+  ],
+  "gate_rho": "separate platform medians of absolute encoder correlation",
+  "gate_min_rho": 0.1,
+  "gate_retention": "at least one positive and no negative interval on each platform",
+  "lambda_r": 0.1,
+  "lambda_w": 0.1,
+  "bootstrap": {
+    "unit": "ADS",
+    "replicates": 10000,
+    "seed": 1301
+  },
+  "new_physical_calls": 0,
+  "result_contract": "0d2cc13ffa9c033db54dcaa452f49354a4e26cd083084fa326bfee0d61541af1",
+  "selection_contract": "fec02aaf479686416ddb61be47bc4de1d4b5935b256957a15d82f51aa4a6dad6"
+}

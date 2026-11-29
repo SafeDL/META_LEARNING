@@ -1,0 +1,54 @@
+{
+  "training_contract": {
+    "experiments/parallel.py": "713fd89948483c5fcef06ef28fef59aa04e0ec46c60773910b253e5b4a5f88d5",
+    "testing_methods/history_transfer/training.py": "feb4c24845f2b13953f4d1899c1060bff9ed267fdf6c3a6d98431bfaaf345817",
+    "testing_methods/history_transfer/inference.py": "da3118c4b4111c483958606ce5fbd939a54909be838313bfe114a974a6597a25",
+    "testing_methods/history_transfer/model.py": "6897bd29871bd9acd1b70df5913342cae0038ba2661aa39d6e0567bd32e03912",
+    "testing_methods/history_transfer/selection.py": "2d2888ff5d322c6143122920b6a6b6701b8fd486f3756315287226716d3c0ef0",
+    "testing_methods/common/gp_classifier.py": "22064358a60999f8fb94d796c42c94a13b1e5f05cfb4e9dd00327c9def0cce91",
+    "testing_methods/common/gp_laplace.py": "f45ee9f487df6e913e81b3325bc1866ea3be7086563c7b3594a6bd10d79d6456",
+    "testing_methods/common/classification.py": "502917fc4a0b811d630c4a08a65263352e6b95fe0c23bf24da21361b9dfbc4b4",
+    "testing_methods/common/response.py": "46627c6f4a854999613d8bfcc54a95c1f693ef0525b96dce06abaa632bcf727f",
+    "experiments/scenarios.py": "c21f12059ed80d04e17765a5ec706b6dc1f03d2cfda8be68f40395e915661da9",
+    "experiments/rss.py": "f7fbd90f94e5de5da99a1d93c8728013be07491fe6e4f12569b32869a440afe0",
+    "experiments/history.py": "37c58025520ac8370820c9618981c7834730931de43e3cff38bfdb980a8682fa",
+    "experiments/schema.py": "55648a0195c9d340960766471e4eb68fc25838aa796475d06003c364b452f335",
+    "experiments/query.py": "fd9c7024dc29f515be1b5bb702048499a92fdc5535f8cf242a218cb6e4de5b8c",
+    "experiments/costs.py": "205e5236e0118c7a82bc3f8a70a4a4f71268a950d6de904e6a0fe5b081ebdef9",
+    "testing_methods/history_transfer/joint_likelihood.py": "7c2b74df6c2e1c7b26ef1e5f88e61c8e941eb5e40693778fd7e41abe5e432170",
+    "testing_methods/history_transfer/joint_learning.py": "c03f0534c73b2f7774e6010a225803296c30f9cc8397425e04c6fd9a353875bf",
+    "testing_methods/history_transfer/shared_private.py": "8d1272572fbb705a32c4d039dc94ba99e6e55cb249996c7d0c5229c226dd769c",
+    "testing_methods/history_transfer/lifelong_reliability.py": "1402baf839699996ea4d623762820cf9c807fdffbe672b7b39a290a94fdcbe83"
+  },
+  "calibration_sha256": "91a8e4adb79a2fbf517cde769b7f6b8dddae31d4f3a95cf312e650e0b37759e7",
+  "scenes": [
+    "car_following_braking_onset",
+    "cut_in_onset",
+    "cut_out_rear_gap",
+    "side_encroachment"
+  ],
+  "seeds": [
+    1301
+  ],
+  "lambda_r_candidates": [
+    0.1,
+    0.25,
+    0.5
+  ],
+  "lambda_w_candidates": [
+    0.05,
+    0.1,
+    0.25
+  ],
+  "checkpoints": [
+    5,
+    10,
+    20,
+    50
+  ],
+  "folds": "exclude held ADS and all 51 validation coordinates from every source",
+  "criterion": "minimum mean next-collision NLL across scenes, held ADSs and checkpoints",
+  "calibration_model": "fold-trained stage-one kernel for both target and source prior",
+  "tie_break": "increasing lambda_r, then increasing lambda_w",
+  "formal_target_access": false
+}
