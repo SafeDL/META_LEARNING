@@ -1,0 +1,235 @@
+{
+  "retained": {
+    "md_ppo_expert": "PPO",
+    "ts2c_bc_teacher": "BC",
+    "copo_inter": "CoPO",
+    "ccppo_round": "CCPPO"
+  },
+  "repositories": {
+    "decisionforce_CoPO": {
+      "url": "https://github.com/decisionforce/CoPO",
+      "commit": "86975e924df9f7d0bee701955228e6855ae3f9ff"
+    },
+    "metadrive": {
+      "url": "https://github.com/metadriverse/metadrive",
+      "commit": "b908149e422f2e7715207ca1eb81380342de5681"
+    },
+    "stable-baselines3": {
+      "url": "https://github.com/DLR-RM/stable-baselines3",
+      "commit": "429be93c48502c634148a6fa1e2a0e421bcd5a20"
+    },
+    "HACO": {
+      "url": "https://github.com/metadriverse/HACO",
+      "commit": "b96bd8534a0fefad97e90aea2c8af46753b80e40"
+    },
+    "EGPO": {
+      "url": "https://github.com/decisionforce/EGPO",
+      "commit": "e3e3cf2bde8a101edef0d87f663ef58bca9703a4"
+    },
+    "TS2C": {
+      "url": "https://github.com/metadriverse/TS2C",
+      "commit": "a5b0e3e374439539af8d2788d5f1cbc8ded8af90"
+    },
+    "AIM": {
+      "url": "https://github.com/metadriverse/AIM",
+      "commit": "24c870871aba325dfc7b6d66726a4e5f79935008"
+    },
+    "OSRL": {
+      "url": "https://github.com/liuzuxin/OSRL",
+      "commit": "03a4586463690566ec8d7830ca4027b46d4ad02f"
+    },
+    "DSRL": {
+      "url": "https://github.com/liuzuxin/DSRL",
+      "commit": "71064f21976f59c8f7139d00f1294963a1558369"
+    },
+    "metadrive_clean": {
+      "url": "https://github.com/HenryLHH/metadrive_clean",
+      "commit": "ebcb48c44a74466d10cd01217f8b64b7763ff6c1"
+    },
+    "FISOR": {
+      "url": "https://github.com/ZhengYinan-AIR/FISOR",
+      "commit": "ccd80e23e13e95101e1f1e1cf7ee90ba416f02a3"
+    },
+    "srlnbc": {
+      "url": "https://github.com/jjyyxx/srlnbc",
+      "commit": "4d2217b833e62e40f8a401a09b2283493e7e9958"
+    }
+  },
+  "candidates": {
+    "ts2c_bc_teacher": {
+      "sources": ["TS2C"],
+      "role": "BC teacher used in TS2C, published for single-agent MetaDrive driving",
+      "checkpoint": {
+        "path": "TS2C/egpo_utils/saved_expert/bc_expert.npz",
+        "sha256": "61845f0e77530613cdce22b1626e4d7ba19ba79f32407e94b8160c95f000c95e"
+      }
+    }
+  },
+  "profiles": {
+    "copo_inter": {
+      "role": "CoPO actor from multi-agent intersection training",
+      "sources": ["decisionforce_CoPO"],
+      "checkpoint": {
+        "path": "decisionforce_CoPO/copo_code/copo/best_checkpoints/copo_inter.npz",
+        "sha256": "6b902589026ade46cb1d3ec72ace7ff432f1ca7310ec3bf5dbb51d4ee57da4af"
+      }
+    },
+    "ccppo_round": {
+      "role": "Centralized-critic PPO baseline actor from multi-agent roundabout training",
+      "sources": ["decisionforce_CoPO"],
+      "checkpoint": {
+        "path": "decisionforce_CoPO/copo_code/copo/best_checkpoints/ccppo_round.npz",
+        "sha256": "4e54c63f060bb28c0ce00b6ed194d3289989e86c4cd72ce8669d98ce18bc9da5"
+      }
+    },
+    "md_ppo_hist": {
+      "role": "history",
+      "candidate_only": true,
+      "sources": [
+        "AIM",
+        "stable-baselines3"
+      ],
+      "description": "Published SB3 PPO teacher trained for 20M steps in MetaDrive.",
+      "checkpoint": {
+        "path": "AIM/aim/experiments/metadrive/metadrive_ppo_20m_steps.zip",
+        "sha256": "af44e5b8350b1d47f6054c212c7ba4aa4140f556ef10e7ee7e676d6b740a5369"
+      }
+    },
+    "md_sac_hist": {
+      "role": "history",
+      "candidate_only": true,
+      "sources": [
+        "TS2C"
+      ],
+      "description": "Published MetaDrive SAC teacher from the TS2C baseline. Its training implementation is RLlib.",
+      "checkpoint": {
+        "path": "TS2C/egpo_utils/saved_expert/sac_expert.npz",
+        "sha256": "453f91a2906ca65601d2c69f3c7affa0c8ffd82fe87809b897e741e9c6bef3b4"
+      }
+    },
+    "md_td3_hist": {
+      "role": "history",
+      "sources": [
+        "stable-baselines3",
+        "metadrive"
+      ],
+      "description": "SB3 supplies TD3 code. A MetaDrive-trained checkpoint is required.",
+      "checkpoint": null
+    },
+    "md_ppo_lag_hist": {
+      "role": "history",
+      "sources": [
+        "HACO"
+      ],
+      "description": "Baseline training entry haco/run_baselines/train_ppo_lag.py.",
+      "checkpoint": null
+    },
+    "md_sac_lag_hist": {
+      "role": "history",
+      "sources": [
+        "HACO"
+      ],
+      "description": "Baseline training entry haco/run_baselines/train_sac_lag.py with cost_limit=1.",
+      "checkpoint": null
+    },
+    "md_cpq_hist": {
+      "role": "history",
+      "sources": [
+        "OSRL",
+        "DSRL",
+        "metadrive_clean"
+      ],
+      "description": "Final CPQ-177c checkpoint, easysparse cost 10, seed 0.",
+      "checkpoint": {
+        "path": "osrl_weights/cpq/model.pt",
+        "sha256": "e0464e76369d95b032716f193f60497fec7ca98c98e068f4087d4402a853887d",
+        "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1HPxZkBYgZ6bujH2MnWs-6TLLK8pypPJf"
+      },
+      "config": {
+        "path": "osrl_weights/cpq/config.yaml",
+        "sha256": "9d126dd5a1f54f2883cc8dddbabc3ba942ff739bd58b5871fdf5ac02e4b39ce2",
+        "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1WmjA0qFEbNy-xY2wxEbH-AOs0c62qcsO"
+      }
+    },
+    "md_ppo_expert": {
+      "role": "target",
+      "sources": [
+        "metadrive"
+      ],
+      "description": "Official 275-element visible observation PPO expert with deterministic mean actions.",
+      "checkpoint": {
+        "path": "metadrive/metadrive/examples/ppo_expert/expert_weights.npz",
+        "sha256": "ed66fed9ecfbe7c1acd18a9d95c659119892dcc773758f40849c3390c6f38eaf"
+      }
+    },
+    "md_sac_lag_target": {
+      "role": "target",
+      "sources": [
+        "HACO"
+      ],
+      "description": "Requires a distinct training seed and safety threshold from md_sac_lag_hist.",
+      "checkpoint": null
+    },
+    "md_egpo": {
+      "role": "target",
+      "sources": [
+        "EGPO"
+      ],
+      "description": "Upstream expert.npz is the training teacher. Evaluation requires the trained student.",
+      "checkpoint": null
+    },
+    "md_ts2c": {
+      "role": "target",
+      "sources": [
+        "TS2C"
+      ],
+      "description": "Upstream saved_expert directory contains training teachers. Evaluation requires the trained student.",
+      "checkpoint": null
+    },
+    "md_aim": {
+      "role": "target",
+      "sources": [
+        "AIM"
+      ],
+      "description": "The bundled 20M-step PPO checkpoint is the teacher. The AIM student is trained separately.",
+      "checkpoint": null
+    },
+    "md_cdt": {
+      "role": "target",
+      "sources": [
+        "OSRL",
+        "DSRL",
+        "metadrive_clean"
+      ],
+      "description": "Final CDT-3e50 checkpoint, easysparse cost 10, seed 0. Rollout conditions on past realized reward and cost.",
+      "checkpoint": {
+        "path": "osrl_weights/cdt/model.pt",
+        "sha256": "6e7d72f38cd407785e48ced5b711b293c23e2ed5b0e5e54e956d11fe4dd335ba",
+        "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1KaDUVzgLNjboHmKd0LnQEAqJ0zgThG8k"
+      },
+      "config": {
+        "path": "osrl_weights/cdt/config.yaml",
+        "sha256": "433a2bcb7e08e013ca4113816b10660d8a2b8110ec81214d4374aa0ff6db0732",
+        "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=19St3UeUHInwy1b35RuxIgrc8pZAe4pK1"
+      }
+    },
+    "md_fisor": {
+      "role": "target",
+      "sources": [
+        "FISOR",
+        "DSRL",
+        "metadrive_clean"
+      ],
+      "description": "The metadrive_imitation branch supplies the MetaDrive training entry.",
+      "checkpoint": null
+    },
+    "md_srl_nbc": {
+      "role": "target",
+      "sources": [
+        "srlnbc"
+      ],
+      "description": "Reference PPO barrier implementation returns policy logits and a separate certificate prediction. The training loss consumes the certificate.",
+      "checkpoint": null
+    }
+  }
+}
