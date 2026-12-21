@@ -4,9 +4,9 @@
 
 调用入口为 `run(candidates, oracle, initial_indices=..., budget=200, seed=11)`。选择仅依赖公开候选和随机种子；查询返回的碰撞与其他反馈用于记录。
 
-少反馈预测与固定预算发现使用各任务和种子的相同初始化反馈。[HighwayEnv 配对结果](../../../results/lifelong_transfer/README.md) · [MetaDrive 配对结果](../../../results/metadrive_transfer/README.md)
+少反馈预测与固定预算发现使用各任务和种子的相同初始化反馈。[总结果索引](../../../results/README.md)
 
-[pooled_gp.py](pooled_gp.py)实现 K-shot 方案中的 Pooled historical GP：在冻结历史表征上，将同场景的原始历史碰撞–RSS 与共同目标反馈序列合并，拟合单个联合 GP。不同历史 ADS 的重复坐标及冲突响应保留。每个登记 K 从同一基础核重新优化六个标量，Adam 10 步、学习率 0.003，再用全部合并响应条件化预测。
+[pooled_gp.py](pooled_gp.py)实现 Pooled historical GP：在冻结历史表征上，将同场景的原始历史碰撞–RSS 与共同目标反馈序列合并，拟合单个联合 GP。不同历史 ADS 的重复具体场景及冲突响应保留。每个登记 K 从同一基础核重新优化六个标量，Adam 10 步、学习率 0.003，再用全部合并响应条件化预测。
 
 当前比较设计见[联合似然评估配置](../../../results/lifelong_transfer/joint_likelihood/evaluation_protocol.json)。历史记录与目标反馈由评估端分别提供，不在方法内读取目标档案。检查点独立冷启动，K=0 仅以历史和公共候选建立场景缓存，K>0 只开放该点反馈序列。
 

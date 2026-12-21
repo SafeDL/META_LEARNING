@@ -5,7 +5,6 @@ import numpy as np
 import pytest
 import torch
 
-from experiments.adaptive_transfer.reactive_methods import measured_paired_system
 from experiments.query import PaidExecution, QueryLedger, run_isolated
 from experiments.scenarios import sample
 from experiments.schema import QueryFeedback, SafetyMeasurements
@@ -61,10 +60,9 @@ def test_mc_dropout_statistics_do_not_modify_fitted_surrogate_parameters():
     assert all(torch.equal(before[k], v) for k, v in model.state_dict().items())
 
 
-@pytest.mark.parametrize("label, repeated_geometry, selector",
-                         [(False, False, run), (True, True, run), (False, False, measured_paired_system)])
+@pytest.mark.parametrize("label, repeated_geometry", [(False, False), (True, True)])
 def test_paired_batches_respect_paid_prefix_partial_last_batch_and_duplicate_geometry(
-    label, repeated_geometry, selector
+    label, repeated_geometry
 ):
     scenes = sample("cut_in", 10, "development", replicate=17)
     if repeated_geometry:
@@ -77,7 +75,7 @@ def test_paired_batches_respect_paid_prefix_partial_last_batch_and_duplicate_geo
 
     ledger = QueryLedger(scenes, 7, execute)
     result = run_isolated(
-        selector,
+        run,
         {
             "candidates": scenes,
             "initial_indices": [7, 3, 2, 5],
@@ -97,7 +95,4 @@ def test_paired_batches_respect_paid_prefix_partial_last_batch_and_duplicate_geo
     assert result["selected_indices"][:4] == [7, 3, 2, 5]
     assert len(set(result["selected_indices"])) == result["actual_queries"] == 7
     assert result["target_fit_sample_counts"] == [4, 6]
-    if selector is measured_paired_system:
-        assert result["resources"]["sampled_peak_cpu_bytes"] > 0
-        assert result["resources"]["peak_cuda_allocated_bytes"] == 0
     assert [row["batch"] for row in result["queries"]] == [0, 0, 0, 0, 1, 1, 2]

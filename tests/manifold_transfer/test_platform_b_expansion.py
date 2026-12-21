@@ -59,9 +59,16 @@ def test_banks_and_roster():
     assert expansion.ROUND1 == ("md_cdt", "md_cpq_hist", "ts2c_bc_teacher")
     assert expansion.ROUND2 == ("coptidice", "bcql", "bearl", "md_idm_policy",
                                 "route_idm_mobil", "route_fvdm_lane", "route_beam")
-    inputs = [expansion.screen_inputs(b) for b in expansion.BANKS]
-    assert inputs[2][0]["kind"] == "two_vehicle_highway_weaving"
-    assert all(len(rows)==200 and meta["unique_history_and_target"] == 2000 for meta,rows,_ in inputs)
+    reg2 = read_json(expansion.OUT / "registration_round2.json")
+    screens = reg2["screens"]
+    assert screens["two_vehicle_t_junction_merge"]["kind"] == "two_vehicle_highway_weaving"
+    for bank in expansion.BANKS:
+        spec = read_json(bank / "registration.json")
+        assert sha256_file(bank / "registration.json") == screens[bank.name]["bank"]
+        h = spec["design"]["history"]["coordinates"]
+        t = spec["design"]["target"]["coordinates"]
+        assert (len(h), len(t)) == (800, 1200)
+        assert len(set(map(tuple, h + t))) == screens[bank.name]["unique_history_and_target"] == 2000
     jobs = dict(expansion.isolated_jobs("md_cdt", read_json(expansion.ISO)["rows"], "reg"))
     assert len(jobs) == 21 and jobs[0,"dual"][4] == jobs[0,"reverse"][4][::-1]
     assert expansion.WORKERS <= 8

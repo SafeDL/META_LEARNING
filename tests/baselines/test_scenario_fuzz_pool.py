@@ -2,7 +2,6 @@ import numpy as np
 import pytest
 import torch
 
-from experiments.adaptive_transfer.reactive_methods import measured_scenario_fuzz
 from experiments.formal_scenarios import FREE_BOUNDS, map_scene
 from experiments.query import PaidExecution, QueryLedger, run_isolated
 from experiments.scenarios import DOMAINS, sample, validate
@@ -52,8 +51,7 @@ def test_neighbor_mutates_all_attributes_within_five_public_precision_steps():
         assert changed == set(DOMAINS[kind].bounds)
 
 
-@pytest.mark.parametrize("selector", [run, measured_scenario_fuzz])
-def test_fixed_model_filter_completion_and_native_score_guide_paid_successor(selector):
+def test_fixed_model_filter_completion_and_native_score_guide_paid_successor():
     scenes = sample("cut_in", 24, "development")
     model = ConstantRisk()
 
@@ -69,7 +67,7 @@ def test_fixed_model_filter_completion_and_native_score_guide_paid_successor(sel
         )
 
     result = run_isolated(
-        selector,
+        run,
         {
             "candidates": scenes,
             "classifier": model,
@@ -83,9 +81,6 @@ def test_fixed_model_filter_completion_and_native_score_guide_paid_successor(sel
     assert result["selected_indices"][:3] == [4, 2, 8]
     assert result["threshold_fill_queries"] == 13
     assert result["online_classifier_updates"] == 0
-    if selector is measured_scenario_fuzz:
-        assert result["resources"]["sampled_peak_cpu_bytes"] > 0
-        assert result["resources"]["peak_cuda_allocated_bytes"] == 0
     assert model.logit.item() == -1.0
     first = [r for r in result["queries"] if r["campaign"] == 1 and r["cycle"] == 1]
     second = [r for r in result["queries"] if r["campaign"] == 1 and r["cycle"] == 2]

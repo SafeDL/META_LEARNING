@@ -1,25 +1,58 @@
-# Collision replays for the manuscript
+# 论文场景回放与全量 MetaDrive 科研 GIF 目录
 
-The MetaDrive plates pair a native 1920 × 1080 rear chase-camera image with a metric bird’s-eye view of the same recorded state. The offscreen MetaDrive RGB camera uses the registered procedural map, sky, terrain and stock vehicle meshes. The ego car retains its red paint and the scenario car is shown in blue. Native wheel meshes use nominal ride height for the recorded planar poses. The renderer places both vehicles at their archived positions and headings at each sample and takes a screenshot without advancing the simulator. This paired-view presentation follows [ScenarioNet](https://metadriverse.github.io/scenarionet/), using the two vehicles and roads recorded in this project.
+`MetaDrive`（平台 B）静帧合图与实时科研 GIF 均采用锁定 `MetaDrive 0.4.3 + Panda3D 1.10.13` 原生 `1920 × 1080` 后追 RGB 相机配同帧米制俯视图；仅读取封存原生执行轨迹逐帧摆位截图，**零策略推理、零物理步进**。统一采用低饱和高清晰同色系编码：酒红色标自车（`#9B3B48`）、牛津灰蓝标实际碰撞交互车（`#2C4D6E`）、冷岩银灰标背景交通车（`#667587` / 3D 银灰车漆），深酒红框标记原生碰撞，比例尺总长 `10 m`（半格 `5 m`），帧间隔为原生 `0.1 s`。
 
-The HighwayEnv scene plate and keyframes use white margins, neutral grey asphalt, restrained lane markings and thinly outlined rectangular footprints at the recorded dimensions and headings. Vehicle labels identify each role, and the panel headers report the recorded sample time and ego speed. The coordinate origin is the ego vehicle’s initial position, and positive lateral displacement follows HighwayEnv’s native axis. The HighwayEnv GIF renderer pairs the simulator’s own 1920 × 1080 planar rendering with a wider view that uses the same metric axes and vehicle footprints as the paper. Red identifies the ego ADS, blue the scenario vehicle, and grey other traffic or an obstacle in both platforms.
+- 静态碰撞合图：[metadrive_collision_scenes.png](../manuscript/metadrive_collision_scenes.png)（`2160×1035 px`，`300 dpi PNG`，四正式场景全部 3 车清晰同框）
+- 纯 `MetaDrive 3D` 自然驾驶执行图：[naturalistic_simulator_executions.png](../manuscript/naturalistic_simulator_executions.png)（`exiD / inD / rounD` 四行纯 3D 实拍 + 同帧俯视 + 闭环暴露收益，`2160×1980 px`，`300 dpi PNG`）
+- `HighwayEnv` 静帧合图：[highway_collision_scenes.png](../manuscript/highway_collision_scenes.png)（`2160×1785 px`，`300 dpi PNG`，`highD` 校准四直道场景）
+- 完整机器可读索引与审校 JSON：[metadrive_replay_catalog.json](../../results/manifold_transfer/figures/metadrive_replay_catalog.json)
 
-In the metric maps, asphalt, MetaDrive sidewalk polygons and lane markings have distinct tones. Dashed markings follow the simulator’s metric stripe spacing. Trails join up to 1.55 s of recorded centres and fade with age. Red corner brackets enclose the native collision pair, and each half of the 10 m scale bar spans 5 m.
+## 一、主展示五场景实时 GIF（4 正式场景 3 车同框代表 + `rounD` 多车道环岛）
 
-## Suggested captions
+| 场景 | 地图拓扑 | 目标 `ADS` | 转向反号率 | 案例编号 | 查询序号 / 来源 | 碰撞时刻 | 实时 GIF |
+|---|---|---|---:|---:|---|---:|---|
+| `MD-S1 · Ramp merge` | `SrS` | `COptiDICE` | `0.00` | `1006` | `Ours K = 98`（`tilt K = 47`） | `4.6 s` | [ramp_merge.gif](metadrive/ramp_merge.gif) |
+| `MD-S2 · Unsignalized intersection` | `SX` | `CBF-QP` | `0.00` | `115` | `Ours K = 76`（`tilt K = 76`） | `2.6 s` | [unsignalized_intersection.gif](metadrive/unsignalized_intersection.gif) |
+| `MD-S3 · Highway weaving` | `SSrS` | `CBF-QP` | `0.03` | `332` | `Ours K = 61`（`tilt K = 66`） | `3.3 s` | [highway_weaving.gif](metadrive/highway_weaving.gif) |
+| `MD-S4 · Unprotected left turn` | `SX` | `Frenet-Lattice` | `0.00` | `400` | `Ours K = 99`（`tilt K = 102`） | `2.6 s` | [unprotected_left_turn.gif](metadrive/unprotected_left_turn.gif) |
+| `rounD · Multi-lane roundabout` | `O` | `COptiDICE` | `0.00` | `105` | 对称法规筛查紧档 `#105` | `2.4 s` | [multi_lane_roundabout.gif](metadrive/multi_lane_roundabout.gif) |
 
-**HighwayEnv collision examples.** Lead-vehicle braking (a), cut-in (b), cut-out with rear traffic (c), and side encroachment (d) for OnlineMC PPO. Each panel shows the first recorded collision, the instantaneous ego speed and its HRT-JF query number in the seed-11 discovery run. In case 861 (b), the blue cut-in vehicle enters the ego lane, and the ego then collides with the grey rear vehicle in the adjacent lane. In the cut-out episode, the blue lead vehicle has moved farther ahead by the time the ego and grey rear vehicle collide. [300 dpi PNG](../manuscript/highway_collision_scenes.png)
+## 二、平台 B 全部 26 项有效评估任务（`场景 × ADS`，种子 11，`Ours` 前缀后最平滑碰撞）
 
-**MetaDrive collision examples.** Ramp merge (a–b), roundabout yield (c–d), unsignalized intersection (e–f), and curve following (g–h) for Macro-action DQN. Each pair shows the first recorded `crash_vehicle` frame and the HRT-JF query number. The left panel uses the simulator’s chase camera, and the right panel maps the same road and vehicle poses at metric scale. [300 dpi PNG](../manuscript/metadrive_collision_scenes.png)
+每项任务均从种子 11 的 20 次公共前缀后 `Ours` 发现的非背景碰撞中选取**3 车清晰同框或转向反号率最低、自然驾驶暴露权重最高**的原生案例（26 项任务中 17 项转向反号率为 `0.000`）：
 
-**Collision keyframes and paired discovery.** HighwayEnv uses two stacked road panels with identical metric limits, and MetaDrive pairs its chase-camera images with aligned metric maps. Both show states 1.00 s before the first native collision and at the flagged frame. The displayed RSS margin is the normalized auxiliary response from the entire paid execution. Discovery curves compare the same target, candidate bank, seed and common 20-query prefix. Diamonds show when the displayed case was found. On HighwayEnv (a–c), HRT-JF found case 861 at query 98 and the collision-only ablation at 145. Their final counts were 132 and 113 at 200 queries. The separately evaluated Target-only GP (50-step) found this case at query 91 and recorded 133 collisions in the same task. On MetaDrive (d–h), HRT-JF found case 858 at query 21. The collision-only ablation did not query that case in 100 queries and recorded 81 collisions overall, compared with 80 for HRT-JF. [300 dpi PNG](../manuscript/collision_keyframes.png) · [HighwayEnv cohort](../../results/unified_ablation/comparative_evaluation/highway/paired_results.md) · [MetaDrive cohort](../../results/unified_ablation/comparative_evaluation/metadrive/paired_results.md)
+| 场景 | 目标 `ADS` | 范式 | 案例编号 | `Ours K` | `tilt K` | 碰撞时刻 | 转向反号率 | 实时 GIF |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| `MD-S1 · Ramp merge` | `CBF-QP` | Planning | `398` | `103` | `102` | `2.9 s` | `0.000` | [ramp_merge/CBF-QP.gif](metadrive/ramp_merge/CBF-QP.gif) |
+| `MD-S1 · Ramp merge` | `CCPPO` | Constrained RL | `546` | `104` | `95` | `2.3 s` | `0.048` | [ramp_merge/CCPPO.gif](metadrive/ramp_merge/CCPPO.gif) |
+| `MD-S1 · Ramp merge` | `COptiDICE` | Constrained RL | `1006` | `98` | `47` | `4.6 s` | `0.000` | [ramp_merge/COptiDICE.gif](metadrive/ramp_merge/COptiDICE.gif) |
+| `MD-S1 · Ramp merge` | `Macro-DQN` | Macro RL | `552` | `156` | `89` | `2.1 s` | `0.000` | [ramp_merge/Macro-DQN.gif](metadrive/ramp_merge/Macro-DQN.gif) |
+| `MD-S1 · Ramp merge` | `PPO-MD` | RL | `195` | `81` | `82` | `4.9 s` | `0.043` | [ramp_merge/PPO-MD.gif](metadrive/ramp_merge/PPO-MD.gif) |
+| `MD-S2 · Unsignalized intersection` | `CBF-QP` | Planning | `115` | `76` | `76` | `2.6 s` | `0.000` | [unsignalized_intersection/CBF-QP.gif](metadrive/unsignalized_intersection/CBF-QP.gif) |
+| `MD-S2 · Unsignalized intersection` | `CCPPO` | Constrained RL | `708` | `40` | `38` | `5.4 s` | `0.039` | [unsignalized_intersection/CCPPO.gif](metadrive/unsignalized_intersection/CCPPO.gif) |
+| `MD-S2 · Unsignalized intersection` | `CL-PPO` | Curriculum RL | `981` | `41` | `74` | `2.8 s` | `0.000` | [unsignalized_intersection/CL-PPO.gif](metadrive/unsignalized_intersection/CL-PPO.gif) |
+| `MD-S2 · Unsignalized intersection` | `COptiDICE` | Constrained RL | `608` | `74` | `85` | `3.8 s` | `0.000` | [unsignalized_intersection/COptiDICE.gif](metadrive/unsignalized_intersection/COptiDICE.gif) |
+| `MD-S2 · Unsignalized intersection` | `Frenet-Lattice` | Planning | `735` | `28` | `24` | `2.5 s` | `0.000` | [unsignalized_intersection/Frenet-Lattice.gif](metadrive/unsignalized_intersection/Frenet-Lattice.gif) |
+| `MD-S2 · Unsignalized intersection` | `IDM-MD` | Rule | `1173` | `104` | `27` | `3.5 s` | `0.000` | [unsignalized_intersection/IDM-MD.gif](metadrive/unsignalized_intersection/IDM-MD.gif) |
+| `MD-S2 · Unsignalized intersection` | `Macro-DQN` | Macro RL | `24` | `58` | `21` | `2.1 s` | `0.000` | [unsignalized_intersection/Macro-DQN.gif](metadrive/unsignalized_intersection/Macro-DQN.gif) |
+| `MD-S2 · Unsignalized intersection` | `PPO-MD` | RL | `883` | `83` | `82` | `2.7 s` | `0.040` | [unsignalized_intersection/PPO-MD.gif](metadrive/unsignalized_intersection/PPO-MD.gif) |
+| `MD-S3 · Highway weaving` | `CBF-QP` | Planning | `332` | `61` | `66` | `3.3 s` | `0.032` | [highway_weaving/CBF-QP.gif](metadrive/highway_weaving/CBF-QP.gif) |
+| `MD-S3 · Highway weaving` | `CCPPO` | Constrained RL | `55` | `32` | `35` | `3.6 s` | `0.059` | [highway_weaving/CCPPO.gif](metadrive/highway_weaving/CCPPO.gif) |
+| `MD-S3 · Highway weaving` | `COptiDICE` | Constrained RL | `1117` | `131` | `—` | `3.3 s` | `0.000` | [highway_weaving/COptiDICE.gif](metadrive/highway_weaving/COptiDICE.gif) |
+| `MD-S3 · Highway weaving` | `Macro-DQN` | Macro RL | `168` | `25` | `23` | `2.2 s` | `0.000` | [highway_weaving/Macro-DQN.gif](metadrive/highway_weaving/Macro-DQN.gif) |
+| `MD-S3 · Highway weaving` | `PPO-MD` | RL | `1102` | `112` | `69` | `6.6 s` | `0.094` | [highway_weaving/PPO-MD.gif](metadrive/highway_weaving/PPO-MD.gif) |
+| `MD-S4 · Unprotected left turn` | `CBF-QP` | Planning | `564` | `104` | `109` | `2.7 s` | `0.000` | [unprotected_left_turn/CBF-QP.gif](metadrive/unprotected_left_turn/CBF-QP.gif) |
+| `MD-S4 · Unprotected left turn` | `CCPPO` | Constrained RL | `842` | `27` | `23` | `3.1 s` | `0.000` | [unprotected_left_turn/CCPPO.gif](metadrive/unprotected_left_turn/CCPPO.gif) |
+| `MD-S4 · Unprotected left turn` | `CL-PPO` | Curriculum RL | `1122` | `44` | `36` | `6.5 s` | `0.032` | [unprotected_left_turn/CL-PPO.gif](metadrive/unprotected_left_turn/CL-PPO.gif) |
+| `MD-S4 · Unprotected left turn` | `COptiDICE` | Constrained RL | `858` | `136` | `136` | `3.4 s` | `0.000` | [unprotected_left_turn/COptiDICE.gif](metadrive/unprotected_left_turn/COptiDICE.gif) |
+| `MD-S4 · Unprotected left turn` | `Frenet-Lattice` | Planning | `400` | `99` | `102` | `2.6 s` | `0.000` | [unprotected_left_turn/Frenet-Lattice.gif](metadrive/unprotected_left_turn/Frenet-Lattice.gif) |
+| `MD-S4 · Unprotected left turn` | `IDM-MD` | Rule | `267` | `86` | `87` | `4.1 s` | `0.000` | [unprotected_left_turn/IDM-MD.gif](metadrive/unprotected_left_turn/IDM-MD.gif) |
+| `MD-S4 · Unprotected left turn` | `Macro-DQN` | Macro RL | `845` | `26` | `55` | `2.9 s` | `0.000` | [unprotected_left_turn/Macro-DQN.gif](metadrive/unprotected_left_turn/Macro-DQN.gif) |
+| `MD-S4 · Unprotected left turn` | `PPO-MD` | RL | `259` | `115` | `110` | `3.4 s` | `0.031` | [unprotected_left_turn/PPO-MD.gif](metadrive/unprotected_left_turn/PPO-MD.gif) |
 
-**Adaptation for case 861.** The two sampled-coordinate maps show the native responses of the eight in-family ADSs and OnlineMC PPO. Empty cells indicate coordinates missing from the displayed slice. The lower panels report total weight assigned to historical branches and the remaining candidate’s collision-probability rank at recorded query prefixes. Under HRT-JF the historical weight falls from 67.5% before querying to approximately 0.07% after 20 queries. The case reaches rank 1 after 97 queries, immediately before discovery. These observations illustrate adaptation for this case. The paired discovery and ablation cohorts quantify the average gains and their uncertainty. [300 dpi PNG](../manuscript/online_mc_case_trajectory.png) · [Joint-feedback ablation](../manuscript/joint_feedback_ablation.png)
+## 三、一键复现命令
 
-## Supplementary MetaDrive GIFs
-
-[Ramp merge](metadrive/ramp_merge.gif) · [Roundabout yield](metadrive/roundabout_yield.gif) · [Unsignalized intersection](metadrive/unsignalized_intersection.gif) · [Curve following](metadrive/curve_following.gif)
-
-Each clip pairs a moving rear chase camera with a fixed metric map at the same recorded state. Frames retain their 100 ms interval, with a 500 ms hold before the loop restarts. The footer shows the probability logged before the selected execution and reveals the collision and RSS feedback at the end.
-
-The replay uses the first collision found after the common 20-query prefix in each seed-11 ledger, with the published case 861 selected for cut-in. For that case, the first collision flag was recorded at 1.90 s and the trace ended at 2.00 s. The machine-readable manifest gives each paid query, exact physical record, ledger hash and GIF timing. Regenerate from the repository root with `python -B -m experiments.plotting.replays`. [Case sources and timing](../../results/unified_ablation/manuscript_evidence/scene_replay_cases.json)
+```powershell
+$env:PYTHONPATH = ".;cache\metadrive_agents\metadrive;cache\metadrive_agents\physics_runtime"
+cache\metadrive_agents\runtime\Scripts\python.exe -B -m experiments.plotting.manuscript.metadrive_replays
+```

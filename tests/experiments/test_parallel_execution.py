@@ -4,9 +4,8 @@ import gzip
 import json
 import multiprocessing as mp
 import os
-from concurrent.futures import Future, ProcessPoolExecutor, ThreadPoolExecutor
+from concurrent.futures import Future, ProcessPoolExecutor
 from dataclasses import asdict
-from threading import Barrier
 from types import SimpleNamespace
 
 import pytest
@@ -16,7 +15,6 @@ from controllers.highway.catalog import BY_ID
 from controllers.highway.factory import create
 from controllers.highway.learning import CHECKPOINT_ROOT
 from experiments import executions, parallel, storage
-from experiments.adaptive_transfer.scheduling import bounded_replays
 from experiments.schema import QueryFeedback, SafetyMeasurements, Scenario
 from simulator.highway.observation import VehicleState, VisibleWorld
 
@@ -44,43 +42,6 @@ def test_spawn_workers_apply_inherited_and_loaded_library_limits():
     assert all(r["pid"] != os.getpid() for r in rows)
     assert all(r["torch"] == 1 and r["inherited"] == "1" for r in rows)
     assert all(n == 1 for r in rows for n in r["blas"])
-
-
-def test_replay_dispatch_yields_each_result_without_exhausting_the_task_iterator_early():
-    first_pair = Barrier(2)
-    returned = {}
-
-    def tasks():
-        for index in range(6):
-            assert index - len(returned) < 2
-            yield index
-
-    def replay(index):
-        if index < 2:
-            first_pair.wait(timeout=5)
-        return index, index * 10
-
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        for index, result in bounded_replays(pool, replay, tasks(), workers=2):
-            returned[index] = result
-    assert returned == {index: index * 10 for index in range(6)}
-
-
-def test_replay_dispatch_cancels_unstarted_work_without_submitting_more_after_failure():
-    submitted = {}
-
-    class Executor:
-        def submit(self, _, task):
-            future = Future()
-            submitted[task] = future
-            if task == 0:
-                future.set_exception(ValueError("synthetic selector failed"))
-            return future
-
-    with pytest.raises(RuntimeError, match="Replay failed for 0") as caught:
-        list(bounded_replays(Executor(), lambda task: task, range(10), workers=2))
-    assert isinstance(caught.value.__cause__, ValueError)
-    assert list(submitted) == [0, 1] and submitted[1].cancelled()
 
 
 @pytest.mark.parametrize(

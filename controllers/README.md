@@ -1,6 +1,6 @@
 # 被测驾驶控制器
 
-本目录登记、加载和实现被测自动驾驶系统（ADS）。控制器根据当前可见交通状态输出受统一接口约束的动作。实验层冻结候选坐标，选例算法通过付费反馈决定下一场景。 [实验层](../experiments/README.md) · [选例算法](../testing_methods/README.md)
+本目录登记、加载和实现被测自动驾驶系统（ADS）。控制器根据当前可见交通状态输出受统一接口约束的动作。实验层冻结逻辑场景下的候选具体场景，选例算法通过隔离付费反馈决定下一待测用例。 [实验层](../experiments/README.md) · [选例算法](../testing_methods/README.md)
 
 ## 目录与文件职责
 
@@ -14,7 +14,7 @@
 | [highway/public_agents.py](highway/public_agents.py)、[highway/adapted_agents.py](highway/adapted_agents.py)、[highway/public_shield.py](highway/public_shield.py) | 加载外部公开跨架构策略 `OnlineMC PPO`（含 Maude 形式化安全屏蔽）、`Social Attention DDQN` 与 `Highway Decision Transformer` |
 | [highway/continuous_sac.py](highway/continuous_sac.py) | 连续动作空间（纵向加速度 + 前轮转角）`Continuous SAC` 策略封装 |
 | [highway/checkpoints/](highway/checkpoints/) | 保存同范式学习型策略权重（[checkpoints/collision/](highway/checkpoints/collision/)）与跨架构策略冻结权重（[checkpoints/public/](highway/checkpoints/public/)） |
-| [metadrive/published.py](metadrive/published.py)、[metadrive/macro_dqn.py](metadrive/macro_dqn.py)、[metadrive/planner_transfer.py](metadrive/planner_transfer.py) | 加载锁定的 MetaDrive 公开权重，适配离散宏动作与可见观测规划接口。[MetaDrive 场景与 ADS](../results/metadrive_transfer/README.md#场景与-ads) |
+| [metadrive/published.py](metadrive/published.py)、[metadrive/macro_dqn.py](metadrive/macro_dqn.py)、[metadrive/planner_transfer.py](metadrive/planner_transfer.py) | 加载锁定的 MetaDrive 公开权重，适配 8 套平台 B 目标 ADS（`CBF-QP`、`Frenet-Lattice`、`IDM-MD`、`COptiDICE`、`Macro-DQN`、`CCPPO`、`CL-PPO`、`PPO-MD`）与 4 套历史源。[平台 B 场景与回放](../figures/scene_replays/README.md) |
 
 ---
 
@@ -23,7 +23,7 @@
 `catalog.FORMAL_SUTS` 登记 8 个固定历史 ADS（`FORMAL_HISTORY_SUTS`，历史 DQN 使用 `history_dqn_native`）与 8 个同范式偏移目标 ADS（`FORMAL_TARGET_SUTS`）。仿真执行、遮挡裁剪和轨迹记录见 [simulator/](../simulator/README.md)。
 
 - **规则、优化与搜索控制器**：规则控制器在首次换道和车身跨线期间同时考虑被占车道；FVDM 采用 `a = 0.6 * (V(s) - v) + velocity_gain * (v_lead - v)` 跟驰与独立换道规则组合。优化规划器对可见交通作 20 Hz 匀速外推并进行非线性车身与道路边界复核；UCT 和束搜索同样按 20 Hz 物理步评估候选动作序列。
-- **离散强化学习控制器**：复现论文主队列使用 `controllers.highway.release.create_controller(sut_id)`。修订目标 DQN（`Continual DQN`）权重保存在 `checkpoints/collision/target_dqn_continual/`，基础与场景内持续学习协议见[修订 DQN 训练与评测记录](../results/dqn_continual_learning/README.md)。
+- **离散强化学习控制器**：复现论文主队列使用 `controllers.highway.release.create_controller(sut_id)`。修订目标 DQN（`Continual DQN`）权重保存在 [checkpoints/collision/](highway/checkpoints/collision/)，基础与场景内持续学习协议见[修订 DQN 训练与评测记录](../results/dqn_continual_learning/README.md)。
 - **能力核验与训练入口**：执行契约绑定 20 Hz 物理／5 Hz 决策的源码、参数与权重（[原登记 ADS 能力轨迹](../results/k_shot_adaptation/qualification/) · [修订 DQN 能力轨迹](../results/dqn_continual_learning/base/qualification/)）。
   - 正式队列能力核验：`python -B -m experiments.highway_collection qualify`
   - 原生学习型控制器训练：`python -B -m controllers.highway.train native`（或指定 `<ADS_ID>`）

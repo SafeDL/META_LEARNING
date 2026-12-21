@@ -9,13 +9,15 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Polygon
 from matplotlib.path import Path
 
-from experiments.plotting.replays.data import HIGHWAY_ACTOR
+HIGHWAY_SCENES = frozenset(
+    ("car_following_braking_onset", "cut_in_onset", "cut_out_rear_gap", "side_encroachment")
+)
 
-EGO = "#BA4B53"
-TRAFFIC = "#2C6589"
-OTHER = "#7B888E"
-IMPACT = "#A83747"
-INK = "#283F4D"
+EGO = "#9B3B48"
+TRAFFIC = "#2C4D6E"
+OTHER = "#667587"
+IMPACT = "#842E3B"
+INK = "#1F2937"
 TRAIL_SECONDS = 1.55
 HIGHWAY_GROUND = "#FFFFFF"
 HIGHWAY_ROAD = "#777B7F"
@@ -35,7 +37,7 @@ STOP_BLOCK = np.array([[-.50, -.50], [.50, -.50], [.50, .50], [-.50, .50]])
 
 
 def paint_map(ax, replay):
-    highway = replay.scene in HIGHWAY_ACTOR
+    highway = replay.scene in HIGHWAY_SCENES
     ax.set_facecolor(HIGHWAY_GROUND if highway else "#F5F7F2")
     ax.set_xticks([])
     ax.set_yticks([])
@@ -84,13 +86,13 @@ def vehicle_legend(include_other=True):
 
 
 def add_vehicles(ax, replay):
-    highway = replay.scene in HIGHWAY_ACTOR
+    highway = replay.scene in HIGHWAY_SCENES
     colors = {"ego": EGO, replay.scenario_actor: TRAFFIC}
     artists = {}
     for name in replay.actors:
         color = colors.get(name, OTHER)
         rgb = np.asarray(to_rgb(color))
-        trail = LineCollection([], linewidths=.94 if name == "ego" else .72, zorder=2.1,
+        trail = LineCollection([], linewidths=.96 if name == "ego" else .80, zorder=2.1,
                                capstyle="round", joinstyle="round", rasterized=True)
         ax.add_collection(trail)
         casing = Polygon(np.zeros((4, 2)), zorder=2.2, facecolor="white",
@@ -121,7 +123,7 @@ def add_vehicles(ax, replay):
 
 def update_vehicles(replay, index, artwork):
     artists, outline, contact = artwork
-    highway = replay.scene in HIGHWAY_ACTOR
+    highway = replay.scene in HIGHWAY_SCENES
     starts = np.searchsorted(replay.times, replay.times[index] - TRAIL_SECONDS * np.array([1, .75, .5, .25]))
     ordered = sorted(replay.actors, key=lambda n: replay.actors[n][index, 1])
     footprints = {}
@@ -139,7 +141,7 @@ def update_vehicles(replay, index, artwork):
         footprints[name] = boundary
         # Continuous nested paths avoid dark joins at every trajectory sample.
         trail.set_segments([replay.actors[name][start:index + 1, :2] for start in starts])
-        peak = .78 if name == "ego" else .68 if name == replay.scenario_actor else .45
+        peak = .80 if name == "ego" else .70 if name == replay.scenario_actor else .58
         base = .16
         overlay = 1 - ((1 - peak) / (1 - base)) ** (1 / 3)
         trail.set_color([(*color, opacity) for opacity in (base, overlay, overlay, overlay)])

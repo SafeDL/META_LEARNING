@@ -7,7 +7,7 @@
 | 对照 | 实际设计 |
 |---|---|
 | Target-only GP | 在原始特征上以当前已付费的联合反馈拟合目标 GP。标准化强对照使用 50 步和学习率 0.01。[联合 GP](response_baselines/standardized_gp.py) · [公平配置](../../experiments/evaluation/fair_controls.py) |
-| Standardized Pooled GP | 在冻结表征上合并场景内历史碰撞–RSS 与已付费目标反馈。按重复坐标聚合精确似然，六标量十步、学习率 0.003、CUDA float64。 [响应基线](response_baselines/README.md) |
+| Standardized Pooled GP | 在冻结表征上合并场景内历史碰撞–RSS 与已付费目标反馈，按重复具体场景聚合精确似然，CUDA float64 执行。[响应基线](response_baselines/README.md) |
 | RGPE-Mean 与 RGPE-EI | 历史来源与目标分别建单输出 GP，以已付费点排序损失分配集成权重，对目标分支用留一排名。适应目标为碰撞加上有界的负 RSS 裕度项，分别以预测均值和期望改进选例。 [RGPE](rgpe.py) |
 | ScenarioFuzz | 历史轨迹构建节点与边的图注意力风险模型，结合预测过滤、驾驶反馈和全局–局部变异搜索登记候选。 [场景图搜索](scenario_fuzz/README.md) |
 | 配对系统主动评估 | 历史核平滑风险代理和 MC Dropout 目标代理经局部残差校正后形成候选排序，按支持互信息和聚类分批选例。 [主动配对代理](paired_system_active_evaluation/README.md) |
