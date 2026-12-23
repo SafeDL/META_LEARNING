@@ -108,3 +108,59 @@ def test_code_readmes_terminology_clean() -> None:
         for rm in sorted((ROOT / sub).rglob("README.md")):
             hits = _find_forbidden_hits(rm.read_text(encoding="utf-8"))
             assert hits == [], f"Forbidden tokens in {rm.relative_to(ROOT)}: {hits}"
+
+
+def test_naturalistic_gmm_replays_contract() -> None:
+    """Match the six native clips to the public catalog and verify the original 10 Hz clock."""
+    expected = {
+        "highD_LVD.gif": ("highD LVD", "SSSS"),
+        "highD_CutIn.gif": ("highD Cut-In", "SSSS"),
+        "exiD_Merging.gif": ("exiD Merging", "SrS"),
+        "inD_SCP.gif": ("inD SCP", "SX"),
+        "inD_LTAP_OD.gif": ("inD LTAP-OD", "SX"),
+        "rounD_Roundabout.gif": ("rounD Roundabout", "O"),
+    }
+    root = ROOT / "figures/scene_replays/metadrive"
+    clips = root / "naturalistic_gmm"
+    assert {p.name for p in clips.glob("*.gif")} == set(expected)
+    raw = (AUDITS_DIR / "naturalistic_gmm_replay_catalog.json").read_text(encoding="utf-8")
+    assert _find_forbidden_hits(raw) == []
+    catalog = json.loads(raw)
+    tasks = catalog["tasks"]
+    assert catalog["total_task_gifs"] == len(tasks) == 6
+    assert catalog["method"] == "Ours" and catalog["seed"] == 11 and catalog["prefix"] == 20
+    assert {task["gif"] for task in tasks} == {f"naturalistic_gmm/{name}" for name in expected}
+    for task in tasks:
+        path = root / task["gif"]
+        assert path.is_file() and path.stat().st_size > 10 * 1024
+        assert _find_forbidden_hits(task["gif"]) == []
+        assert (task["scene"], task["map"]) == expected[path.name]
+        assert task["ads"] in {"CBF-QP", "Frenet-Lattice", "IDM-MD", "COptiDICE",
+                               "Macro-DQN", "CCPPO", "CL-PPO", "PPO-MD"}
+        assert task["seed"] == 11 and 20 < task["paid_query"] <= 180
+        assert 0 <= task["case_index"] < 1200 and task["steering_flip_rate"] == 0
+        with Image.open(path) as gif:
+            assert gif.format == "GIF" and gif.is_animated
+            assert gif.n_frames == task["frames"] == round(task["collision_time_s"] * 10) + 1
+            for i in range(gif.n_frames):
+                gif.seek(i)
+                assert gif.info["duration"] == (500 if i == gif.n_frames - 1 else 100)
+
+
+def test_naturalistic_execution_curves_match_catalog() -> None:
+    """Each star must coincide with one new hit in the corresponding seed-11 ledger."""
+    plate = json.loads((AUDITS_DIR / "naturalistic_simulator_executions_data.json").read_text(encoding="utf-8"))
+    catalog = json.loads((AUDITS_DIR / "naturalistic_gmm_replay_catalog.json").read_text(encoding="utf-8"))
+    assert plate["K"] == list(range(1, 181))
+    assert [c["map"] for c in plate["cases"]] == ["SSSS", "SrS", "SX", "O"]
+    for case in plate["cases"]:
+        record, = [task for task in catalog["tasks"] if task["gif"] == case["gif"]]
+        assert record.items() <= case.items()
+        curves = case["R(K)"]
+        assert set(curves) == {"Ours", "HyperBO", "Huang-BO-RF", "Random"}
+        for values in curves.values():
+            assert len(values) == 180 and values[:20] == curves["Ours"][:20]
+            assert values == sorted(values) and 0 <= values[0] <= values[-1] <= 1
+        k = record["paid_query"]
+        gain = curves["Ours"][k - 1] - curves["Ours"][k - 2]
+        assert abs(gain * case["pool_collisions"] - 1) < 1e-12

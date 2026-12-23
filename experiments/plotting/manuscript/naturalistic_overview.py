@@ -7,27 +7,26 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from matplotlib.lines import Line2D
-from matplotlib.patches import Patch
 from PIL import Image
 
-from experiments.plotting.manuscript.data import RESULTS_DIR, extract_paired, load_result
+from experiments.plotting.manuscript.data import load_result
 from experiments.plotting.manuscript.theme import (
     HERO_CRIMSON,
     HERO_NAVY,
-    HERO_STEEL,
+    LIGHT_CTRL,
+    METHOD_STYLE,
     INK,
     OCHRE_ADS,
     TEAL_ADS,
-    WARN_CORAL,
+    PLUM_BO,
+    SLATE_CTRL,
     apply_ieee_style,
-    draw_grouped_interval_bars,
     panel_header,
     save_manuscript_figure,
     style_value_axis,
 )
 from experiments.plotting.style import WIDTH, plt
 from experiments.protocol import ROOT
-from experiments.storage import read_json
 
 NAT_DIR = ROOT / "natural_dataset"
 
@@ -176,7 +175,7 @@ def _extract_highd_sample(box_aspect: float):
         g = window[window["id"] == tid]
         if len(g) < 10:
             continue
-        tracks_px.append(((g["x"] + 0.5 * g["width"]).to_numpy() * px_per_m, (g["y"] + 0.5 * g["height"]).to_numpy() * px_per_m, "#64748B", 0.85, "bg"))
+        tracks_px.append(((g["x"] + 0.5 * g["width"]).to_numpy() * px_per_m, (g["y"] + 0.5 * g["height"]).to_numpy() * px_per_m, SLATE_CTRL, 0.85, "bg"))
     if ego_id is not None:
         g = window[window["id"] == ego_id]
         tracks_px.append(((g["x"] + 0.5 * g["width"]).to_numpy() * px_per_m, (g["y"] + 0.5 * g["height"]).to_numpy() * px_per_m, HERO_CRIMSON, 1.45, "ego"))
@@ -251,7 +250,7 @@ def _extract_levelx_sample(
         g = f_win[f_win["trackId"] == tid]
         if len(g) < 12:
             continue
-        tracks_px.append((g["px"].to_numpy(), g["py"].to_numpy(), "#64748B", 0.85, "bg"))
+        tracks_px.append((g["px"].to_numpy(), g["py"].to_numpy(), SLATE_CTRL, 0.85, "bg"))
     for tid, col, role in ((ego_id, HERO_CRIMSON, "ego"), (partner_id, HERO_NAVY, "partner")):
         g = f_win[f_win["trackId"] == tid]
         tracks_px.append((g["px"].to_numpy(), g["py"].to_numpy(), col, 1.5, role))
@@ -271,18 +270,18 @@ def _extract_levelx_sample(
 def draw_naturalistic_datasets_and_results():
     """6-panel IEEE figure: 4 aerial drone datasets (a–d) + density audit (e) + active test gains (f)."""
     apply_ieee_style()
-    et = load_result("exposure_tilt.json.gz")
+    report = load_result("naturalistic_gmm_benchmark.json.gz")
 
-    fig = plt.figure(figsize=(WIDTH, 5.85))
+    fig = plt.figure(figsize=(WIDTH, 6.35))
     gs = fig.add_gridspec(
         3,
         2,
         left=0.082,
         right=0.985,
-        top=0.940,
-        bottom=0.118,
-        height_ratios=[0.85, 1.05, 1.30],
-        hspace=0.42,
+        top=0.904,
+        bottom=0.138,
+        height_ratios=[0.85, 1.05, 1.39],
+        hspace=0.38,
         wspace=0.22,
     )
     ax_a = fig.add_subplot(gs[0, 0])
@@ -296,133 +295,84 @@ def draw_naturalistic_datasets_and_results():
     ar_top = _box_aspect(fig, ax_a)
     ar_mid = _box_aspect(fig, ax_c)
     bg_hd, tr_hd, crop_hd, ppm_hd = _extract_highd_sample(ar_top)
-    panel_header(ax_a, 0, "highD · Highway cut-in & braking (60 rec.)")
-    _crop_and_draw_aerial(ax_a, bg_hd, tr_hd, crop_hd, 20.0, ppm_hd, r"$(v_e, \Delta v, g_0, \Delta t)$")
+    panel_header(ax_a, 0, "highD · SSSS: LVD & Cut-In (60 rec.)")
+    _crop_and_draw_aerial(ax_a, bg_hd, tr_hd, crop_hd, 20.0, ppm_hd, "RWTH 01 → MetaDrive 3D")
 
     # b: exiD aerial ramp merge & weaving (horizontal highway with merge gore, loc 6 / rec 78)
     bg_ex, tr_ex, crop_ex, ppm_ex = _extract_levelx_sample("exiD", "78", 1.0, 410.0, ar_top, center_hint=(2950.0, 1890.0))
-    panel_header(ax_b, 1, "exiD · Ramp merge & weaving (93 rec.)")
-    _crop_and_draw_aerial(ax_b, bg_ex, tr_ex, crop_ex, 30.0, ppm_ex, r"$(d, v_1, v_2, \Delta t)$")
+    panel_header(ax_b, 1, "exiD · SrS: Merging (93 rec.)")
+    _crop_and_draw_aerial(ax_b, bg_ex, tr_ex, crop_ex, 30.0, ppm_ex, "RWTH 78 → MetaDrive 3D")
 
     # c: inD aerial unsignalized intersection (horizontal 4-way intersection, loc 2 / rec 18)
     bg_in, tr_in, crop_in, ppm_in = _extract_levelx_sample("inD", "18", 12.0, 210.0, ar_mid, center_hint=(520.0, 325.0))
-    panel_header(ax_c, 2, "inD · Unsignalized intersection (33 rec.)")
-    _crop_and_draw_aerial(ax_c, bg_in, tr_in, crop_in, 15.0, ppm_in, r"$(d_1, v_1, v_2, \Delta t)$")
+    panel_header(ax_c, 2, "inD · SX: SCP & LTAP-OD (33 rec.)")
+    _crop_and_draw_aerial(ax_c, bg_in, tr_in, crop_in, 15.0, ppm_in, "RWTH 18 → MetaDrive 3D")
 
     # d: rounD aerial roundabout (full multi-lane roundabout, loc 0 / rec 02)
     bg_rd, tr_rd, crop_rd, ppm_rd = _extract_levelx_sample("rounD", "02", 10.0, 360.0, ar_mid, center_hint=(790.0, 465.0))
-    panel_header(ax_d, 3, "rounD · Multi-lane roundabout (24 rec.)")
-    _crop_and_draw_aerial(ax_d, bg_rd, tr_rd, crop_rd, 20.0, ppm_rd, r"$(d_c, v_e, v_c, \Delta t)$")
+    panel_header(ax_d, 3, "rounD · O: Roundabout (24 rec.)")
+    _crop_and_draw_aerial(ax_d, bg_rd, tr_rd, crop_rd, 20.0, ppm_rd, "RWTH 02 → MetaDrive 3D")
 
-    # e: Recording-split density coverage & ESS/N across scenarios
-    sc_specs = (
-        ("car_following_braking_onset", "Brak."),
-        ("cut_in_onset", "Cut-\nIn"),
-        ("cut_out_rear_gap", "Cut-\nOut"),
-        ("side_encroachment", "Side\nEncr."),
-        ("ramp_arrival_strata", "MD-S1\nRamp"),
-        ("two_vehicle_unsignalized_intersection", "MD-S2\nInter."),
-        ("two_vehicle_t_junction_merge", "MD-S3\nWeav."),
-        ("two_vehicle_unprotected_left_turn", "MD-S4\nL-Turn"),
-    )
-    overlaps, ess_pcts = [], []
-    audit_records = {}
-    for sk, slbl in sc_specs:
-        aud = read_json(RESULTS_DIR / "naturalistic" / f"{sk}.json.gz")["audit"]
-        ov = 100.0 * float(aud["overlap"])
-        ef = 100.0 * float(aud["fraction"])
-        overlaps.append(ov)
-        ess_pcts.append(ef)
-        audit_records[slbl.replace("\n", " ")] = {"overlap_pct": round(ov, 2), "ess_pct": round(ef, 2)}
+    scenes = list(report["scenes"])
+    labels = [report["scenes"][s].replace(" ", "\n").replace("Roundabout", "Round.") for s in scenes]
+    reality = report["reality"]
+    discovery = report["groups"]["discovery"]
+    coverage = {
+        label: [100 * reality["scenes"][s][key]["box95"] for s in scenes]
+        for key, label in (("candidates", "GMM pool"), ("manifold", "Ours hits"), ("uniform", "Uniform box"))
+    }
+    methods = ("manifold", "hyperbo", "huang_bo_rf", "pooled", "random")
+    aurc = {METHOD_STYLE[m]["label"]: [discovery[s]["means"][m]["aurc"] for s in scenes] for m in methods}
+    panel_header(ax_e, 4, "Held-out Test realism: GMM vs. Uniform box")
+    panel_header(ax_f, 5, "Per-scenario closed-loop AURC across all 4 datasets")
+    for ax, series, colors in (
+        (ax_e, coverage, [HERO_NAVY, HERO_CRIMSON, OCHRE_ADS]),
+        (ax_f, aurc, [HERO_CRIMSON, METHOD_STYLE["hyperbo"]["color"], TEAL_ADS, PLUM_BO, LIGHT_CTRL]),
+    ):
+        x = np.arange(len(scenes))
+        width = 0.82 / len(series)
+        for i, ((name, values), color) in enumerate(zip(series.items(), colors, strict=True)):
+            ax.bar(x + (i - (len(series) - 1) / 2) * width, values, width * 0.91, label=name, color=color, zorder=3)
+        style_value_axis(ax, zero_line=False)
+        ax.set_xlim(-0.55, len(scenes) - 0.45)
+        ax.set_xticks(x, labels, fontsize=6.65)
+        ax.legend(loc="upper center", ncol=len(series), frameon=False, fontsize=6.45,
+                  columnspacing=0.80, handlelength=1.05, handletextpad=0.35, borderaxespad=0.2)
+    ax_e.set(ylim=(0, 122), yticks=np.arange(0, 101, 20), ylabel="95% box coverage (%)")
+    ax_f.set(ylim=(0, 0.73), yticks=np.arange(0, 0.61, 0.1), ylabel="AURC (↑)")
 
-    panel_header(ax_e, 4, "Recording-split density coverage & ESS")
-    xs = np.arange(len(sc_specs), dtype=float)
-    bw = 0.38
-    ax_e.bar(xs - bw / 2, overlaps, width=bw * 0.90, color=HERO_STEEL, zorder=3, label="Support overlap (%)")
-    ax_e.bar(xs + bw / 2, ess_pcts, width=bw * 0.90, color=TEAL_ADS, zorder=3, label="ESS / N (%)")
-    ax_e.annotate(
-        "0% overlap\n(≥4 m/s² tail)",
-        xy=(-bw / 2, 2.0),
-        xytext=(0.95, 78.0),
-        ha="center",
-        va="bottom",
-        fontsize=6.15,
-        color=HERO_CRIMSON,
-        fontweight="bold",
-        arrowprops={"arrowstyle": "->", "color": HERO_CRIMSON, "lw": 0.70},
-    )
-    style_value_axis(ax_e, zero_line=True)
-    ax_e.set_xticks(xs)
-    ax_e.set_xticklabels([lbl for _, lbl in sc_specs], fontsize=6.15)
-    ax_e.set_ylabel("Percentage (%) (↑)")
-    ax_e.set_ylim(0, 124)
-    ax_e.set_xlim(-0.55, len(sc_specs) - 0.45)
-    ax_e.legend(loc="upper right", fontsize=6.2, frameon=True, facecolor="white", edgecolor="#E2E8F0", ncol=2, columnspacing=0.60, handlelength=1.2)
-
-    # f: Active naturalistic closed-loop test gains (ΔW-AURC & ΔW-R@100) on Low-Rate 43 / 17
-    et_grp = et["groups"]["低碰撞率 43 项 / 17 块"]
-    ref_specs = [
-        ("manifold", "Ours"),
-        ("hyperbo", "HyperBO"),
-        ("huang_bo_rf", "Huang-\nBO-RF"),
-        ("atslg", "ATSLG"),
-        ("gp50", "GP50"),
-        ("strict", "Strict"),
-        ("exposure", "Naive\n" + r"$w\cdot\hat{p}$"),
-    ]
-    w_aurc_items = [extract_paired(et_grp, f"log_nat_tilt vs {k}", "w_aurc") for k, _ in ref_specs]
-    w_r100_items = [extract_paired(et_grp, f"log_nat_tilt vs {k}", "w_r100") for k, _ in ref_specs]
-    panel_header(ax_f, 5, "Closed-loop tilt gain (Ours (log-nat-tilt) − ref.)")
-    draw_grouped_interval_bars(
-        ax_f,
-        [lbl for _, lbl in ref_specs],
-        [
-            {"values": [d["estimate"] for d in w_aurc_items], "ci_lo": [d["ci_lo"] for d in w_aurc_items], "ci_hi": [d["ci_hi"] for d in w_aurc_items], "color": HERO_CRIMSON},
-            {"values": [d["estimate"] for d in w_r100_items], "ci_lo": [d["ci_lo"] for d in w_r100_items], "ci_hi": [d["ci_hi"] for d in w_r100_items], "color": HERO_NAVY},
-        ],
-        ylabel="Paired exposure gain (↑)",
-        fmt=".3f",
-        show_values=False,
-        xlabel_fontsize=6.2,
-        top_pad=0.25,
-        bottom_pad=0.12,
-    )
-    ax_f.legend(
-        handles=[
-            Patch(facecolor=HERO_CRIMSON, label="ΔW-AURC (↑)"),
-            Patch(facecolor=HERO_NAVY, label="ΔW-R@100 (↑)"),
-        ],
-        loc="upper left",
-        fontsize=6.3,
-        frameon=True,
-        facecolor="white",
-        edgecolor="#E2E8F0",
-        ncol=2,
-        columnspacing=0.7,
-        handlelength=1.2,
-    )
+    pooled = {label: [100 * reality["pooled"][key][metric] for metric in ("box95", "box99")]
+              for key, label in (("manifold", "Ours hits"), ("uniform", "Uniform box"))}
+    wide = reality["paired"]["box95"]
+    n_best = sum(ours > max(others) for ours, *others in zip(*aurc.values(), strict=True))
+    ours95, ours99 = pooled["Ours hits"]
+    unif95, unif99 = pooled["Uniform box"]
+    for ax, headline, detail in (
+        (ax_e, f"Pooled 95% / 99%     Ours {ours95:.1f}% / {ours99:.1f}%    ·    Uniform {unif95:.1f}% / {unif99:.1f}%",
+         f"95% coverage vs. wide sampling    {wide['estimate'] * 100:+.1f} pp  ({wide['tasks']} matched tasks)"),
+        (ax_f, f"Ours ranks first in {n_best} of {len(scenes)} scenarios",
+         f"Mean over {len(report['seeds'])} seeds per task, then equal weight per ADS with collisions"),
+    ):
+        cx = (ax.get_position().x0 + ax.get_position().x1) / 2
+        fig.text(cx, 0.058, headline, ha="center", va="center", fontsize=6.85, fontweight="bold", color=INK)
+        fig.text(cx, 0.031, detail, ha="center", va="center", fontsize=6.65, color=SLATE_CTRL)
 
     handles = [
-        Line2D([], [], color=HERO_CRIMSON, lw=1.6, label="Subject trajectory (a–d)"),
-        Line2D([], [], color=HERO_NAVY, lw=1.6, label="Interacting conflict vehicle (a–d)"),
-        Line2D([], [], color="#64748B", lw=1.0, label="Surrounding traffic (a–d)"),
-        Line2D([], [], color=INK, lw=0.8, marker="|", ms=5.5, ls="none", label="95% ADS-block bootstrap CI (f)"),
+        Line2D([], [], color=HERO_CRIMSON, lw=1.6, label="Subject vehicle"),
+        Line2D([], [], color=HERO_NAVY, lw=1.6, label="Interacting vehicle"),
+        Line2D([], [], color=SLATE_CTRL, lw=1.0, label="Surrounding traffic"),
     ]
-    source_data = {
-        "figure": "naturalistic_datasets_and_results",
-        "datasets": ["highD (60)", "exiD (93)", "inD (33)", "rounD (24)"],
-        "panel_e_density_audit": audit_records,
-        "panel_f_w_aurc": {k: w_aurc_items[i] for i, (k, _) in enumerate(ref_specs)},
-        "panel_f_w_r100": {k: w_r100_items[i] for i, (k, _) in enumerate(ref_specs)},
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=3,
+               frameon=False, fontsize=7.25, columnspacing=2.0)
+    source = {
+        "figure": "naturalistic_datasets_and_results", "platform": "MetaDrive 3D",
+        "aerial_recordings": {"highD": "01", "exiD": "78", "inD": "18", "rounD": "02"},
+        "topology": {"highD": "SSSS", "exiD": "SrS", "inD": "SX", "rounD": "O"},
+        "scenes": [report["scenes"][s] for s in scenes],
+        "panel_e": {"test_box95_pct": coverage, "pooled_box95_box99_pct": pooled,
+                    "wide_matched_tasks": wide["tasks"], "wide_difference_pp": 100 * wide["estimate"]},
+        "panel_f": {"aurc": aurc, "seeds": report["seeds"],
+                    "tasks_with_collisions": [discovery[s]["positive"] for s in scenes]},
     }
-    return save_manuscript_figure(
-        fig,
-        (ax_a, ax_b, ax_c, ax_d, ax_e, ax_f),
-        "naturalistic_datasets_and_results",
-        source_data,
-        handles,
-        ncol=4,
-        legend_y=0.014,
-        legend_fontsize=6.85,
-        columnspacing=0.90,
-    )
+    return save_manuscript_figure(fig, (ax_a, ax_b, ax_c, ax_d, ax_e, ax_f),
+                                  "naturalistic_datasets_and_results", source)

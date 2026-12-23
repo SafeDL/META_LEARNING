@@ -4,8 +4,9 @@ Groups replays by static map topology (SrS, SX, SSrS, O) so Panda3D opens at mos
 MetaDriveEnv per topology, rendering:
   1) All 26 effective Platform B (scene x ADS) scientific GIFs in scenario subfolders;
   2) Five top-level canonical showcase GIFs (MD-S1..MD-S4 + rounD multi-lane roundabout);
-  3) Publication collision atlas figures/manuscript/metadrive_collision_scenes.png;
-  4) Pure-MetaDrive 3D naturalistic showcase figures/manuscript/naturalistic_simulator_executions.png.
+  3) Publication collision atlas figures/manuscript/metadrive_collision_scenes.png.
+
+The separate naturalistic_gmm_replays entry point owns the four-domain execution plate.
 
 Run with the pinned runtime:
   $env:PYTHONPATH=".;cache\\metadrive_agents\\metadrive;cache\\metadrive_agents\\physics_runtime"
@@ -30,9 +31,6 @@ from PIL import Image
 from experiments.plotting.animation import save_gif
 from experiments.plotting.export import finish
 from experiments.plotting.manuscript import AUDITS_DIR, FIGURES_DIR
-from experiments.plotting.manuscript.naturalistic_sim import (
-    render_naturalistic_simulator_figure,
-)
 from experiments.plotting.manuscript.theme import (
     INK,
     apply_ieee_style,
@@ -356,6 +354,8 @@ def _paint_ego_vehicle(vehicle) -> None:
 def _capture_map_batch(
     map_spec: str,
     jobs: list[tuple[str, SimpleNamespace, list[int]]],
+    *,
+    camera_pose=None,
 ) -> dict[str, dict[int, np.ndarray]]:
     """Open ONE MetaDriveEnv for map_spec and capture zero-step RGB frames for every job."""
     from direct.task import Task
@@ -458,19 +458,24 @@ def _capture_map_batch(
                         x, y, yaw = map(float, replay.actors[name][idx, :3])
                         v.set_position((x, y), height=heights[name])
                         v.set_heading_theta(yaw)
-                    ex, ey, eyaw = map(float, replay.actors["ego"][idx, :3])
-                    dx, dy = cos(eyaw), sin(eyaw)
-                    tx, ty = focus[idx, :2] - (ex, ey)
-                    cam.setPos(ex - chase_dist * dx, ey - chase_dist * dy, chase_h)
-                    forward = tx * dx + ty * dy + chase_dist
-                    side = -tx * dy + ty * dx
-                    yaw_off = float(np.clip(0.25 * atan2(side, max(8.0, forward)), -0.18, 0.18))
-                    offset = (LOOK_AHEAD_M + chase_dist) * tan(yaw_off)
-                    cam.lookAt(
-                        ex + LOOK_AHEAD_M * dx - offset * dy,
-                        ey + LOOK_AHEAD_M * dy + offset * dx,
-                        LOOK_HEIGHT_M,
-                    )
+                    if camera_pose is not None:
+                        position, aim = camera_pose(replay, idx)
+                        cam.setPos(*position)
+                        cam.lookAt(*aim)
+                    else:
+                        ex, ey, eyaw = map(float, replay.actors["ego"][idx, :3])
+                        dx, dy = cos(eyaw), sin(eyaw)
+                        tx, ty = focus[idx, :2] - (ex, ey)
+                        cam.setPos(ex - chase_dist * dx, ey - chase_dist * dy, chase_h)
+                        forward = tx * dx + ty * dy + chase_dist
+                        side = -tx * dy + ty * dx
+                        yaw_off = float(np.clip(0.25 * atan2(side, max(8.0, forward)), -0.18, 0.18))
+                        offset = (LOOK_AHEAD_M + chase_dist) * tan(yaw_off)
+                        cam.lookAt(
+                            ex + LOOK_AHEAD_M * dx - offset * dy,
+                            ey + LOOK_AHEAD_M * dy + offset * dx,
+                            LOOK_HEIGHT_M,
+                        )
                     engine.camera.setPos(cam.getPos())
                     engine.camera.setHpr(cam.getHpr())
                     engine.pssm.update(Task)
@@ -713,7 +718,6 @@ def main() -> None:
     jobs_by_map["O"].append(("roundabout_showcase", round_replay, list(range(len(round_replay.times)))))
 
     collision_rgb_by_key: dict[tuple[str, str], np.ndarray] = {}
-    round_rgb: np.ndarray | None = None
 
     for map_spec in ("SrS", "SX", "SSrS", "O"):
         jobs = jobs_by_map[map_spec]
@@ -722,7 +726,6 @@ def main() -> None:
         for job_id, replay, _ in jobs:
             frames = rgb_batch[job_id]
             if job_id == "roundabout_showcase":
-                round_rgb = frames[replay.collision]
                 gif_path = _render_gif(
                     "rounD · Multi-lane roundabout",
                     (0.0, 0.0),
@@ -756,21 +759,6 @@ def main() -> None:
         ("two_vehicle_unprotected_left_turn", "frenet_lattice"),
     ]
     _render_atlas(showcase_order, replays_by_key, collision_rgb_by_key)
-
-    s1_key = ("ramp_arrival_strata", "coptidice")
-    s3_key = ("two_vehicle_t_junction_merge", "cbf_qp")
-    s2_key = ("two_vehicle_unsignalized_intersection", "cbf_qp")
-    assert round_rgb is not None
-    render_naturalistic_simulator_figure(
-        replays_by_key[s1_key],
-        collision_rgb_by_key[s1_key],
-        replays_by_key[s3_key],
-        collision_rgb_by_key[s3_key],
-        replays_by_key[s2_key],
-        collision_rgb_by_key[s2_key],
-        round_replay,
-        round_rgb,
-    )
 
     catalog = {
         "platform": "MetaDrive",

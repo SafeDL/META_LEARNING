@@ -6,23 +6,17 @@ import numpy as np
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
-from experiments.plotting.manuscript.data import (
-    aggregate_exposure_risk_curves,
-    extract_paired,
-    load_result,
-)
+from experiments.plotting.manuscript.data import extract_paired, load_result
 from experiments.plotting.manuscript.theme import (
     GRAY_CTRL,
     HERO_CRIMSON,
     HERO_NAVY,
-    HERO_STEEL,
     INK,
     METHOD_STYLE,
     OCHRE_ADS,
+    PLUM_BO,
     SLATE_CTRL,
     TEAL_ADS,
-    WARN_CORAL,
-    ZERO_COLOR,
     apply_ieee_style,
     draw_grouped_interval_bars,
     draw_single_interval_bars,
@@ -33,166 +27,130 @@ from experiments.plotting.manuscript.theme import (
 from experiments.plotting.style import WIDTH, plt
 
 
-def draw_rq5_naturalistic_exposure():
-    """4-panel IEEE figure for RQ5 naturalistic KDE exposure transfer and log-nat-tilt."""
-    apply_ieee_style()
-    ne = load_result("naturalistic_exposure.json.gz")
-    et = load_result("exposure_tilt.json.gz")
-    beta_star = float(et["beta"])
-
-    fig, axes = plt.subplots(2, 2, figsize=(WIDTH, 5.55))
-    fig.subplots_adjust(left=0.085, right=0.985, top=0.930, bottom=0.148, wspace=0.24, hspace=0.43)
-    ax_a, ax_b, ax_c, ax_d = axes.flat
-
-    # Panel a: Passive naturalistic W-AURC gain across 74 and 43 tasks
-    base_a = [
-        ("huang_bo_rf", "Huang-\nBO-RF"),
-        ("atslg", "ATSLG"),
-        ("hyperbo", "HyperBO"),
-        ("rgpe_mean", "RGPE-\nMean"),
-        ("scenario_fuzz", "Scenario-\nFuzz"),
-        ("gp50", "GP50"),
-        ("strict", "Strict"),
-    ]
-    g_all = ne["groups"]["被动暴露 · 全部 74 项"]
-    g_low = ne["groups"]["被动暴露 · 低碰撞率 43 项 / 17 块"]
-    d_all = [extract_paired(g_all, f"manifold vs {k}", "w_aurc") for k, _ in base_a]
-    d_low = [extract_paired(g_low, f"manifold vs {k}", "w_aurc") for k, _ in base_a]
-    panel_header(ax_a, 0, "Passive naturalistic transfer (4-dataset KDE)")
+def _gmm_contrasts(ax, discovery, labels, reference):
+    """Plot sealed paired differences, retaining the ADS-block intervals and signs."""
+    contrasts, bars = {}, []
+    for key, title, color in (("positive", "Primary", HERO_CRIMSON), ("sparse", "True-Sparse", HERO_NAVY)):
+        group = discovery[key]
+        name = f"{title} ({group['tasks']} / {group['blocks']})"
+        values = {}
+        for arm, label in labels.items():
+            method = METHOD_STYLE[arm]["label"] if reference == "baseline" else label.replace("\n", " ")
+            values[method] = extract_paired(group["manifold"], arm, "aurc")
+        contrasts[name] = values
+        bars.append(dict(values=[v["estimate"] for v in values.values()],
+                         ci_lo=[v["ci_lo"] for v in values.values()],
+                         ci_hi=[v["ci_hi"] for v in values.values()], color=color))
     draw_grouped_interval_bars(
-        ax_a,
-        [lbl for _, lbl in base_a],
-        [
-            {"values": [d["estimate"] for d in d_all], "ci_lo": [d["ci_lo"] for d in d_all], "ci_hi": [d["ci_hi"] for d in d_all], "color": HERO_CRIMSON},
-            {"values": [d["estimate"] for d in d_low], "ci_lo": [d["ci_lo"] for d in d_low], "ci_hi": [d["ci_hi"] for d in d_low], "color": HERO_NAVY},
-        ],
-        ylabel="ΔW-AURC vs. baseline (↑)",
-        fmt=".2f",
-        value_fontsize=6.05,
-        xlabel_fontsize=6.35,
-        top_pad=0.35,
-        bottom_pad=0.14,
-        stagger_close_pairs=True,
+        ax, list(labels.values()), bars, ylabel=f"ΔAURC (Ours − {reference})",
+        show_values=False, xlabel_fontsize=6.5, capsize=1.6, top_pad=0.10, bottom_pad=0.065,
     )
-    ax_a.legend(
-        handles=[
-            Patch(facecolor=HERO_CRIMSON, label="Combined A+B (74 / 20)"),
-            Patch(facecolor=HERO_NAVY, label="Low-Rate (43 / 17)"),
-        ],
-        loc="upper left",
-        fontsize=6.4,
-        frameon=True,
-        facecolor="white",
-        edgecolor="#E2E8F0",
-    )
+    # The last four effects are small compared with the first two intervals.
+    if reference == "variant":
+        anchor = max(max(row["ci_hi"][2:]) for row in bars)
+        for j in range(2, len(labels)):
+            for row, offset in zip(bars, (21, 13)):
+                ax.annotate(f"{row['values'][j]:+.4f}".replace("-", "−"), (j, anchor),
+                            xytext=(0, offset), textcoords="offset points", ha="center",
+                            va="center", color=row["color"], fontsize=6.35)
+    return contrasts
 
-    # Panel b: Active log-nat-tilt 96-fold LOO Pareto calibration curve vs beta
-    panel_header(ax_b, 1, "96-fold LOO calibration of log-exposure tilt β")
-    beta_keys = sorted(et["curve"].keys(), key=float)
-    betas = [float(bk) for bk in beta_keys]
-    w_aurc = [float(et["curve"][bk]["w_aurc"]) for bk in beta_keys]
-    top100 = [float(et["curve"][bk]["top100"]) for bk in beta_keys]
-    raw_aurc = [float(et["curve"][bk]["aurc"]) for bk in beta_keys]
 
-    ax_b.plot(betas, top100, color=HERO_NAVY, ls="-", marker="s", lw=1.65, ms=4.0, label="Top-100 risk mass (↑)", zorder=5)
-    ax_b.plot(betas, w_aurc, color=HERO_CRIMSON, ls="-", marker="o", lw=1.65, ms=4.2, mec="white", mew=0.45, label="Exposure W-AURC (↑)", zorder=6)
-    ax_b.plot(betas, raw_aurc, color=TEAL_ADS, ls="--", marker="^", lw=1.45, ms=3.9, label="Unweighted AURC (↑)", zorder=4)
-    ax_b.axvline(beta_star, color=ZERO_COLOR, ls=":", lw=1.0, zorder=2)
-    ax_b.text(beta_star - 0.014, 0.746, f"Frozen β* = {beta_star:.2f}", ha="right", va="bottom", fontsize=6.5, fontweight="bold", color=ZERO_COLOR)
-    style_value_axis(ax_b, zero_line=False)
-    ax_b.set_xticks(betas)
-    ax_b.set_xticklabels([f"{b:.2f}" for b in betas], fontsize=6.9)
-    ax_b.set_xlabel("Log-exposure tilt strength β", fontsize=7.6)
-    ax_b.set_ylabel("96-fold LOO score (↑)")
-    ax_b.set_ylim(0.742, 0.885)
-    ax_b.set_xlim(-0.025, 0.53)
-    ax_b.legend(loc="upper left", fontsize=6.45, frameon=True, facecolor="white", edgecolor="#E2E8F0")
-
-    # Panel c: Active target verification on Low-Rate 43 / 17
-    act_specs = [
-        ("manifold", "Ours", HERO_CRIMSON),
-        ("hyperbo", "HyperBO", METHOD_STYLE["hyperbo"]["color"]),
-        ("huang_bo_rf", "Huang-\nBO-RF", METHOD_STYLE["huang_bo_rf"]["color"]),
-        ("atslg", "ATSLG", METHOD_STYLE["atslg"]["color"]),
-        ("gp50", "GP50", METHOD_STYLE["gp50"]["color"]),
-        ("strict", "Strict", METHOD_STYLE["strict"]["color"]),
-        ("exposure", "Naive\n" + r"$w\cdot\hat{p}$", WARN_CORAL),
-    ]
-    et_grp = et["groups"]["低碰撞率 43 项 / 17 块"]
-    act_items = [extract_paired(et_grp, f"log_nat_tilt vs {k}", "w_aurc") for k, _, _ in act_specs]
-    panel_header(ax_c, 2, "Active tilt gain on Low-Rate (43 / 17)")
-    draw_single_interval_bars(
-        ax_c,
-        [lbl for _, lbl, _ in act_specs],
-        [d["estimate"] for d in act_items],
-        [d["ci_lo"] for d in act_items],
-        [d["ci_hi"] for d in act_items],
-        [col for _, _, col in act_specs],
-        ylabel="ΔW-AURC (Tilt − ref., ↑)",
-        fmt=".2f",
-        value_fontsize=6.15,
-        xlabel_fontsize=6.35,
-        top_pad=0.28,
-        bottom_pad=0.14,
-    )
-
-    # Panel d: Cumulative naturalistic risk capture Risk@k / risk_total (k = 20..180 common budget)
-    panel_header(ax_d, 3, "Cumulative naturalistic risk capture (43 / 17)")
-    budgets = (20, 50, 100, 150, 180)
-    risk_methods = ("log_nat_tilt", "manifold", "hyperbo", "huang_bo_rf", "atslg", "gp50", "strict", "exposure")
-    risk_curves = aggregate_exposure_risk_curves(et, risk_methods, budgets)
-    for m in risk_methods:
-        st = METHOD_STYLE[m]
-        ys = risk_curves[m]
-        ax_d.plot(
-            budgets,
-            ys,
-            color=st["color"],
-            ls=st["ls"],
-            marker=st["marker"],
-            lw=st["lw"],
-            ms=st["ms"],
-            mec="white" if m in ("manifold", "log_nat_tilt") else st["color"],
-            mew=0.45,
-            label=st["label"],
-            zorder=st["zorder"],
-        )
-    style_value_axis(ax_d, zero_line=False)
-    ax_d.set_xticks(budgets)
-    ax_d.set_xticklabels([str(k) for k in budgets], fontsize=6.9)
-    ax_d.set_xlabel("Paid query budget k (common cap = 180)", fontsize=7.6)
-    ax_d.set_ylabel("Captured risk fraction (↑)")
-    ax_d.set_ylim(0.0, 1.04)
-    ax_d.set_xlim(14, 186)
-    ax_d.legend(loc="lower right", fontsize=6.2, frameon=True, facecolor="white", edgecolor="#E2E8F0", ncol=2, columnspacing=0.60, handlelength=1.4)
-
-    handles = [
-        Patch(facecolor=HERO_CRIMSON, label="Panel a: Combined A+B (74 / 20) · Panel c: vs. Ours"),
-        Patch(facecolor=HERO_NAVY, label="Panel a: Low-Rate (43 / 17) · Panel d: Ours (log-nat-tilt)"),
-        Patch(facecolor=WARN_CORAL, label=r"Naive multiplicative weighting $w\cdot\hat{p}$ (collapse)"),
-        Line2D([], [], color=INK, lw=0.8, marker="|", ms=5.5, ls="none", label="95% ADS-block bootstrap CI"),
-    ]
-    source_data = {
-        "figure": "rq5_naturalistic_exposure",
-        "beta_star": beta_star,
-        "panel_a_combined_ab": {k: d_all[i] for i, (k, _) in enumerate(base_a)},
-        "panel_a_low_rate": {k: d_low[i] for i, (k, _) in enumerate(base_a)},
-        "panel_b_loo_curve": et["curve"],
-        "panel_c_active_low_rate": {k: act_items[i] for i, (k, _, _) in enumerate(act_specs)},
-        "panel_d_risk_capture_budgets": list(budgets),
-        "panel_d_risk_capture": {m: [round(v, 5) for v in vs] for m, vs in risk_curves.items()},
+def _cold_start(ax, group):
+    budgets = [10, 20, 50, 100, 180]
+    curves = {}
+    styles = {
+        "no_offline_rss": dict(label="No offline RSS", color=HERO_NAVY, ls="--", marker="s"),
+        "random": dict(METHOD_STYLE["random"], color=SLATE_CTRL, marker="o", ls=":"),
     }
-    return save_manuscript_figure(
-        fig,
-        list(axes.flat),
-        "rq5_naturalistic_exposure",
-        source_data,
-        handles,
-        ncol=2,
-        legend_y=0.014,
-        legend_fontsize=6.85,
-        columnspacing=1.2,
-    )
+    for arm in ("manifold", "hyperbo", "no_offline_rss", "huang_bo_rf", "rgpe_mean",
+                "gp50", "atslg", "strict", "random"):
+        style = styles[arm] if arm in styles else METHOD_STYLE[arm]
+        hits = [group["means"][arm][f"hits{k}"] for k in budgets]
+        curves[style["label"]] = hits
+        ours = arm == "manifold"
+        ax.plot(budgets, hits, label=style["label"], color=style["color"], ls=style["ls"],
+                marker=style["marker"], ms=3.7 if ours else 3.1, lw=1.55 if ours else 1.05,
+                markerfacecolor=HERO_CRIMSON if ours else "white", markeredgewidth=0.8,
+                zorder=style.get("zorder", 5))
+    ax.set(xlim=(4, 186), xticks=budgets, ylim=(0, 52), xlabel="Paid queries K", ylabel="Cumulative hits C(K)")
+    style_value_axis(ax, zero_line=False)
+    ax.legend(loc="upper left", ncol=2, frameon=False, fontsize=6.6, columnspacing=0.95,
+              handlelength=2.15, handletextpad=0.48, labelspacing=0.45)
+    return {"prefix": 5, "tasks": group["tasks"], "ADS blocks": group["blocks"], "K": budgets, "C(K)": curves}
+
+
+def _calibration_throughput(ax, group):
+    # "nll" uses all 1,180 remaining cases. "nll20" uses the separate 1,100-case longitudinal holdout.
+    offsets = {
+        "manifold": (6, 0), "hyperbo": (5, 0), "huang_bo_rf": (-3, -9),
+        "atslg": (-5, 1), "gp50": (-5, 1), "strict": (-5, 0), "pooled": (5, -3),
+        "static": (-5, 0), "scenario_fuzz": (0, 7), "rgpe_mean": (0, 0),
+    }
+    ax.set(xlim=(0.22, 0.67), xticks=np.arange(0.25, 0.66, 0.05), ylim=(51, 98),
+           xlabel="NLL@20 (↓)", ylabel="Common-window hits (↑)")
+    style_value_axis(ax, zero_line=False)
+    points = {}
+    for arm, (dx, dy) in offsets.items():
+        m, style = group["means"][arm], METHOD_STYLE[arm]
+        x, y, seconds = m["nll"], m["hits_measured"], m["decision_s"]
+        device = "GPU" if m["gpu_mb"] else "CPU"
+        label = style["label"]
+        points[label] = {"NLL@20": x, "hits": y, "decision_s": seconds, "device": device}
+        if x > ax.get_xlim()[1]:
+            ax.annotate(f"{label} ({x:.3f}, {y:.1f}) →", (ax.get_xlim()[1], y),
+                        xytext=(0, 21), textcoords="offset points", ha="right",
+                        va="center", color=style["color"], fontsize=6.6)
+            continue
+        ours = arm == "manifold"
+        ax.scatter(x, y, s=38 if ours else 24, marker=style["marker"] if arm not in ("static", "pooled") else "s",
+                   color=PLUM_BO if arm == "pooled" else style["color"], linewidths=1, zorder=4)
+        if ours:
+            label = f"Ours  ({x:.3f}, {y:.2f})  ·  {seconds:.1f} s {device}"
+        elif arm == "pooled":
+            label += f"  ·  {seconds:.1f} s {device}"
+        ax.annotate(label, (x, y), xytext=(dx, dy), textcoords="offset points",
+                    ha="left" if dx > 0 else "right" if dx < 0 else "center", va="center",
+                    color=HERO_CRIMSON if ours else INK, fontsize=6.8, fontweight="bold" if ours else "normal")
+    return {"tasks": group["tasks"], "prefix": 20, "remaining_cases": 1180, "methods": points}
+
+
+def draw_rq5_naturalistic_exposure():
+    """Discovery, mechanism, cold start and calibration on one six-scene MetaDrive pool."""
+    apply_ieee_style()
+    report = load_result("naturalistic_gmm_benchmark.json.gz")
+    discovery = report["groups"]["discovery"]
+    cold = report["groups"]["cold_start"]["sparse"]
+    fig, axes = plt.subplots(2, 2, figsize=(WIDTH, 5.75))
+    fig.subplots_adjust(left=0.082, right=0.982, top=0.889, bottom=0.090, wspace=0.235, hspace=0.39)
+    a, b, c, d = axes.flat
+    panel_header(a, 0, "Unified MetaDrive 3D GMM discovery gain")
+    panel_header(b, 1, "Mechanism ablations & M=6 vs. M=4")
+    panel_header(c, 2, f"Cold-start t₀ = 5 on true-sparse ({cold['tasks']} / {cold['blocks']})")
+    panel_header(d, 3, f"Calibration vs. common-window throughput ({discovery['all']['tasks']} tasks)")
+
+    baselines = {
+        "hyperbo": "HyperBO", "pooled": "Pooled\nGP", "huang_bo_rf": "Huang-\nBO-RF",
+        "rgpe_mean": "RGPE-\nMean", "gp50": "GP50", "atslg": "ATSLG",
+        "strict": "Strict", "scenario_fuzz": "Scenario\nFuzz",
+    }
+    variants = {
+        "no_offline_rss": "No offline\nRSS", "manifold_m4": "Ours\n(M=4)", "prob_ucb": "Prob.\nUCB",
+        "full_var_lq": "Full latent\nvar.", "flat_uniform": "Flat\nuniform", "latent_greedy": "Latent\ngreedy",
+    }
+    gains = _gmm_contrasts(a, discovery, baselines, "baseline")
+    ablations = _gmm_contrasts(b, discovery, variants, "variant")
+    handles = [Patch(facecolor=color, label=name) for name, color in zip(gains, (HERO_CRIMSON, HERO_NAVY))]
+    handles.append(Line2D([], [], lw=0.75, marker="|", color=INK, label="95% paired ADS-block bootstrap CI"))
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.997), ncol=3,
+               frameon=False, fontsize=7.25, columnspacing=2.0, handletextpad=0.6)
+    source = {
+        "figure": "rq5_naturalistic_exposure", "platform": "MetaDrive 3D", "seeds": report["seeds"],
+        "bootstrap": report["bootstrap"], "cohort_counts": "tasks / ADS blocks",
+        "panel_a": gains, "panel_b": ablations, "panel_c": _cold_start(c, cold),
+        "panel_d": _calibration_throughput(d, discovery["all"]),
+    }
+    return save_manuscript_figure(fig, list(axes.flat), "rq5_naturalistic_exposure", source)
 
 
 def draw_rq5_robustness_and_highdim():

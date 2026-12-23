@@ -3,7 +3,7 @@
 `MetaDrive`（平台 B）静帧合图与实时科研 GIF 均采用锁定 `MetaDrive 0.4.3 + Panda3D 1.10.13` 原生 `1920 × 1080` 后追 RGB 相机配同帧米制俯视图；仅读取封存原生执行轨迹逐帧摆位截图，**零策略推理、零物理步进**。统一采用低饱和高清晰同色系编码：酒红色标自车（`#9B3B48`）、牛津灰蓝标实际碰撞交互车（`#2C4D6E`）、冷岩银灰标背景交通车（`#667587` / 3D 银灰车漆），深酒红框标记原生碰撞，比例尺总长 `10 m`（半格 `5 m`），帧间隔为原生 `0.1 s`。
 
 - 静态碰撞合图：[metadrive_collision_scenes.png](../manuscript/metadrive_collision_scenes.png)（`2160×1035 px`，`300 dpi PNG`，四正式场景全部 3 车清晰同框）
-- 纯 `MetaDrive 3D` 自然驾驶执行图：[naturalistic_simulator_executions.png](../manuscript/naturalistic_simulator_executions.png)（`exiD / inD / rounD` 四行纯 3D 实拍 + 同帧俯视 + 闭环暴露收益，`2160×1980 px`，`300 dpi PNG`）
+- 纯 `MetaDrive 3D` 自然驾驶执行图：[naturalistic_simulator_executions.png](../manuscript/naturalistic_simulator_executions.png)（`highD / exiD / inD / rounD` 四行原生 3D 碰撞帧、同帧俯视图与闭环召回曲线，`2160×2070 px`，`300 dpi PNG`）
 - `HighwayEnv` 静帧合图：[highway_collision_scenes.png](../manuscript/highway_collision_scenes.png)（`2160×1785 px`，`300 dpi PNG`，`highD` 校准四直道场景）
 - 完整机器可读索引与审校 JSON：[metadrive_replay_catalog.json](../../results/manifold_transfer/figures/metadrive_replay_catalog.json)
 
@@ -50,9 +50,29 @@
 | `MD-S4 · Unprotected left turn` | `Macro-DQN` | Macro RL | `845` | `26` | `55` | `2.9 s` | `0.000` | [unprotected_left_turn/Macro-DQN.gif](metadrive/unprotected_left_turn/Macro-DQN.gif) |
 | `MD-S4 · Unprotected left turn` | `PPO-MD` | RL | `259` | `115` | `110` | `3.4 s` | `0.031` | [unprotected_left_turn/PPO-MD.gif](metadrive/unprotected_left_turn/PPO-MD.gif) |
 
-## 三、一键复现命令
+## 三、平台 B 一键复现命令
 
 ```powershell
 $env:PYTHONPATH = ".;cache\metadrive_agents\metadrive;cache\metadrive_agents\physics_runtime"
 cache\metadrive_agents\runtime\Scripts\python.exe -B -m experiments.plotting.manuscript.metadrive_replays
+```
+
+## 四、四域自然驾驶 GMM 闭环回放
+
+[六场景 GIF 目录](metadrive/naturalistic_gmm/)与[机器可读索引](../../results/manifold_transfer/figures/naturalistic_gmm_replay_catalog.json)对应种子 11 的 `Ours` 发现账本。K 为该案例首次付费揭示的序号，包含 20 次共同前缀。六例均为自车碰撞，无背景车辆间接触，转向反号率均为 0。回放保留每个 0.1 s 采样帧，碰撞帧停留 0.5 s。
+
+| 功能场景 | 地图 | ADS | 案例号 | K | 碰撞时刻 | 3D 与同帧俯视图 |
+|---|---|---|---:|---:|---:|---|
+| highD LVD | SSSS | Macro-DQN | 308 | 99 | 4.1 s | [回放](metadrive/naturalistic_gmm/highD_LVD.gif) |
+| highD Cut-In | SSSS | CBF-QP | 728 | 78 | 2.4 s | [回放](metadrive/naturalistic_gmm/highD_CutIn.gif) |
+| exiD Merging | SrS | Frenet-Lattice | 23 | 36 | 3.1 s | [回放](metadrive/naturalistic_gmm/exiD_Merging.gif) |
+| inD SCP | SX | Frenet-Lattice | 366 | 108 | 2.5 s | [回放](metadrive/naturalistic_gmm/inD_SCP.gif) |
+| inD LTAP-OD | SX | COptiDICE | 820 | 39 | 4.0 s | [回放](metadrive/naturalistic_gmm/inD_LTAP_OD.gif) |
+| rounD Roundabout | O | PPO-MD | 397 | 69 | 2.6 s | [回放](metadrive/naturalistic_gmm/rounD_Roundabout.gif) |
+
+在仓库根目录运行以下命令可同时生成六份 GIF、索引和[四域执行图](../manuscript/naturalistic_simulator_executions.png)。图中的 R(K) 为前 K 次付费查询命中数除以同一任务的全池碰撞总数，金星标出所示案例的发现步。
+
+```powershell
+$env:PYTHONPATH = ".;cache\metadrive_agents\metadrive;cache\metadrive_agents\physics_runtime;cache\metadrive_agents\OSRL"
+cache\metadrive_agents\runtime\Scripts\python.exe -B -m experiments.plotting.manuscript.naturalistic_gmm_replays
 ```
