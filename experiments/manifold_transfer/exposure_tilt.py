@@ -1,5 +1,4 @@
 """Calibrate the log exposure term on held historical policies before target replay."""
-import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from hashlib import sha256
 from pathlib import Path

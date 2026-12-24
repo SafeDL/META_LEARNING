@@ -138,7 +138,7 @@ def margins(task):
 
 
 def prepare():
-    from experiments.regression.matrix import scene_tasks
+    from experiments.comparisons.regression.matrix import scene_tasks
 
     inputs = []
     seen = set()

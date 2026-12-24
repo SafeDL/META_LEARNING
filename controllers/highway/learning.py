@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from simulator.highway.observation import policy_observation
+from driving_envs.highway.observation import policy_observation
 
 from .control import Control, lane_steering
 

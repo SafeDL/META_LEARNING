@@ -9,7 +9,7 @@ import numpy as np
 import psutil
 import torch
 
-from experiments.metadrive_transfer.gate_zero import initialize_runtime
+from experiments.collection.metadrive.gate_zero import initialize_runtime
 from experiments.storage import freeze, read_json, sha256_file
 from testing_methods.baselines.scenario_fuzz import model, pool
 from testing_methods.common.response import archive_fingerprints
@@ -58,7 +58,7 @@ def run(collector):
         model=sha256_file(Path(model.__file__)),pool=sha256_file(Path(pool.__file__)),
         config=asdict(model.DEFAULT),selection=asdict(pool.DEFAULT),device=model.TRAINING_DEVICE,
         feedback="paid collision and existing interpolated MetaDrive driving quality on safe episodes",
-        quality=sha256_file(ROOT/"experiments/metadrive_transfer/external_baselines.py")))
+        quality=sha256_file(ROOT/"experiments/collection/metadrive/external_baselines.py")))
     path = FUZZ/"risk.pt"
     if not path.exists():
         model.train(history,path,graph_fn=graph_fn,graph_definition=definition)

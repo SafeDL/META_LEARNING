@@ -6,8 +6,8 @@ from time import perf_counter
 import numpy as np
 import torch
 
-from experiments.costs import measure_resources
 from experiments.initialization import initial_indices
+from experiments.manifold_transfer.reports import report_path
 from experiments.parallel import initialize_worker
 from experiments.rss import measurement_contract
 from experiments.storage import read_json, sha256_file, write_json
@@ -39,7 +39,7 @@ def demand(domain):
 
 def rank(oracle, candidates, domain, method, initial_indices, history):
     # Each invocation runs in its own spawned process. Only replace the platform-specific geometry.
-    from experiments.regression.fixed_replay import fixed_selector
+    from experiments.comparisons.regression.fixed_replay import fixed_selector
     from testing_methods.baselines.birchler_greedy import method as birchler
     from testing_methods.baselines.detour import method as detour
     from testing_methods.baselines.sdc_scissor import method as scissor
@@ -202,7 +202,7 @@ def report(audit, tasks, rows, serial):
         from .paired_reports import ANCHOR, PROTOCOL
         write_json(OUT / (NAME+".json.gz"), dict(**meta, rows=[], groups={}, calibration=ANCHOR,
                    new_physical_calls=0, max_error=audit["error"], nonfinite=0))
-        (OUT / (NAME+".md")).write_text("\n".join(["# 原生换权盲准入", PROTOCOL, *lines]), encoding="utf8")
+        report_path(NAME).write_text("\n".join(["# 原生换权盲准入", PROTOCOL, *lines]), encoding="utf8")
         return
     offline = [{k: t[k] for k in ("ads", "scene", "version", "offline")} for t in tasks]
     total = sum(v["wall_s"] for t in tasks for v in t["offline"].values() if "history" in v)

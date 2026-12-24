@@ -5,7 +5,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 from controllers.highway.catalog import BY_ID
 from controllers.highway.contracts import runtime_contract
-from experiments.atbd.interactive.highway_scenes import _ensure_highway_paths, load_highway_ads
+from experiments.collection.interactive.highway_scenes import _ensure_highway_paths, load_highway_ads
 from experiments.parallel import initialize_worker, prepare_processes
 from experiments.qualification import qualify, course_contract
 from experiments.storage import freeze, read_json, write_json

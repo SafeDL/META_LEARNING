@@ -7,6 +7,7 @@ from math import fsum
 import numpy as np
 
 from experiments.low_rate.paired import effect
+from experiments.manifold_transfer.reports import report_path
 from experiments.storage import read_json, write_json
 
 from .folds import OUT
@@ -162,7 +163,7 @@ def render(data):
              "", f"最大绝对误差 {res['error']:.6g}。门控 {err['gate']:.6g}，矩与概率 {err['moments']:.6g}，"
              f"直接采集分 {err['score']:.6g}，独立复算混合 CDF {err['cdf']:.6g}。"
              "所有轨迹均核对预算、无重复、共同前缀及付费标签，五个同门控臂另核对前缀后整份预测。"
-             "有效数值无 NaN 或 Inf。逐种子指标、逐折均值、分组配对和受损折清单见 [压缩汇总](antihijack.json.gz)。"]
+             "有效数值无 NaN 或 Inf。逐种子指标、逐折均值、分组配对和受损折清单见 本地压缩汇总 `results/manifold_transfer/antihijack.json.gz`。"]
     timing = []
     for a in NAMES:
         runs = [s[a] for f in folds for s in f["seeds"]]
@@ -213,5 +214,5 @@ def publish(folds, plan, wall):
     data = aggregate(folds, plan, wall)
     markdown = render(data)
     write_json(OUT / "antihijack.json.gz", data)
-    (OUT / "antihijack.md").write_text(markdown, encoding="utf-8")
+    report_path("antihijack").write_text(markdown, encoding="utf-8")
     print(data["resources"])

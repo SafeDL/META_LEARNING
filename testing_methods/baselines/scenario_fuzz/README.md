@@ -30,12 +30,12 @@
 
 ## 接入与验证
 
-`train` 和 `load` 管理分类器，`run` 在固定候选库中选例。HighwayEnv 的公开图分别为跟车制动、受限切入、切出露障碍和侧向侵入保留一、三、两和两条车道，并编码前车制动、变道路径、护航车辆以及静态障碍。训练与推理共用公开图入口，每场景使用 4,000 条冻结历史响应训练。 [分类器](model.py) · [选例](pool.py) · [公开图](formal_graphs.py) · [正式模型](../../../results/unified_ablation/comparative_evaluation/highway/models/)
+`train` 和 `load` 管理分类器，`run` 在固定候选库中选例。HighwayEnv 的公开图分别为跟车制动、受限切入、切出露障碍和侧向侵入保留一、三、两和两条车道，并编码前车制动、变道路径、护航车辆以及静态障碍。训练与推理共用公开图入口，每场景使用 4,000 条冻结历史响应训练。 [分类器](model.py) · [选例](pool.py) · [公开图](formal_graphs.py) · [主基准对比](../../../results/reports/discovery/benchmark_summary.md)
 
 ~~~powershell
 python -B -m pytest tests/baselines/test_scenario_fuzz.py tests/baselines/test_scenario_fuzz_pool.py tests/baselines/test_driving_quality.py -q
 ~~~
 
-12-ADS 五种子对照见[预算内碰撞发现结果](../../../results/lifelong_transfer/README.md#跨系统碰撞发现与少反馈预测)。
+12-ADS 五种子对照见[预算内碰撞发现结果](../../../results/reports/discovery/paired.md)。
 
 训练设备由 [parallel.py](../../../experiments/parallel.py) 的 `TRAINING_DEVICE` 固定，默认 CPU，显式 CUDA 使用单个 GPU 训练进程；批大小和轮数保持原配置。加载及预算推理使用 CPU。

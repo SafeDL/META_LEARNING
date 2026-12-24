@@ -12,7 +12,11 @@ from experiments.storage import read_json, sha256_file
 from testing_methods.baselines import rgpe
 from testing_methods.common.response import archive_fingerprints
 from testing_methods.history_transfer.joint_learning import load
-from testing_methods.history_transfer.joint_likelihood import CollisionKernel, MarginScale, build_sources
+from testing_methods.history_transfer.joint_likelihood import (
+    CollisionKernel,
+    MarginScale,
+    build_sources,
+)
 
 from . import subset_training as subsets
 from .banks import discovery

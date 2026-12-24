@@ -11,12 +11,9 @@ from experiments.plotting.manuscript.theme import (
     GRAY_CTRL,
     HERO_CRIMSON,
     HERO_NAVY,
-    HERO_STEEL,
     INK,
     METHOD_STYLE,
-    OCHRE_ADS,
     SLATE_CTRL,
-    TEAL_ADS,
     apply_ieee_style,
     panel_header,
     save_manuscript_figure,
@@ -103,7 +100,7 @@ def draw_distribution_and_radar_profiles():
     reg_a = load_result("regression_recent.json.gz")
     lns = load_result("lazy_nystrom_scaling.json.gz")
     reg_b = load_result("metadrive_regression.json.gz")
-    summary = load_result("summary_rq1_to_rq4.json")
+    summary = load_result("benchmark_summary.json")
     timing = load_result("controlled_timing.json")
     ne = load_result("naturalistic_exposure.json.gz")
     hd = load_result("high_dim_stress.json.gz")

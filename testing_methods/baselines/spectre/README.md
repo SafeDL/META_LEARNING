@@ -13,6 +13,6 @@ SPECTRE 用旧版 ADS 的测试响应选择和排序新版的复测场景。PPO 
 
 原研究从已有执行属性排序。这里的历史测试用例与新版套件隔离，因此用近邻估计与执行结果有关的三项数值。驾驶需求与多样性可以在执行前直接计算。位置项保留原始需求计数，跟车与切入的范围为 0–4，切出与侧向侵入为 0–3，其余三项均为 0–1。因此，即使四项系数相同，驾驶需求的变化对位置得分也可能有更大影响。当前版本的全套件碰撞标签归评价端管理。本文分别报告种子 11 下四条 PPO 链和四条修订 DQN 链各 12 对结果。[实现](method.py)
 
-运行 `python -B -m experiments.regression.run_fixed replay --policy ppo --method spectre --workers 4`。各场景–版本的 `queries/<版本>/spectre_traffic_attributes/` 保存属性设置、准入历史指纹、完整后缀排序指纹和付费账本。`python -B -m experiments.regression.run_fixed report --policy ppo` 从准入历史与共同前缀重建完整排序，逐笔核对扣费，再按封存真值复算指标。[PPO 结果](../../../results/policy_regression/fixed_suite/README.md)
+运行 `python -B -m experiments.comparisons.regression.run_fixed replay --policy ppo --method spectre --workers 4`。各场景–版本的 `queries/<版本>/spectre_traffic_attributes/` 保存属性设置、准入历史指纹、完整后缀排序指纹和付费账本。`python -B -m experiments.comparisons.regression.run_fixed report --policy ppo` 从准入历史与共同前缀重建完整排序，逐笔核对扣费，再按封存真值复算指标。[固定套件复算入口](../../../experiments/comparisons/regression/README.md)
 
-修订 DQN 使用相同入口，将 `--policy ppo` 替换为 `--policy dqn`。2026-11-22 授权追加的 12 条回放使用相同交通属性设置与停止规则，全部排序及账本独立核对后纳入五方法矩阵。[修订 DQN 结果](../../../results/dqn_continual_learning/policy_regression/README.md)
+修订 DQN 使用相同入口，将 `--policy ppo` 替换为 `--policy dqn`。2026-11-22 授权追加的 12 条回放使用相同交通属性设置与停止规则，全部排序及账本独立核对后纳入五方法矩阵。[真实换权回归结果](../../../results/reports/regression/regression_recent.md)

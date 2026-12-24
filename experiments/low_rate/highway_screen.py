@@ -40,7 +40,7 @@ def run(scene, level, workers):
         if report["actor"] != identity(name) or not report["qualified"]:
             raise ValueError(name)
         actors[name] = dict(actor=report["actor"], qualification_sha256=sha256_file(path))
-    paths = ["experiments/low_rate/highway.py", "experiments/atbd/interactive/highway_scenes.py",
+    paths = ["experiments/low_rate/highway.py", "experiments/collection/interactive/highway_scenes.py",
              "experiments/rss.py", "experiments/low_rate/highway_screen.py", "controllers/highway/catalog.py"]
     freeze(root/"registration.json", dict(study=sha256_file(OUT/"registration.json"),
            scene=scene, level=level, actors=actors, code={p:sha256_file(ROOT/p) for p in paths},

@@ -14,22 +14,21 @@ from experiments.storage import read_json, sha256_file, write_json
 from testing_methods.baselines import recent
 from testing_methods.common.response import archive_fingerprints
 from testing_methods.history_transfer.inference import TARGET_PARAMETERS
-from testing_methods.history_transfer.joint_learning import train_target, load
+from testing_methods.history_transfer.joint_learning import load, train_target
 from testing_methods.history_transfer.joint_likelihood import (
-    StandardizedJointKernel,
     MarginScale,
+    StandardizedJointKernel,
     build_sources,
     evidence,
-    posterior,
     logistic_moments,
+    posterior,
 )
 from testing_methods.history_transfer.training import DEFAULT
-from testing_methods.selection import greedy_index
 
 from . import robustness_replay as rr
-from .folds import OUT, BANKS, histories
+from .folds import BANKS, OUT, histories
 from .paired_reports import SLOTS
-from .robustness_reports import BASE, KEYS, FIXED, matrix, publish
+from .robustness_reports import BASE, FIXED, KEYS, matrix, publish
 
 NAME = "high_dim_stress"
 CACHE = OUT / "high_dim"

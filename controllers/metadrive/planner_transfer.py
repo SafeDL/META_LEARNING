@@ -5,8 +5,8 @@ import math
 import numpy as np
 
 from controllers.highway.factory import create
-from simulator.highway.observation import VehicleState, VisibleWorld
-from simulator.metadrive.scenario.route_geometry import RoutePolyline
+from driving_envs.highway.observation import VehicleState, VisibleWorld
+from driving_envs.metadrive.scenario.route_geometry import RoutePolyline
 
 PLANNER_ID = "target_linear_mpc"
 

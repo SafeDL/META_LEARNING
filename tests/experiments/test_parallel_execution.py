@@ -14,9 +14,9 @@ import torch
 from controllers.highway.catalog import BY_ID
 from controllers.highway.factory import create
 from controllers.highway.learning import CHECKPOINT_ROOT
+from driving_envs.highway.observation import VehicleState, VisibleWorld
 from experiments import executions, parallel, storage
 from experiments.schema import QueryFeedback, SafetyMeasurements, Scenario
-from simulator.highway.observation import VehicleState, VisibleWorld
 
 
 def _thread_probe():

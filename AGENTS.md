@@ -8,10 +8,11 @@
 |---|---|
 | [testing_methods/](testing_methods/README.md) | 所提流形迁移核心算法（离线流形先验、在线残差后验、主动搜索与 Nyström 加速）及外部对比基线 |
 | [experiments/](experiments/README.md) | 逻辑场景参数空间、查询账本隔离、双平台（HighwayEnv / MetaDrive）评估、自然驾驶校准与论文图件 |
-| [controllers/](controllers/README.md) · [simulator/](simulator/README.md) | 被测 ADS 控制器、原生动力学、遮挡观测与闭环轨迹执行记录 |
+| [controllers/](controllers/README.md) · [driving_envs/](driving_envs/README.md) | 被测 ADS 控制器、原生动力学、遮挡观测与闭环轨迹执行记录 |
+| [natural_dataset/](natural_dataset/README.md) | 四域自然驾驶数据与已封存预处理观测数组（供论文复算与联合 GMM 校准读取） |
 | [tests/](tests/README.md) | 数值正确性、查询隔离、账本核验、配对统计与论文图件契约测试 |
 | [results/](results/README.md) | 封存登记、双平台原生真值库、模型权重、付费查询账本、自然驾驶密度与图件审校记录（清理前核对 [清洁规范](docs/CLEAN.md)） |
-| [figures/](figures/scene_replays/README.md) | 论文正式 `300 dpi PNG` 静态图件与 `MetaDrive` 零步进科研回放 GIF |
+| [figures/](figures/README.md) | 论文正式 `300 dpi PNG` 静态图件与双平台零步进轨迹回放 GIF |
 
 ## 2. 环境与常用检查
 

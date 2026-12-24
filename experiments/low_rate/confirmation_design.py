@@ -1,10 +1,10 @@
 """Draft physical designs only. Sampling never opens an ADS response or starts a rollout."""
 from collections import Counter
-from pathlib import Path
 
 import numpy as np
 
-from experiments.storage import read_json,sha256_file
+from experiments.source_registration import verify_sources
+from experiments.storage import read_json
 from .design import LEVELS,OUT
 from .highway_conflicts import WEAVING,DOUBLE,CUTOUT,FIELDS,script
 from .junction_conflicts import placements
@@ -98,7 +98,7 @@ def highway_key(kind,row):
 def geometry():
     path = OUT/"geometry/metadrive.json"
     record = read_json(path)
-    if (record["script"]!=sha256_file(Path(__file__).with_name("route_checks.py"))
+    if (not verify_sources({"experiments/low_rate/route_checks.py": record["script"]})
             or record["maps"]!=MAPS):
         raise ValueError("Changed route geometry")
     return {k:[[(q["ego_station_m"],q["actor_station_m"]) for q in row["geometry"].values()]

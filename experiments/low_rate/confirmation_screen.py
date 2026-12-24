@@ -9,7 +9,7 @@ import psutil
 from controllers.highway.low_rate_planners import PLANNERS
 from experiments.parallel import prepare_processes,initialize_worker
 from experiments.storage import freeze,read_json,sha256_file,write_json
-from experiments.metadrive_transfer.gate_zero import initialize_runtime,SEED
+from experiments.collection.metadrive.gate_zero import initialize_runtime,SEED
 from .design import HW_H,HW_T,MD_H,MD_T,OUT,ROOT,LEVELS
 from . import confirmation_design as cd
 from .highway_conflicts import execute,ENVIRONMENT_SEED,ROLES as HW_ROLES
@@ -83,9 +83,9 @@ def protocol():
     files = ["experiments/low_rate/"+p+".py" for p in (
         "confirmation_design","confirmation_screen","blind_gate","highway_conflicts","junction_conflicts",
         "route_checks","planner_checks","metadrive","design")]
-    files += ["experiments/atbd/interactive/highway_scenes.py","simulator/highway/reactive_traffic.py",
-              "experiments/rss.py","simulator/metadrive/scenario/adapters/intersection.py",
-              "experiments/metadrive_transfer/audit_feedback.py","controllers/highway/low_rate_planners.py"]
+    files += ["experiments/collection/interactive/highway_scenes.py","driving_envs/highway/reactive_traffic.py",
+              "experiments/rss.py","driving_envs/metadrive/scenario/adapters/intersection.py",
+              "experiments/collection/metadrive/audit_feedback.py","controllers/highway/low_rate_planners.py"]
     domains = {}
     for name,kind in cd.KINDS.items():
         hw = kind in HW_ROLES

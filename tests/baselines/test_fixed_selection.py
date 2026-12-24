@@ -14,7 +14,7 @@ from experiments.scenarios import FORMAL_SCENARIOS
 from experiments.schema import QueryFeedback, SafetyMeasurements
 from testing_methods.baselines.scenario_fuzz.graphs import graph
 from testing_methods.baselines.scenario_fuzz.model import ScenarioRiskNetwork, batch_graphs
-from testing_methods.selection import select_static, static_order
+from testing_methods.baselines.static_prior import select_static, static_order
 
 
 @pytest.mark.parametrize("kind", FORMAL_SCENARIOS)

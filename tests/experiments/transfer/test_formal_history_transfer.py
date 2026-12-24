@@ -11,6 +11,9 @@ from controllers.highway.catalog import (
 )
 from controllers.highway.control import Control
 from controllers.highway.factory import create
+from driving_envs.highway.collision_env import CollisionWorld
+from driving_envs.highway.timing import DECISION_DT, PHYSICS_DT
+from driving_envs.highway.training_env import DrivingEnv
 from experiments.executions import _execute_task
 from experiments.formal_scenarios import candidate_payload
 from experiments.highway_collection import BUDGET_METHODS, register
@@ -18,9 +21,6 @@ from experiments.qualification import COURSES, DEVELOPMENT_COURSES
 from experiments.scenarios import FORMAL_SCENARIOS, features
 from experiments.schema import Scenario
 from experiments.storage import read_json
-from simulator.highway.collision_env import CollisionWorld
-from simulator.highway.timing import DECISION_DT, PHYSICS_DT
-from simulator.highway.training_env import DrivingEnv
 
 
 def test_native_timing_cannot_be_overridden_in_constructor_or_reconfiguration():

@@ -7,16 +7,17 @@ import numpy as np
 import pytest
 import torch
 
-from experiments.manifold_transfer import study_replay, upgrade_contest as contest
+from experiments.manifold_transfer import study_replay
+from experiments.manifold_transfer import upgrade_contest as contest
 from experiments.manifold_transfer.dilution_stress import collapsed_atslg, contaminated
 from experiments.manifold_transfer.lock import CONFIG
 from experiments.parallel import initialize_worker
 from experiments.query import run_isolated
-from experiments.scenarios import features, sample
-from testing_methods.common.gp_laplace import PRIOR_JITTER, laplace
-from testing_methods.baselines import recent
-from testing_methods.common.response import ResponseArchive
 from experiments.rss import measurement_contract
+from experiments.scenarios import features, sample
+from testing_methods.baselines import recent
+from testing_methods.common.gp_laplace import PRIOR_JITTER, laplace
+from testing_methods.common.response import ResponseArchive
 from testing_methods.history_transfer.joint_likelihood import MarginScale, StandardizedJointKernel
 from testing_methods.manifold_transfer import search
 from testing_methods.manifold_transfer.posterior import Model

@@ -1,9 +1,11 @@
-import pytest
 import json
+
 import numpy as np
-from experiments.low_rate.reactive_storage import normalize
+import pytest
+
 from experiments.low_rate import confirmation_design as cd
 from experiments.low_rate import replacement_screen as blind
+from experiments.low_rate.reactive_storage import normalize
 
 
 def test_handoff_metadata_round_trip_never_coerces_invalid_values():

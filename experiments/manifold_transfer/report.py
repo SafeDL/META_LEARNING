@@ -6,7 +6,9 @@ from statistics import mean
 import numpy as np
 
 from experiments.low_rate.paired import holm
+from experiments.manifold_transfer.reports import report_path
 from experiments.storage import read_json, sha256_file, write_json
+
 from .calibrate import FROZEN
 from .evaluate import RECENT, frozen
 from .folds import OUT
@@ -288,7 +290,7 @@ def main():
         table(lines,data,TIME)
     write_json(OUT/"paired.json.gz", dict(groups=stats, diagnostic=diagnostic, raw=raw,
                                          holm={k:adjusted[k] for k in raw}))
-    (OUT/"paired.md").write_text("\n".join(lines),encoding="utf-8")
+    report_path("paired").write_text("\n".join(lines),encoding="utf-8")
 
 
 if __name__ == "__main__":

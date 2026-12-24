@@ -4,8 +4,8 @@ import math
 
 import numpy as np
 
-from simulator.highway.observation import VehicleState
-from simulator.highway.timing import DECISION_DT, PHYSICS_DT
+from driving_envs.highway.observation import VehicleState
+from driving_envs.highway.timing import DECISION_DT, PHYSICS_DT
 
 from .control import MAX_LATERAL_ACCELERATION, MAX_STEERING, lane_steering
 
@@ -50,7 +50,7 @@ def predicted_actors(world, horizon, dt):
 
 def advance_visible(world, acceleration, target_lane, *, duration_s=0.6, return_path=False):
     """Search transition; backgrounds use their current velocities, never schedules."""
-    from simulator.highway.observation import VisibleWorld
+    from driving_envs.highway.observation import VisibleWorld
 
     ego = world.ego
     dt = DECISION_DT

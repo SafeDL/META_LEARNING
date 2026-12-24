@@ -1,8 +1,10 @@
 """Synthetic inputs only, no confirmation driving or scenario screening."""
 import pytest
-from experiments.low_rate.highway_conflicts import ROLES,WEAVING,DOUBLE,CUTOUT,script
-from experiments.low_rate.junction_conflicts import classify,placements
-from experiments.low_rate.route_checks import ROLES as MD_ROLES,LEFT,CROSS,TEE,WEAVE
+
+from experiments.low_rate.highway_conflicts import CUTOUT, DOUBLE, ROLES, WEAVING, script
+from experiments.low_rate.junction_conflicts import classify, placements
+from experiments.low_rate.route_checks import CROSS, LEFT, TEE, WEAVE
+from experiments.low_rate.route_checks import ROLES as MD_ROLES
 
 
 @pytest.mark.parametrize("kind",[WEAVING,DOUBLE,CUTOUT])

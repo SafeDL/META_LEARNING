@@ -11,10 +11,11 @@ from experiments.low_rate.selection import arm_inputs
 from experiments.parallel import initialize_worker
 from experiments.query import QueryLedger, run_isolated
 from experiments.resume import paid_feedback_hash
+from experiments.source_registration import maintained_path, source_contract_matches
 from experiments.storage import compact_feedback, read_json, sha256_file, write_json
 from testing_methods.baselines import recent, rgpe
 from testing_methods.baselines.response_baselines import standardized_gp
-from testing_methods.history_transfer import joint_selection
+from testing_methods.baselines import joint_selection
 from testing_methods.manifold_transfer import ablations, selection
 
 from .folds import OUT, SEEDS
@@ -109,8 +110,26 @@ def batch(oracle, calls):
     )
 
 
+def matches_receipt(saved, current):
+    """Only the three relocated imports can differ in a sealed study receipt."""
+    if saved == current:
+        return True
+    if saved != {**current, "code": saved["code"]} or saved["code"].keys() != current["code"].keys():
+        return False
+    paths = {
+        "joint_selection.py": "testing_methods/history_transfer/joint_selection.py",
+        "study_replay.py": "experiments/manifold_transfer/study_replay.py",
+        "canonical": "experiments/low_rate/selection.py",
+    }
+    changed = [k for k in saved["code"] if saved["code"][k] != current["code"][k]]
+    return all(k in paths for k in changed) and source_contract_matches(
+        {paths[k]: saved["code"][k] for k in changed},
+        {maintained_path(paths[k]): current["code"][k] for k in changed},
+    )
+
+
 def verify(data, ledger, initial, spec):
-    assert data["new_physical_calls"] == 0 and spec == data["specification"]
+    assert data["new_physical_calls"] == 0 and matches_receipt(data["specification"], spec)
     r, records = data["result"], data["query_ledger"]
     assert data["paid_feedback_hash"] == paid_feedback_hash(records)
     idx = r["selected_indices"]

@@ -9,12 +9,12 @@ import numpy as np
 from experiments.low_rate.design import MD, native_key
 from experiments.low_rate.junction_conflicts import Junction, classify
 from experiments.low_rate.route_checks import CROSS, LEFT as LEFT_KIND, route, routes
-from experiments.metadrive_transfer.audit_feedback import recompute
-from experiments.metadrive_transfer.feedback import minimum_envelope_clearance, rss_margin
-from experiments.metadrive_transfer.gate_zero import SEED, road_config
-from experiments.metadrive_transfer.rollout import EVENTS, traffic_action, vehicle_state
-from experiments.metadrive_transfer.scenes import HORIZON, conflict_routes, polyline, spawn_on_route
-from simulator.metadrive.scenario.route_geometry import RoutePolyline, wrap_to_pi
+from experiments.collection.metadrive.audit_feedback import recompute
+from experiments.collection.metadrive.feedback import minimum_envelope_clearance, rss_margin
+from experiments.collection.metadrive.gate_zero import SEED, road_config
+from experiments.collection.metadrive.rollout import EVENTS, traffic_action, vehicle_state
+from experiments.collection.metadrive.scenes import HORIZON, conflict_routes, polyline, spawn_on_route
+from driving_envs.metadrive.scenario.route_geometry import RoutePolyline, wrap_to_pi
 from .naturalistic_gmm import LVD, CUT, MERGE, SCP, LEFT, ROUND
 
 MAPS = {LVD: "SSSS", CUT: "SSSS", MERGE: "SrS", SCP: "SX", LEFT: "SX", ROUND: "O"}

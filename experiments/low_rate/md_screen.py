@@ -10,7 +10,7 @@ import psutil
 
 from experiments.parallel import prepare_processes
 from experiments.storage import read_json, write_json, freeze, sha256_file
-from experiments.metadrive_transfer.gate_zero import initialize_runtime
+from experiments.collection.metadrive.gate_zero import initialize_runtime
 from .design import OUT, MD_H, MD_T, MD, MD_ALT, LEVELS, register
 from .md_cold import protocol, isolated, COLD
 

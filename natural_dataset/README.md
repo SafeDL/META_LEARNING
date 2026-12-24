@@ -1,27 +1,21 @@
 # 自然驾驶数据集
 
-本目录收录工程使用的四个 RWTH Aachen 25 Hz 无人机自然驾驶轨迹数据集（`highD`、`exiD`、`inD`、`rounD`）。各域原始 `data/` 与 `maps/` 由 `.gitignore` 忽略，按上游布局保留。highD 预处理从 [config.yaml](../process_dataset/highD/config.yaml) 读取原始数据路径。
+四个数据集按原始录像划分训练、验证和测试集，帧率均为 25 Hz。轨迹、底图、地图和预处理数组只保存在本地，Git 仅收录本说明。
 
-## 目录构成与缓存边界
+| 数据集 | 录像 | 场景 | 本文读取的材料 |
+|---|---:|---|---|
+| highD | 60 | 高速直道跟驰、切入与切出 | `prepared/` 中的片段和状态数组，`data/` 中的原始轨迹和底图 |
+| exiD | 93 | 高速匝道合流 | `data/` 中的轨迹、车辆与录像元数据 |
+| inD | 33 | 无信号交叉口直行、左转 | 同上 |
+| rounD | 24 | 多车道环岛 | 同上 |
 
-| 数据集 | 场景与规模 | 目录内容 | 派生缓存位置 |
-| --- | --- | --- | --- |
-| `highD/` | 德国高速直道多车道，60 段录像 / 6 地点（1–6）/ 999.3 min | `data/`（`NN_highway.png` + CSV，无地图）、[prepared/](highD/prepared/README.md) | 本目录 [highD/prepared/](highD/prepared/README.md)（场景条件、时序缓存、驾驶行为观测） |
-| `exiD/` | 高速出入口匝道合流／分流，93 段录像 / 7 地点（0–6）/ 966.6 min | `data/`（`NN_background.png` 硬链接 + CSV）、`maps/`（`lanelet2/`、`opendrive/`）、`changelog.txt` | `results/{evt,normalizing_flow,diffusion,hierarchical_world_model}/exiD/` |
-| `inD/` | 城市无信号灯交叉口，33 段录像 / 4 地点（1–4）/ 589.2 min | `data/`、`maps/`（`lanelets/`、`opendrive/`）、`changes.txt` | `results/{evt,normalizing_flow,diffusion,hierarchical_world_model}/inD/` |
-| `rounD/` | 城郊／城市环岛交互，24 段录像 / 3 地点（0–2）/ 396.5 min（Neuweiler 22 段为主实验，另 2 处各 1 段作跨地点核查） | `data/`、`maps/`（`lanelets/`、`opendrive/`）、`changes.txt` | `results/{evt,normalizing_flow,diffusion,hierarchical_world_model}/rounD/` |
+## 复算输入
 
-- **上游命名保留（受冻结清单约束）：** `exiD/maps/lanelet2/` 与 `inD`/`rounD` 的 `maps/lanelets/` 目录名由 [lanelet_graph.py](../process_dataset/exid_ind/lanelet_graph.py) 统一映射；`inD/maps/*/01_bendplatz_constuction/` 沿用 RWTH 原始目录拼写；`highD` 底图为 `NN_highway.png`（其余三域为 `NN_background.png`）；`exiD` 元信息文件为 `changelog.txt` / `maps/readme.txt`（`inD`/`rounD` 为 `changes.txt` / `maps/README.txt`）。
-- **地图实际读取边界：** 代码直接读取 `exiD`、`inD`、`rounD` 的 `.osm`（Lanelet2）及 `exiD`、`inD` 的 `.xodr`（OpenDRIVE 越界核查，见 [opendrive_check.py](../hierarchical_world_model/exid_ind/replay/opendrive_check.py)）；同目录下的 `.fbx`/`.osgb` 三维网格与 `.url` 快捷方式为未使用的上游随附文件。
-
-## 四数据集实现入口
-
-| 研究环节 | highD | exiD / inD | rounD |
-| --- | --- | --- | --- |
-| 风险事件与 EVT | [process_dataset](../process_dataset/README.md) · [run_risk_construction.py](../process_dataset/highD/run_risk_construction.py) | [calibrate_topology_evt.py](../process_dataset/exid_ind/calibrate_topology_evt.py) · [四域标定](../results/evt/dataset_comparison/calibration.csv) | [events.py](../process_dataset/rounD/events.py) |
-| 条件采样与扩散参考 | [normalizing_flow](../normalizing_flow/README.md) · [diffusion/highD](../diffusion/highD/) | [curved_conditions.py](../normalizing_flow/exid_ind/curved_conditions.py) · [diffusion/exid_ind](../diffusion/exid_ind/) | [staged_flow.py](../normalizing_flow/rounD/staged_flow.py) · [diffusion/rounD](../diffusion/rounD/reference.py) |
-| 分层交通世界与交接 | [hierarchical_world_model](../hierarchical_world_model/README.md) | [exid_ind/](../hierarchical_world_model/exid_ind/)（[curved_world.py](../hierarchical_world_model/exid_ind/curved_world.py)） | [rounD/world.py](../hierarchical_world_model/rounD/world.py) · [world_evaluation.py](../hierarchical_world_model/rounD/world_evaluation.py) |
-| ADS 搜索、修复与独立评价 | [ads](../ads/README.md) · [CaRL](../results/ads/highD/carl/repair/README.md) · [DP](../results/ads/highD/diffusion_planner/repair/README.md) | [exiD 结果](../results/ads/exiD/README.md) · [inD 结果](../results/ads/inD/README.md) | [observed_search.py](../ads/flow_planner/rounD/observed_search.py) · [rounD 结果](../results/ads/rounD/flow_planner/README.md) |
+- `highD/prepared/scenario_conditions/dataset.npz` 提供片段编号、录像划分、车辆尺寸与特征。用 `dataset_schema.json`、`driver_behavior/manifest.json` 和 `prepared/data_usage_audit.json` 核对划分。
+- `highD/prepared/sequence_cache/` 下的 `sequence_id.npy` 和 `split_index.npy` 与片段逐行对应。`agent_states.npy` 和 `agent_valid.npy` 保存状态与有效性。读取时保留原始帧序。
+- 其余三域按录像编号读取 `NN_tracks.csv`、`NN_tracksMeta.csv` 和 `NN_recordingMeta.csv`。原始底图和路网沿用发布方命名。
+- 被动暴露分析由 [naturalistic_exposure.py](../experiments/manifold_transfer/naturalistic_exposure.py) 执行。[naturalistic_gmm.py](../experiments/manifold_transfer/naturalistic_gmm.py) 生成四域联合密度模型，按录像验证样本归属。两者使用不同的统计口径。
+- 完整复算直接读取已封存的 `highD/prepared/` 数组与 `exiD/inD/rounD` 原始 CSV 轨迹，无需重新执行离线片段提取。
 
 ## 原始数据的使用条件
 

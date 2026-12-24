@@ -1,10 +1,10 @@
 import pytest
 
 from controllers.highway.control import Control
+from driving_envs.highway.collision_env import execute
 from experiments.query import QueryLedger
 from experiments.rss import measurement_contract, trajectory_margin
 from experiments.scenarios import sample
-from simulator.highway.collision_env import execute
 
 
 class Brake:

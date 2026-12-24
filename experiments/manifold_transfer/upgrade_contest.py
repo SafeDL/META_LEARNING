@@ -30,6 +30,7 @@ from .folds import FORMAL_SCENARIOS, OUT, SEEDS, WORKERS, jobs
 from .ledger import audit, costs, fixed_metrics
 from .lock import CONFIG
 from .paired_reports import ANCHOR, DISCOVERY, publish
+from .reports import report_path
 from .statistics import endpoints
 from .study_audit import error, intervention
 from .study_replay import Transport, batch, verify
@@ -59,10 +60,10 @@ def history_only(event, args):
     if not path.is_relative_to(ROOT / "results"):
         return
     path = path.relative_to(ROOT)
-    if path.is_relative_to(CACHE) or (
+    if path == report_path("upgrade_contest") or path.is_relative_to(CACHE) or (
         path.parent == OUT
         and path.name
-        in {"upgrade_contest.md", "upgrade_contest.json.gz", "upgrade_contest.json.tmp"}
+        in {"upgrade_contest.json.gz", "upgrade_contest.json.tmp"}
     ):
         return
     if args[1] in ("r", "rb") and (

@@ -6,6 +6,7 @@ from math import fsum
 import numpy as np
 from scipy.stats import rankdata
 
+from experiments.manifold_transfer.reports import report_path
 from experiments.parallel import initialize_worker
 from experiments.storage import read_json, write_json
 
@@ -155,8 +156,8 @@ def render(data):
                   "下表以兼作保底和采集实验交点的 lq_050 为参照。差值为行臂减参照。"
                   "按留出 ADS 整块重采样 10,000 次，种子 202，取 2.5% 和 97.5% 分位数。"
                   "同一来源的场景和方向一起抽取，单块无区间。胜平负和最差折按方向统计，绝对差不超过 1e-12 为平。"
-                  "NLL、Brier 与耗时越低越好。所有分组、指标和两两比较见 [CSV](contest_pairs.csv)，"
-                  "逐折读数见 [JSON](contest.json.gz)。"])
+                  "NLL、Brier 与耗时越低越好。所有分组、指标和两两比较见 本地 `results/manifold_transfer/contest_pairs.csv`，"
+                  "逐折读数见 同目录的 `contest.json.gz`。"])
     for label, group in groups.items():
         if not label.endswith((" M≥3", " M≥1")):
             continue
@@ -179,7 +180,7 @@ def render(data):
     table(lines, ["来源", "场景/ADS/方向", "M", "支撑外", "簇数", "分层"],
           [[f["cohort"], f["id"], f["total"], f["outside"], f["clusters"],
             "稳定" if f["total"] >= 3 else "超稀疏" if f["total"] else "零碰撞"] for f in folds])
-    (OUT/"contest.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
+    report_path("contest").write_text("\n".join(lines)+"\n", encoding="utf-8")
 
 
 def main():

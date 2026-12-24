@@ -6,17 +6,17 @@ from threading import Event
 import pytest
 from filelock import FileLock
 
-from experiments.joint_likelihood.policy_regression import POLICIES, TARGET_VERSIONS
-from experiments.resume import paid_feedback_hash
-from experiments.storage import write_json
-from experiments.regression import matrix as regression_matrix
-from experiments.regression.matrix import (
+from experiments.comparisons.joint_likelihood.policy_regression import POLICIES, TARGET_VERSIONS
+from experiments.comparisons.regression import matrix as regression_matrix
+from experiments.comparisons.regression.matrix import (
     ALL_POLICIES,
     CONTROLS,
     FORMAL_SCENARIOS,
     audited_metrics,
 )
-from experiments.regression.statistics import contrasts, summarize
+from experiments.comparisons.regression.statistics import contrasts, summarize
+from experiments.resume import paid_feedback_hash
+from experiments.storage import write_json
 
 
 def test_fixed_suite_rejects_an_extra_debit_after_q90(tmp_path):

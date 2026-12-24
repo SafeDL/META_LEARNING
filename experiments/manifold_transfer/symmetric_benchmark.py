@@ -6,8 +6,9 @@ import numpy as np
 
 from experiments.parallel import initialize_worker
 from experiments.storage import freeze, read_json, sha256_file, write_json
+
 from . import standard_benchmark as first
-from .standard_benchmark import A, B, LEVELS, N, EMPTY, identity, disjoint, exposure
+from .standard_benchmark import EMPTY, LEVELS, A, B, N, disjoint, exposure, identity
 
 ROOT = Path("results/manifold_transfer/symmetric_benchmark")
 REG = ROOT / "registration.json"
@@ -78,8 +79,8 @@ def old_keys(scene, prior):
 
 def registration():
     from . import platform_b_expand as platform
-    from .standard_benchmark_collect import EXTRA
     from .evaluate import frozen
+    from .standard_benchmark_collect import EXTRA
     initialize_worker()
     assert frozen()[0] == FROZEN
     platform.paths()

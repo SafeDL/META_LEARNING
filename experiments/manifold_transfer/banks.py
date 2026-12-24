@@ -3,7 +3,6 @@ from pathlib import Path
 
 import numpy as np
 
-from experiments.rss import trajectory_margin
 from experiments.executions import ExecutionBank
 from experiments.initialization import initial_indices
 from experiments.low_rate import confirmation_bank, ramp_models
@@ -11,10 +10,12 @@ from experiments.low_rate.matrix import branch
 from experiments.low_rate.scoring import support
 from experiments.prediction_metrics import split_candidates
 from experiments.resume import paid_feedback_hash
+from experiments.rss import trajectory_margin
 from experiments.scenarios import features
 from experiments.storage import read_json, sha256_file
 from testing_methods.history_transfer.joint_likelihood import MarginScale, build_sources
-from .folds import OUT, BANKS, FORMAL_SCENARIOS, SEEDS, histories
+
+from .folds import BANKS, FORMAL_SCENARIOS, OUT, SEEDS, histories
 
 RELEASE = Path("results/unified_ablation")
 REACTIVE = RELEASE / "supplement/reactive_traffic"
@@ -50,7 +51,7 @@ def archived(path, cases, labels, prefix, files, *, separate=False):
 def controls(task, seed, mode):
     scene, target, library = (task[k] for k in ("scene", "ads", "library"))
     if library == "A":
-        from experiments.evaluation.cohort_results import directory_for
+        from experiments.comparisons.evaluation.cohort_results import directory_for
         for key in ("joint", *GP, "target_only_fair_joint", "pooled_history", "random",
                     "static_prior", "scenario_fuzz", "paired_system_active_evaluation"):
             if mode == "prediction" and key not in ("joint", *GP, "target_only_fair_joint", "pooled_history"):
@@ -105,8 +106,8 @@ def highway_rows(root, reactive=False):
 
 
 def highway(reactive=False):
-    from experiments.evaluation.ablation_replay import joint_model
-    from experiments.joint_likelihood.highway import TARGETS, bank_for
+    from experiments.comparisons.evaluation.ablation_replay import joint_model
+    from experiments.comparisons.joint_likelihood.highway import TARGETS, bank_for
     targets = ("online_mc_ppo","target_linear_mpc","target_ppo","social_attention_ddqn") if reactive else TARGETS
     for scene in (["cut_in_onset"] if reactive else FORMAL_SCENARIOS):
         history, _ = histories(scene)
@@ -138,10 +139,10 @@ def metadrive():
 
 
 def regression():
-    from experiments.regression import matrix as m
-    from experiments.source_registration import maintained_path
-    from experiments.regression.fixed_inputs import VERSION_DIRECTORIES, VERSIONS
+    from experiments.comparisons.regression import matrix as m
+    from experiments.comparisons.regression.fixed_inputs import VERSION_DIRECTORIES, VERSIONS
     from experiments.protocol import ROOT
+    from experiments.source_registration import maintained_path
     from testing_methods.common.response import shared_domain
 
     report = read_json(m.OUT / "paired_results.json")

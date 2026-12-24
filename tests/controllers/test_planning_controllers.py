@@ -4,7 +4,7 @@ import pytest
 from controllers.highway.catalog import BY_ID
 from controllers.highway.optimization import OptimizationController
 from controllers.highway.search import SearchController
-from simulator.highway.observation import VehicleState, VisibleWorld
+from driving_envs.highway.observation import VehicleState, VisibleWorld
 
 
 def free_world():

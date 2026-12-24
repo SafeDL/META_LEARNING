@@ -6,7 +6,7 @@ from .design import native_key, MD, MD_FIELDS
 import numpy as np
 import torch
 
-from experiments.metadrive_transfer.scenes import HORIZON
+from experiments.collection.metadrive.scenes import HORIZON
 from testing_methods.baselines.scenario_fuzz.graphs import ScenarioGraph
 
 

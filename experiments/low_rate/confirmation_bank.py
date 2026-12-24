@@ -6,6 +6,7 @@ import numpy as np
 
 from experiments.domain import Domain
 from experiments.schema import Scenario
+from experiments.source_registration import verify_sources
 from experiments.storage import freeze,read_json,sha256_file
 from . import replacement_screen as blind
 from . import reactive_storage
@@ -86,7 +87,7 @@ def register():
               for j,(slot,v) in enumerate(selected.items())}
     if len(seen)!=excluded+12000:
         raise ValueError("Repeated physical state")
-    files = ["experiments/low_rate/replacement_screen.py","testing_methods/history_transfer/joint_selection.py","testing_methods/history_transfer/joint_likelihood.py",
+    files = ["experiments/low_rate/replacement_screen.py","testing_methods/baselines/joint_selection.py","testing_methods/history_transfer/joint_likelihood.py",
              "testing_methods/history_transfer/joint_learning.py","testing_methods/history_transfer/shared_private.py",
              "testing_methods/baselines/response_baselines/standardized_gp.py","testing_methods/baselines/rgpe.py",
              "testing_methods/baselines/scenario_fuzz/pool.py","testing_methods/baselines/scenario_fuzz/model.py",
@@ -94,7 +95,7 @@ def register():
              "experiments/low_rate/paired.py","experiments/low_rate/scoring.py","experiments/low_rate/historical.py",
              "experiments/low_rate/confirmation_models.py","experiments/low_rate/confirmation_evaluation.py",
              "experiments/low_rate/confirmation_graph.py","experiments/low_rate/merge_models.py",
-             "experiments/low_rate/ramp_models.py","experiments/metadrive_transfer/external_baselines.py",
+             "experiments/low_rate/ramp_models.py","experiments/collection/metadrive/external_baselines.py",
              "testing_methods/baselines/scenario_fuzz/driving_quality.py"]
     plan = freeze(BANKS/"registration.json",dict(parent=sha256_file(DEST/"registration.json"),
          code=sha256_file(Path(__file__)),coverage=count,excluded=excluded,banks=roster,
@@ -148,10 +149,10 @@ def run(platform,workers):
     plan = read_json(BANKS/"registration.json")
     if plan["serialization"]!=bind_storage():
         raise ValueError("Changed reactive serialization")
-    if (sha256_file(DEST/"registration.json")!=plan["parent"] or sha256_file(Path(__file__))!=plan["code"]
+    if (sha256_file(DEST/"registration.json")!=plan["parent"] or not verify_sources({"experiments/low_rate/confirmation_bank.py": plan["code"]})
             or plan["coverage"]["short"] or set(plan["banks"])!=set(spec["slots"])
             or any(sha256_file(blind.EXT/k/"registration.json")!=h for k,h in plan["replacements"].items())
-            or any(sha256_file(ROOT/k)!=h for k,h in plan["selector_sources"].items())):
+            or not verify_sources(plan["selector_sources"])):
         raise ValueError("Inconsistent confirmation registration")
     for slot,v in plan["banks"].items():
         if v["domain"]["platform"]!=platform:

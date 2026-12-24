@@ -3,6 +3,7 @@ import json
 from itertools import product
 
 from experiments.low_rate.paired import holm
+from experiments.manifold_transfer.reports import report_path
 from experiments.storage import read_json, sha256_file, write_json
 
 from . import expansion_replay as replay
@@ -75,7 +76,10 @@ def mismatch_table(rows):
     arms = ("manifold_mismatch", "full_var_lq_mismatch", "hyperbo_mismatch", "atslg_mismatch")
     pairs = dict.fromkeys([*product(arms, ("strict", "gp50", "manifold_full")),
                            *study_report.comparisons("mismatch", rows)])
-    return {l+" vs "+r:study_report.contrast(rows, l, r, study_report.DISCOVERY) for l,r in pairs}
+    return {
+        f"{left} vs {right}": study_report.contrast(rows, left, right, study_report.DISCOVERY)
+        for left, right in pairs
+    }
 
 
 def by_paradigm(groups):
@@ -216,7 +220,7 @@ def main():
     assert "坐标" not in text and "joint" not in text.lower()
     json.dumps(data, allow_nan=False)
     write_json(OUT/"platform_b_expansion.json.gz", data)
-    (OUT/"platform_b_expansion.md").write_text(text, encoding="utf-8")
+    report_path("platform_b_expansion").write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":

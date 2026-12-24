@@ -6,11 +6,19 @@ from time import perf_counter
 import numpy as np
 import torch
 
-from experiments.low_rate import confirmation_bank, confirmation_models, matrix, ramp_matrix, ramp_models
-from experiments.low_rate import scoring, selection
+from experiments.low_rate import (
+    confirmation_bank,
+    confirmation_models,
+    matrix,
+    ramp_matrix,
+    ramp_models,
+    scoring,
+    selection,
+)
 from experiments.parallel import initialize_worker
 from experiments.query import QueryLedger, run_isolated
 from experiments.resume import paid_feedback_hash
+from experiments.source_registration import source_contract_matches
 from experiments.storage import compact_feedback, freeze, read_json, sha256_file, write_json
 
 from . import platform_b_expand as physical
@@ -36,7 +44,9 @@ def admitted():
     assert gate["early_stop"] is False and len(gate["admitted"]) == 2
     assert gate["registration"] == sha256_file(OUT/"registration_round2.json")
     assert gate["protocol"] == read_json(OUT/"registration_round2.json")
-    assert gate["protocol"]["code"] == sha256_file(Path(physical.__file__))
+    code = Path(physical.__file__).resolve()
+    key = code.relative_to(physical.ROOT).as_posix()
+    assert source_contract_matches({key: gate["protocol"]["code"]}, {key: sha256_file(code)})
     assert gate["protocol"]["hashes"] == physical.hashes()
     assert gate["round1_sha256"] == sha256_file(OUT/"admission_audit_round1.json") == physical.ROUND1_SHA
     assert gate["round1"] == read_json(OUT/"admission_audit_round1.json")

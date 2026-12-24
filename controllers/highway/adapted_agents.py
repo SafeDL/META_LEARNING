@@ -76,8 +76,8 @@ class AttentionPolicy:
 
 def driving_reward(progress, command, ego, world):
     """The continuing, visible part of DrivingEnv's reward for an executed transition."""
-    from simulator.highway.timing import DECISION_DT
-    from simulator.highway.training_env import safety_penalty
+    from driving_envs.highway.timing import DECISION_DT
+    from driving_envs.highway.training_env import safety_penalty
 
     reward = 0.3 * progress / (30 * DECISION_DT) + 0.01
     reward -= 0.002 * command.acceleration**2 / 64

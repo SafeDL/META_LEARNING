@@ -32,7 +32,7 @@ def graph_model():
 
 
 def quality_score(r):
-    from experiments.metadrive_transfer.external_baselines import quality
+    from experiments.collection.metadrive.external_baselines import quality
     ego = np.asarray([f["ego"] for f in r["trace"]])
     dist = min(float(np.linalg.norm(ego[:,:2]-np.asarray([f[k][:2] for f in r["trace"]]),axis=1).min())
                for k in ROLES)

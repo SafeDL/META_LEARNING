@@ -9,11 +9,11 @@ from controllers.highway.continuous_sac import continuous_control, create
 from controllers.highway.control import steering_limit
 from controllers.highway.decision_interface import public_world
 from controllers.highway.learning import ACTION_INTERFACE, DiscreteDriver
-from experiments.public_ads.continuous_sac import _save_checkpoint
+from driving_envs.highway.continuous_env import ContinuousDrivingEnv
+from driving_envs.highway.observation import VehicleState, VisibleWorld
+from driving_envs.highway.training_env import DrivingEnv
+from experiments.collection.public_ads.continuous_sac import _save_checkpoint
 from experiments.schema import Scenario
-from simulator.highway.continuous_env import ContinuousDrivingEnv
-from simulator.highway.observation import VehicleState, VisibleWorld
-from simulator.highway.training_env import DrivingEnv
 
 
 def test_continuous_action_endpoints_and_validation():

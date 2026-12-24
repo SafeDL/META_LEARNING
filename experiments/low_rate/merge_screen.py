@@ -1,18 +1,20 @@
 """Blind additional HW-S2 tiers. Never read an algorithm receipt."""
 import argparse
-from concurrent.futures import ProcessPoolExecutor, as_completed
 import time
 import warnings
+from concurrent.futures import ProcessPoolExecutor, as_completed
+
 import psutil
 
 from controllers.highway.low_rate_planners import PLANNERS, create
-from experiments.parallel import prepare_processes, initialize_worker
+from experiments.parallel import initialize_worker, prepare_processes
 from experiments.rss import pair_margin, trajectory_margin
 from experiments.storage import freeze, read_json, sha256_file, write_json
+
 from .design import HW, HW_ALT, HW_H, OUT
-from .highway import MergeWorld, ENVIRONMENT_SEED, load_highway_ads
+from .highway import ENVIRONMENT_SEED, MergeWorld, load_highway_ads
 from .highway_qualification import identity
-from .merge_strata import SCREEN, NAMES, preregister
+from .merge_strata import NAMES, SCREEN, preregister
 from .screen_gate import classify
 
 

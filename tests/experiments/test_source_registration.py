@@ -18,7 +18,7 @@ def registration(tmp_path, monkeypatch):
 @pytest.mark.parametrize(
     ("old_name", "new_name"),
     [
-        ("simulation/highway/observation.py", "simulator/highway/observation.py"),
+        ("simulation/highway/observation.py", "driving_envs/highway/observation.py"),
         ("methods/gcrt/training.py", "testing_methods/history_transfer/training.py"),
         ("methods/common/response.py", "testing_methods/common/response.py"),
     ],

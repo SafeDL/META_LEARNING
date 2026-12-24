@@ -6,10 +6,22 @@ from time import perf_counter
 import numpy as np
 
 from experiments.parallel import prepare_processes
-from experiments.storage import read_json, write_json, sha256_file
+from experiments.storage import read_json, sha256_file, write_json
+
 from .standard_benchmark_collect import drive, highway, start_worker
-from .symmetric_benchmark import (A, B, SCENES, ROOT, REG, AUDIT, HISTORY, CANDIDATES,
-                                  LEVELS, EMPTY, effective_registration)
+from .symmetric_benchmark import (
+    AUDIT,
+    CANDIDATES,
+    EMPTY,
+    HISTORY,
+    LEVELS,
+    REG,
+    ROOT,
+    SCENES,
+    A,
+    B,
+    effective_registration,
+)
 
 
 def execute(job):

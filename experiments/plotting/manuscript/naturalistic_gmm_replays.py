@@ -23,8 +23,20 @@ from experiments.plotting.manuscript.metadrive_replays import (
     _plot_view,
     _scale_bar,
 )
-from experiments.plotting.manuscript.theme import INK, METHOD_STYLE, apply_ieee_style, check_forbidden_text
-from experiments.plotting.replays.artwork import EGO, OTHER, TRAFFIC, add_vehicles, paint_map, update_vehicles
+from experiments.plotting.manuscript.theme import (
+    INK,
+    METHOD_STYLE,
+    apply_ieee_style,
+    check_forbidden_text,
+)
+from experiments.plotting.replays.artwork import (
+    EGO,
+    OTHER,
+    TRAFFIC,
+    add_vehicles,
+    paint_map,
+    update_vehicles,
+)
 from experiments.plotting.replays.metadrive_camera import HORIZONTAL_FOV_DEG
 from experiments.plotting.style import REPLAY_FRAME_SIZE, plt
 from experiments.storage import read_json, sha256_file, write_json
@@ -197,7 +209,9 @@ def _render_gif(replay, frames: dict[int, np.ndarray], path: Path):
 
 
 def main():
-    from experiments.plotting.manuscript.naturalistic_sim import render_naturalistic_simulator_figure
+    from experiments.plotting.manuscript.naturalistic_sim import (
+        render_naturalistic_simulator_figure,
+    )
 
     apply_ieee_style()
     report = load_result("naturalistic_gmm_benchmark.json.gz")

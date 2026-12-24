@@ -4,8 +4,8 @@ from dataclasses import replace
 
 import pytest
 
+from driving_envs.highway.collision_env import execute
 from experiments.scenarios import DOMAINS, sample
-from simulator.highway.collision_env import execute
 from tests.fixtures.executions import Coast, execution_fingerprint
 
 

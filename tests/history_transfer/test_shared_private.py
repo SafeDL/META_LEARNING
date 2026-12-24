@@ -5,7 +5,6 @@ import numpy as np
 import pytest
 import torch
 
-from tests.fixtures.inference_reference import logistic_moments, posterior_numpy
 from experiments.scenarios import features, sample
 from testing_methods.history_transfer.inference import (
     TARGET_PARAMETERS,
@@ -21,6 +20,7 @@ from testing_methods.history_transfer.joint_likelihood import (
     components,
 )
 from testing_methods.history_transfer.shared_private import SharedPrivateKernel
+from tests.fixtures.inference_reference import logistic_moments, posterior_numpy
 
 
 @pytest.fixture(autouse=True)

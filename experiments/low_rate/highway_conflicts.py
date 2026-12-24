@@ -2,11 +2,11 @@
 import time
 from highway_env.envs.common.abstract import AbstractEnv
 from controllers.highway.low_rate_planners import PLANNERS,create
-from experiments.atbd.interactive.highway_scenes import (
+from experiments.collection.interactive.highway_scenes import (
     InteractiveCollisionWorld,ENVIRONMENT_SEED,LANES,load_highway_ads)
 from experiments.rss import pair_margin,trajectory_margin
 from experiments.schema import Scenario
-from simulator.highway.reactive_traffic import ReactiveCutInVehicle
+from driving_envs.highway.reactive_traffic import ReactiveCutInVehicle
 
 WEAVING = "wide_weaving_gap_negotiation"
 DOUBLE = "wide_reactive_double_cutin"

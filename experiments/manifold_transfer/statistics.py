@@ -5,8 +5,8 @@ from statistics import mean
 
 import numpy as np
 
+from experiments.comparisons.regression.fixed_report import score
 from experiments.low_rate.paired import effect
-from experiments.regression.fixed_report import score
 
 LOWER = {"nll", "brier", "q90", "paid", "q50", "wall_s", "selection_s", "adaptation_s",
          "cpu_mb", "gpu_mb", "equivalent_s", "execution_s"}

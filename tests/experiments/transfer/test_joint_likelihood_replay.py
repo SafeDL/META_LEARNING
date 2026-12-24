@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from experiments.joint_likelihood import decision, evaluation
-from experiments.joint_likelihood.calibration import held_fold
+from experiments.comparisons.joint_likelihood import decision, evaluation
+from experiments.comparisons.joint_likelihood.calibration import held_fold
 from experiments.query import PaidExecution
 from experiments.rss import measurement_contract
 from experiments.scenarios import features, sample

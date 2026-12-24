@@ -1,11 +1,13 @@
 """Continue HW-S2 after the initial screen sequence. Only physical gates determine admission."""
 import argparse
 from pathlib import Path
+
 import psutil
 
-from experiments.storage import freeze,sha256_file
-from . import merge_bank,merge_screen
-from .merge_strata import SCREEN,preregister
+from experiments.storage import freeze, sha256_file
+
+from . import merge_bank, merge_screen
+from .merge_strata import SCREEN, preregister
 
 
 def run(workers,wait_pid):

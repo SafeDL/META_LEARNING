@@ -8,7 +8,7 @@ from pathlib import Path
 from controllers.highway.catalog import FORMAL_HISTORY_SUTS, FORMAL_SUTS, FORMAL_TARGET_SUTS
 from controllers.highway.contracts import runtime_contract
 from controllers.highway.factory import create
-from simulator.highway.timing import timing_contract
+from driving_envs.highway.timing import timing_contract
 from testing_methods.common.response import archive_fingerprints
 
 from .executions import ExecutionBank, collect_bank, execution_contract, require_qualified

@@ -6,8 +6,8 @@ from time import perf_counter
 
 import numpy as np
 
+from experiments.comparisons.joint_likelihood.calibration import highway_history
 from experiments.costs import PeakMemory
-from experiments.joint_likelihood.calibration import highway_history
 from experiments.low_rate import confirmation_models, ramp_models
 from experiments.parallel import initialize_worker
 from experiments.scenarios import FORMAL_SCENARIOS

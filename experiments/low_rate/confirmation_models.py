@@ -9,14 +9,14 @@ import time
 import numpy as np
 import psutil
 
-from experiments.metadrive_transfer.feedback import minimum_envelope_clearance
+from experiments.collection.metadrive.feedback import minimum_envelope_clearance
 from experiments.parallel import initialize_worker
 from experiments.rss import measurement_contract
+from experiments.source_registration import verify_sources
 from experiments.storage import freeze,read_json,sha256_file
 from testing_methods.common.response import ResponseArchive,archive_fingerprints
 from . import confirmation_graph,historical
 from .confirmation_bank import BANKS,public
-from .design import ROOT
 from .merge_models import distances
 from .ramp_models import checked_split
 
@@ -27,7 +27,7 @@ def read_bank(root):
     if (spec["parent"]!=sha256_file(BANKS/"registration.json") or plan["coverage"]["short"]
             or spec["slot"]!=root.name or spec["selector_sources"]!=plan["selector_sources"]
             or any(spec[k]!=v for k,v in plan["banks"][root.name].items())
-            or any(sha256_file(ROOT/p)!=v for p,v in spec["selector_sources"].items())):
+            or not verify_sources(spec["selector_sources"])):
         raise ValueError("Different bank protocol")
     return spec
 
@@ -62,7 +62,8 @@ def archives(root,spec,workers=0):
         freeze(safety,dict(history=source,code=sha256_file(Path(__file__)),values=values,
             workers=workers,wall_s=time.perf_counter()-start))
     saved = read_json(safety)
-    if (saved["history"]!=source or saved["code"]!=sha256_file(Path(__file__)) or len(saved["values"])!=3200):
+    if (saved["history"] != source or len(saved["values"]) != 3200
+            or not verify_sources({"experiments/low_rate/confirmation_models.py": saved["code"]})):
         raise ValueError("Safety data drift")
     history = []
     for j,(a,rows) in enumerate(records.items()):
@@ -97,7 +98,9 @@ def graph_inputs(root,spec,history,train=False):
         if not destination.exists():
             model.train(history,destination,graph_fn=partial(confirmation_graph.graph,routes=routes),
                         graph_definition=definition)
-    if cfg!=read_json(directory/"registration.json"):
+    saved = read_json(directory/"registration.json")
+    if (cfg != {**saved, "script": cfg["script"]}
+            or not verify_sources({"experiments/low_rate/confirmation_models.py": saved["script"]})):
         raise ValueError("Changed graph registration")
     classifier,state = model.load(destination)
     if (state["history_fingerprints"]!=cfg["history"] or state["config"]!=cfg["config"]

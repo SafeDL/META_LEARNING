@@ -1,5 +1,6 @@
 import pytest
-from experiments.low_rate.paired import FACTORS,contrast,effect,holm,metric,SEEDS
+
+from experiments.low_rate.paired import FACTORS, SEEDS, contrast, effect, holm, metric
 
 
 def observations():

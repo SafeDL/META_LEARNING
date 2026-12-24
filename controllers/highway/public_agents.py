@@ -15,7 +15,7 @@ from highway_env.road.lane import StraightLane
 from highway_env.road.road import Road, RoadNetwork
 from highway_env.vehicle.controller import MDPVehicle
 
-from simulator.highway.timing import timing_contract
+from driving_envs.highway.timing import timing_contract
 
 from .control import Control
 from .decision_interface import DecisionInterface
@@ -186,9 +186,9 @@ def runtime_contract(sut_id):
         "controllers/highway/public_agents.py",
         "controllers/highway/decision_interface.py",
         "controllers/highway/control.py",
-        "simulator/highway/collision_env.py",
-        "simulator/highway/observation.py",
-        "simulator/highway/timing.py",
+        "driving_envs/highway/collision_env.py",
+        "driving_envs/highway/observation.py",
+        "driving_envs/highway/timing.py",
         "experiments/scenarios.py",
     ]
     libraries = ["highway-env", "torch", "numpy"]
@@ -210,7 +210,7 @@ def runtime_contract(sut_id):
         files.extend(("controllers/highway/adapted_agents.py", "controllers/highway/learning.py"))
         assets.update(adapted_assets(sut_id))
         if sut_id == "decision_transformer":
-            files.append("simulator/highway/training_env.py")
+            files.append("driving_envs/highway/training_env.py")
             libraries.append("transformers")
     return {
         "sut_id": sut_id,

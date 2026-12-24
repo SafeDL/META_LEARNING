@@ -30,9 +30,9 @@ from experiments.low_rate.design import MD_H, MD, native_key
 from experiments.low_rate.junction_conflicts import Junction
 from experiments.low_rate.metadrive import NeighborsMPC, Ramp, ROLES
 from experiments.low_rate.route_checks import MAPS, WEAVE, ROLES as JUNCTION_ROLES
-from experiments.metadrive_transfer.audit_feedback import recompute
-from experiments.metadrive_transfer.gate_zero import SEED, initialize_runtime, road_config
-from experiments.metadrive_transfer.scenes import HORIZON
+from experiments.collection.metadrive.audit_feedback import recompute
+from experiments.collection.metadrive.gate_zero import SEED, initialize_runtime, road_config
+from experiments.collection.metadrive.scenes import HORIZON
 from experiments.parallel import prepare_processes
 from experiments.storage import freeze, read_json, sha256_file, write_json
 
@@ -83,7 +83,7 @@ class RouteDriver(NeighborsMPC):
         self.lanes = (0., 3.5, 7.) if kind in (None, WEAVE) else (-7., -3.5, 0.)
 
     def act(self, ego, tick, obs):
-        from simulator.highway.observation import VehicleState, VisibleWorld
+        from driving_envs.highway.observation import VehicleState, VisibleWorld
         if tick % 2 == 0:
             point = self.route.projection(ego.position, ego.heading_theta)
             state = VehicleState("ego", point.s_m, point.lateral_m, ego.speed,
@@ -116,7 +116,7 @@ class _Candidate:
     def make_policy(self):
         if self.profile in OSRL:
             import torch
-            from experiments.metadrive_transfer.verify_candidates import load_osrl
+            from experiments.collection.metadrive.verify_candidates import load_osrl
             policy = load_osrl(self.profile)
             # BCQL samples a VAE latent. Model cache hits must not shift the episode RNG.
             torch.manual_seed(SEED)

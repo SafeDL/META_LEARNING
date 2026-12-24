@@ -8,10 +8,10 @@ import torch
 from experiments.costs import measure_resources
 from testing_methods.baselines import rgpe
 from testing_methods.baselines.response_baselines import standardized_gp as gp
-from testing_methods.history_transfer import joint_selection as joint
+from testing_methods.baselines import joint_selection as joint
 from testing_methods.history_transfer.joint_likelihood import (
     MarginScale, StandardizedJointKernel, raw_kernel, starting_mixture, components, mixture_components)
-from testing_methods.selection import select_static
+from testing_methods.baselines.static_prior import select_static
 
 ARMS = ("joint","strict","gp50","pooled","rgpe_mean","static","scenario_fuzz","random",
         "binary","offline","online","frozen","greedy")

@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 from experiments.manifold_transfer import platform_b_expand as expansion
+from experiments.manifold_transfer.reports import report_path
 from experiments.storage import read_json, sha256_file
 
 
@@ -136,7 +137,7 @@ def test_admission_order_and_stop(monkeypatch, tmp_path, passing):
 
 @pytest.mark.parametrize("name", expansion.OSRL + ("md_idm_policy",))
 def test_fresh_policy(monkeypatch, name):
-    from experiments.metadrive_transfer import verify_candidates
+    from experiments.collection.metadrive import verify_candidates
     calls = []
     env = SimpleNamespace(agent=object())
     monkeypatch.setitem(sys.modules, "metadrive", SimpleNamespace(
@@ -224,8 +225,8 @@ def test_hash_overlap(monkeypatch):
 
 
 def test_paper_labels_and_separate_ledgers():
-    from experiments.manifold_transfer import summarize_all as summary
     from experiments.manifold_transfer import expansion_replay as replay
+    from experiments.manifold_transfer import summarize_all as summary
     row = dict(calibration=expansion.FROZEN, error=0, methods=dict(
         joint={}, target_only_fair_joint={}, static_prior={}, manifold={}))
     paper, = summary.tables.paper([row])
@@ -276,15 +277,36 @@ def test_round_one_preserved_and_reporting():
         assert read_json(archived) == gate["round1"]
         for a in expansion.ROUND1:
             assert gate["candidates"][a] == gate["round1"]["candidates"][a]
-    for name in ("summary_rq1_to_rq4", "platform_b_expansion"):
-        path = expansion.OUT.parent/(name+".md")
-        if not path.exists():
-            continue
+    for name in ("benchmark_summary", "platform_b_expansion"):
+        path = report_path(name)
         text = path.read_text(encoding="utf-8")
-        assert "坐标" not in text and "joint" not in text.split("## 待确认的清理候选")[0].lower()
-        assert all("joint" not in line.lower() for line in text.splitlines() if line.startswith("|"))
-        if name.startswith("summary"):
-            data = read_json(path.with_suffix(".json"))
+        assert "坐标" not in text and "joint" not in text.lower()
+        assert "清理候选" not in text
+        raw = summary.OUT / "benchmark_summary.json"
+        if name == "benchmark_summary" and raw.is_file():
+            data = read_json(raw)
             summary.clean_tables(data)
             assert "Risk-UCB" not in str(data)
-            assert "待确认的清理候选" in text.split("\n## ")[-1]
+            assert text == summary.markdown(data)
+
+
+def test_relocated_receipts_bind_every_source_and_task_field():
+    from experiments.manifold_transfer.study_replay import matches_receipt
+    from experiments.source_registration import SOURCE_REORGANIZATION
+
+    keys = {
+        "joint_selection.py": "testing_methods/history_transfer/joint_selection.py",
+        "study_replay.py": "experiments/manifold_transfer/study_replay.py",
+        "canonical": "experiments/low_rate/selection.py",
+    }
+    moved = read_json(SOURCE_REORGANIZATION)["relocated_source_files"]
+    saved = {name: moved[path]["before_sha256"] for name, path in keys.items()}
+    current = {name: moved[path]["after_sha256"] for name, path in keys.items()}
+    receipt = {"code": saved, "seed": 11, "budget": 180}
+    expected = {**receipt, "code": current}
+    assert matches_receipt(receipt, expected)
+    for field in ("seed", "budget"):
+        assert not matches_receipt(receipt, {**expected, field: 0})
+    for name in current:
+        assert not matches_receipt(receipt, {**expected, "code": {**current, name: "modified"}})
+        assert not matches_receipt({**receipt, "code": {**saved, name: "modified"}}, expected)

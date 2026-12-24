@@ -1,4 +1,4 @@
-﻿"""Natural domain registration and blind feasibility checks for native rectangular banks."""
+"""Natural domain registration and blind feasibility checks for native rectangular banks."""
 
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
@@ -10,7 +10,7 @@ from scipy.special import logsumexp
 
 from experiments.storage import freeze, read_json, sha256_file, write_json
 
-ROOT = Path("results/manifold_transfer/p2_standard_benchmark")
+ROOT = Path("results/manifold_transfer/standard_benchmark")
 REG = ROOT / "registration.json"
 AUDIT = ROOT / "admission_audit.json"
 A = ("LVD", "Cut-In", "Cut-Out")

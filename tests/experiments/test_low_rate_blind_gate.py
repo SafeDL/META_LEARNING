@@ -1,7 +1,7 @@
 import pytest
 
-from experiments.low_rate.blind_gate import assess,next_step,group
-from experiments.low_rate.route_checks import TEE,WEAVE,CROSS,ROLES
+from experiments.low_rate.blind_gate import assess, group, next_step
+from experiments.low_rate.route_checks import CROSS, ROLES, TEE, WEAVE
 
 
 def roster(kind):

@@ -6,12 +6,13 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from scipy.special import ndtri
 import torch
+from scipy.special import ndtri
 
-from experiments.joint_likelihood.highway import bank_for
+from experiments.comparisons.joint_likelihood.highway import bank_for
 from experiments.low_rate import confirmation_bank
-from experiments.manifold_transfer import study_replay as replay, subset_training as training
+from experiments.manifold_transfer import study_replay as replay
+from experiments.manifold_transfer import subset_training as training
 from experiments.manifold_transfer.evaluate import frozen
 from experiments.manifold_transfer.folds import BANKS, histories
 from experiments.manifold_transfer.lock import CONFIG

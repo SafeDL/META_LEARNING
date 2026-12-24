@@ -5,8 +5,8 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
+from experiments.comparisons.evaluation import metadrive_sensitivity as ms
 from experiments.storage import read_json, write_json
-from experiments.evaluation import metadrive_sensitivity as ms
 
 
 def static_pair():

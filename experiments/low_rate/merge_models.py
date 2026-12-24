@@ -12,8 +12,8 @@ from experiments.parallel import initialize_worker
 from experiments.rss import measurement_contract
 from experiments.schema import Scenario
 from experiments.storage import read_json,sha256_file,freeze
-from simulator.highway.collision_env import collision_ttc
-from simulator.highway.observation import VehicleState
+from driving_envs.highway.collision_env import collision_ttc
+from driving_envs.highway.observation import VehicleState
 from testing_methods.common.response import ResponseArchive
 from .merge_bank import DEST
 from .design import HW_FIELDS,HW_H

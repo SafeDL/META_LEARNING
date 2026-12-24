@@ -3,8 +3,8 @@
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, minimize
 
-from simulator.highway.observation import VehicleState
-from simulator.highway.timing import DECISION_DT, PHYSICS_DT, PHYSICS_PER_DECISION
+from driving_envs.highway.observation import VehicleState
+from driving_envs.highway.timing import DECISION_DT, PHYSICS_DT, PHYSICS_PER_DECISION
 
 from .control import MAX_STEERING, Control, lane_steering, steering_limit
 from .planning import bicycle_rollout, predicted_actors, trajectory_feasibility

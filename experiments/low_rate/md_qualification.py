@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 from controllers.metadrive.macro_dqn import WEIGHT, SOURCE
 from controllers.metadrive.published import MANIFEST, CACHE, checked_file
-from experiments.metadrive_transfer.gate_zero import initialize_runtime
-from experiments.metadrive_transfer.audit_feedback import recompute
+from experiments.collection.metadrive.gate_zero import initialize_runtime
+from experiments.collection.metadrive.audit_feedback import recompute
 from experiments.storage import read_json, write_json, freeze, sha256_file
 from experiments.parallel import prepare_processes
 from .design import OUT, ROOT, MD, MD_H, MD_T, register, draw, native_key
@@ -49,9 +49,9 @@ def registration():
              COPO/"eval/get_policy_function.py", MANIFEST]
     paths += [ROOT/name for name in ("controllers/metadrive/planner_transfer.py",
               "controllers/metadrive/published.py", "controllers/metadrive/macro_dqn.py",
-              "experiments/metadrive_transfer/feedback.py", "experiments/metadrive_transfer/scenes.py",
-              "experiments/metadrive_transfer/gate_zero.py", "experiments/metadrive_transfer/rollout.py",
-              "experiments/metadrive_transfer/audit_feedback.py", "simulator/metadrive/scenario/route_geometry.py")]
+              "experiments/collection/metadrive/feedback.py", "experiments/collection/metadrive/scenes.py",
+              "experiments/collection/metadrive/gate_zero.py", "experiments/collection/metadrive/rollout.py",
+              "experiments/collection/metadrive/audit_feedback.py", "driving_envs/metadrive/scenario/route_geometry.py")]
     actors = {a:actor(a) for a in MD_H+MD_T}
     weights = [a["sha256"] for a in actors.values() if "sha256" in a]
     if len(weights) != len(set(weights)):

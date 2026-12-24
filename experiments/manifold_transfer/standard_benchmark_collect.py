@@ -1,4 +1,4 @@
-﻿"""Isolated native executions for the pre-registered blind admission panel."""
+"""Isolated native executions for the pre-registered blind admission panel."""
 
 from concurrent.futures import ProcessPoolExecutor
 from time import perf_counter
@@ -7,8 +7,22 @@ import numpy as np
 
 from experiments.parallel import initialize_worker
 from experiments.storage import read_json, sha256_file, write_json
-from .standard_benchmark import (A, B, KINDS, FIELDS, LEVELS, EMPTY, ROOT, REG, AUDIT,
-                                 HISTORY, CANDIDATES, admit, margins_error)
+
+from .standard_benchmark import (
+    AUDIT,
+    CANDIDATES,
+    EMPTY,
+    FIELDS,
+    HISTORY,
+    KINDS,
+    LEVELS,
+    REG,
+    ROOT,
+    A,
+    B,
+    admit,
+    margins_error,
+)
 
 EXTRA = {
     "route_nl_mpc": dict(desired_speed_mps=15., headway_s=1.4, horizon_s=2, effort_weight=.12),
@@ -26,11 +40,12 @@ def start_worker(lib):
 
 def highway(scene, profile, row, empty, bounds):
     from highway_env.envs.common.abstract import AbstractEnv
-    from experiments.atbd.interactive.highway_scenes import load_highway_ads
+
+    from driving_envs.highway.collision_env import CollisionWorld, default_lane_centers
+    from experiments.collection.interactive.highway_scenes import load_highway_ads
     from experiments.protocol import episode_duration
-    from experiments.rss import trajectory_margin, frame_margin
+    from experiments.rss import frame_margin, trajectory_margin
     from experiments.schema import Scenario
-    from simulator.highway.collision_env import CollisionWorld, default_lane_centers
 
     class World(CollisionWorld):
         # Validate against this independent domain, leaving the sealed global bounds unchanged.
@@ -72,14 +87,17 @@ def highway(scene, profile, row, empty, bounds):
 
 
 def drive(scene, profile, row, empty, single):
-    from . import platform_b_expand as platform
-    from experiments.low_rate.junction_conflicts import Junction
-    from experiments.low_rate.metadrive import Ramp, NeighborsMPC, ROLES, PLANNER_ID
-    from experiments.low_rate.route_checks import CROSS, LEFT, ROLES as JUNCTION_ROLES
-    from experiments.low_rate.planner_checks import RoutePlanner
-    from experiments.metadrive_transfer.gate_zero import road_config
-    from experiments.metadrive_transfer.scenes import HORIZON
     from metadrive import MetaDriveEnv
+
+    from experiments.collection.metadrive.gate_zero import road_config
+    from experiments.collection.metadrive.scenes import HORIZON
+    from experiments.low_rate.junction_conflicts import Junction
+    from experiments.low_rate.metadrive import PLANNER_ID, ROLES, NeighborsMPC, Ramp
+    from experiments.low_rate.planner_checks import RoutePlanner
+    from experiments.low_rate.route_checks import CROSS, LEFT
+    from experiments.low_rate.route_checks import ROLES as JUNCTION_ROLES
+
+    from . import platform_b_expand as platform
 
     class NewRouteDriver(platform.RouteDriver):
         def __init__(self, env):
@@ -151,12 +169,13 @@ def drive(scene, profile, row, empty, single):
 
 
 def roundabout(sim, row, roles):
-    from experiments.low_rate.junction_conflicts import classify
-    from experiments.metadrive_transfer.feedback import minimum_envelope_clearance, rss_margin
-    from experiments.metadrive_transfer.gate_zero import SEED
-    from experiments.metadrive_transfer.rollout import vehicle_state, traffic_action, EVENTS
-    from experiments.metadrive_transfer.scenes import conflict_routes, spawn_on_route, HORIZON
     from metadrive.component.vehicle.vehicle_type import TrafficDefaultVehicle
+
+    from experiments.collection.metadrive.feedback import minimum_envelope_clearance, rss_margin
+    from experiments.collection.metadrive.gate_zero import SEED
+    from experiments.collection.metadrive.rollout import EVENTS, traffic_action, vehicle_state
+    from experiments.collection.metadrive.scenes import HORIZON, conflict_routes, spawn_on_route
+    from experiments.low_rate.junction_conflicts import classify
 
     sim.setup()
     env = sim.env

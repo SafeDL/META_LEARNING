@@ -11,7 +11,8 @@ from experiments.query import run_isolated
 from experiments.resume import paid_feedback_hash
 from experiments.storage import compact_feedback, read_json, write_json
 
-from . import study_inputs, study_replay as replay
+from . import study_inputs
+from . import study_replay as replay
 from .banks import discovery, orders
 from .calibrate import clusters
 from .evaluate import frozen

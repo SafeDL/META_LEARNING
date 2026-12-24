@@ -9,11 +9,11 @@ import time
 import numpy as np
 
 from controllers.highway import low_rate_planners as drivers
-from experiments.metadrive_transfer.gate_zero import initialize_runtime
+from experiments.collection.metadrive.gate_zero import initialize_runtime
 from experiments.parallel import prepare_processes
 from experiments.qualification import qualify, course_contract
 from experiments.storage import freeze, read_json, sha256_file, write_json
-from simulator.highway.observation import VehicleState, VisibleWorld
+from driving_envs.highway.observation import VehicleState, VisibleWorld
 from .design import ROOT, OUT, MD, native_key, draw, register
 from .metadrive import NeighborsMPC, Ramp, PLANNER_ID, ROLES
 from .md_cold import COLD, DIRECTORY

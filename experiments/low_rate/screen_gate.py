@@ -3,8 +3,9 @@
 import argparse
 from collections import Counter
 
-from experiments.storage import read_json, freeze, sha256_file
-from .design import HW, HW_ALT, MD, MD_ALT, MD_H, HW_H, LEVELS, NAMES, OUT, register
+from experiments.storage import freeze, read_json, sha256_file
+
+from .design import HW, HW_ALT, HW_H, LEVELS, MD, MD_ALT, MD_H, NAMES, OUT, register
 
 
 def classify(rows, history, lineages, highway):

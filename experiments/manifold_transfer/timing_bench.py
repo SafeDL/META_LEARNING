@@ -2,6 +2,8 @@
 
 from time import perf_counter
 
+from experiments.manifold_transfer.reports import report_path
+
 TARGETS = (
     ("cut_in_onset", "target_linear_mpc"),
     ("cut_in_onset", "target_ppo"),
@@ -24,6 +26,7 @@ def trajectory(task, arm):
     from experiments.query import run_isolated
     from experiments.resume import paid_feedback_hash
     from experiments.storage import compact_feedback
+
     from .ledger import audit, costs
     from .study_replay import Transport, inputs, verify
 
@@ -71,6 +74,7 @@ def write_report(rows, elapsed, idle):
     from statistics import mean
 
     from experiments.storage import read_json, write_json
+
     from .evaluate import frozen
     from .folds import OUT
     from .report import NAMES
@@ -161,7 +165,7 @@ def write_report(rows, elapsed, idle):
 
     lines.extend(["", "## 四项配对差", "", "左减右，ADS 整块重抽样 10,000 次，种子 202，容差 1e-12。"])
     table(lines, {"manifold vs " + a: data for a, data in stats.items()})
-    (OUT / "controlled_timing.md").write_text("\n".join(lines), encoding="utf-8")
+    report_path("controlled_timing").write_text("\n".join(lines), encoding="utf-8")
 
 
 def main():
@@ -169,6 +173,7 @@ def main():
 
     from experiments.parallel import initialize_worker
     from experiments.storage import read_json
+
     from .folds import OUT
     from .ledger import windows
     from .study_inputs import tasks

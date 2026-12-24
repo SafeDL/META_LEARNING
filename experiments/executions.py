@@ -18,7 +18,7 @@ from controllers.highway.catalog import BY_ID, CURRENT_BY_ID
 from controllers.highway.contracts import runtime_contract
 from controllers.highway.factory import create
 from controllers.highway.learning import CHECKPOINT_ROOT
-from simulator.highway.collision_env import execute
+from driving_envs.highway.collision_env import execute
 
 from .domain import Domain
 from .execution_events import analyze_events
@@ -56,8 +56,8 @@ def _execution_policy(sut_id):
 def execution_contract(sut, *, kind=None):
     """Record the simulator, controller and policy checkpoint used for an execution."""
     paths = [
-        "simulator/highway/collision_env.py",
-        "simulator/highway/observation.py",
+        "driving_envs/highway/collision_env.py",
+        "driving_envs/highway/observation.py",
         "controllers/highway/control.py",
         "controllers/highway/factory.py",
         "controllers/highway/decision_interface.py",
@@ -71,7 +71,7 @@ def execution_contract(sut, *, kind=None):
     paths.append(f"controllers/highway/{module}.py")
     if sut.family in ("optimization", "search"):
         paths.append("controllers/highway/planning.py")
-    paths.append("simulator/highway/timing.py")
+    paths.append("driving_envs/highway/timing.py")
     fingerprints = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in paths}
     if sut.family == "learning":
         path = CHECKPOINT_ROOT / sut.training_run / "best.zip"

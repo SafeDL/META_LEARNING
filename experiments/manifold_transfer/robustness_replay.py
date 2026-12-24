@@ -5,17 +5,16 @@ from pathlib import Path
 from time import perf_counter
 
 import numpy as np
-import torch
 
 from experiments.low_rate.matrix import paid
 from experiments.parallel import initialize_worker
 from experiments.query import QueryLedger, run_isolated
 from experiments.resume import paid_feedback_hash
-from experiments.storage import compact_feedback, read_json, write_json, sha256_file
+from experiments.storage import compact_feedback, read_json, write_json
 
 from . import study_inputs, study_replay
 from .banks import archived, controls, orders
-from .evaluate import frozen, RECENT
+from .evaluate import RECENT, frozen
 from .folds import BANKS, OUT, SEEDS
 from .priors import load_priors
 from .robustness_reports import record

@@ -80,7 +80,7 @@ def draw(scene, level, count, seed, excluded):
 def pilot_design():
     banks = {}
     # Old single-ramp coordinates also excluded on their native five-dimensional projection.
-    from experiments.atbd.interactive.metadrive_scenes import conflict_to_rollout
+    from experiments.collection.interactive.metadrive_scenes import conflict_to_rollout
     from experiments.storage import read_json
     legacy = read_json(ROOT/"results/atbd/interactive/pilot/pilot_blacklist.json")
     sparse = read_json(ROOT/"results/atbd/sparse_island/pilot_blacklist.json")

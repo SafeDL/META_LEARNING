@@ -15,8 +15,8 @@ from stable_baselines3.common.vec_env import SubprocVecEnv
 from experiments.executions import require_qualified
 from experiments.protocol import ROOT
 from experiments.qualification import DEVELOPMENT_COURSES, QUALIFICATION_ROOT, qualify
-from simulator.highway.timing import timing_contract
-from simulator.highway.training_env import DrivingEnv
+from driving_envs.highway.timing import timing_contract
+from driving_envs.highway.training_env import DrivingEnv
 
 from .catalog import CURRENT_BY_ID, CURRENT_SUTS
 from .contracts import runtime_contract
@@ -62,10 +62,10 @@ def training_contract():
     paths = (
         "controllers/highway/train.py",
         "controllers/highway/learning.py",
-        "simulator/highway/training_env.py",
-        "simulator/highway/observation.py",
-        "simulator/highway/collision_env.py",
-        "simulator/highway/timing.py",
+        "driving_envs/highway/training_env.py",
+        "driving_envs/highway/observation.py",
+        "driving_envs/highway/collision_env.py",
+        "driving_envs/highway/timing.py",
         "controllers/highway/control.py",
         "experiments/scenarios.py",
         "experiments/qualification.py",

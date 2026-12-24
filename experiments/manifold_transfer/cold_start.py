@@ -5,8 +5,8 @@ def main():
     import numpy as np
 
     from .folds import OUT
-    from .study_report import groups, publish, summarize
     from .study_replay import run
+    from .study_report import groups, publish, summarize
 
     rows = run("cold_start", read_only=(OUT/"paid/cold_start/execution.json").exists())
     stats = summarize("cold_start", rows)

@@ -5,7 +5,6 @@ from pathlib import Path
 from time import perf_counter
 
 import numpy as np
-import torch
 
 from experiments.low_rate.matrix import paid
 from experiments.parallel import initialize_worker
@@ -28,7 +27,7 @@ ARMS = ("lazy_stride", "nystrom_laplace", "nystrom_rank_rss")
 
 
 def prepare():
-    from experiments.regression.matrix import scene_tasks
+    from experiments.comparisons.regression.matrix import scene_tasks
 
     tasks = recent.prepare()
     refs = read_json(OUT / "regression_recent.json.gz")["rows"]
@@ -157,8 +156,10 @@ def execute(tasks):
 
 
 def audit_scores(result, task, cfg):
-    from scipy.special import expit, softmax, ndtri
+    from scipy.special import expit, ndtri, softmax
+
     from testing_methods.common.classification import NODES, WEIGHTS
+
     from .study_audit import error
 
     qs = result["queries"]

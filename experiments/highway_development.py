@@ -7,16 +7,24 @@ from dataclasses import asdict
 from controllers.highway.catalog import FORMAL_SUTS
 from controllers.highway.contracts import runtime_contract
 from controllers.highway.control import steering_limit
-from simulator.highway.timing import timing_contract
+from driving_envs.highway.timing import timing_contract
 
 from .formal_scenarios import BRAKING_KIND, DEVELOPMENT_ROOT, FREE_BOUNDS, INTERACTION_ROOT
 from .protocol import ROOT
 from .schema import Scenario
-from .source_registration import maintained_path, specification_matches
+from .source_registration import maintained_path, source_contract_matches, specification_matches
 from .storage import read_json
 
 REPLAY_PATH = DEVELOPMENT_ROOT.parents[1] / "replay.json"
 SEALED_REPLAY_CHECK_SHA256 = "6e4e35c7be066a46596ccb09009e6c827c2d040fb959541a1789a2306ebfc64c"
+
+
+def _same_driving_sources(original, identity):
+    def selected(contract):
+        return {key: digest for key, digest in contract["source_files"].items()
+                if maintained_path(key) not in ("experiments/scenarios.py", "driving_envs/highway/collision_env.py")}
+
+    return source_contract_matches(selected(original), selected(identity))
 
 
 def verify_braking(destination=DEVELOPMENT_ROOT):
@@ -56,12 +64,7 @@ def verify_braking(destination=DEVELOPMENT_ROOT):
         if (
             previous != current
             or original.get("checkpoint_sha256") != identity.get("checkpoint_sha256")
-            or any(
-                identity["source_files"][name] != digest
-                for name, digest in original["source_files"].items()
-                if name.startswith("controllers/")
-                or name in ("simulator/highway/observation.py", "simulator/highway/timing.py")
-            )
+            or not _same_driving_sources(original, identity)
         ):
             raise ValueError(f"Accepted scene was developed with another ADS: {sut.sut_id}")
         row = rows[sut.sut_id]
@@ -123,11 +126,7 @@ def evidence():
             original = protocol["executions"][sut.sut_id]["runtime_contract"]
             if previous != current or any(
                 identity.get(name) != value for name, value in original.items() if name != "source_files"
-            ) or any(
-                identity["source_files"][name] != digest
-                for name, digest in original["source_files"].items()
-                if name not in ("experiments/scenarios.py", "simulator/highway/collision_env.py")
-            ):
+            ) or not _same_driving_sources(original, identity):
                 raise ValueError(f"Accepted scene uses another ADS or dynamics: {kind}/{sut.sut_id}")
         result[kind] = directory, protocol_name, summary
     return result

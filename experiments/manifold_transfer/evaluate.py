@@ -8,18 +8,19 @@ import numpy as np
 from experiments.executions import ExecutionBank
 from experiments.low_rate.matrix import paid
 from experiments.low_rate.selection import arm_inputs
+from experiments.parallel import initialize_worker
 from experiments.query import QueryLedger, run_isolated
 from experiments.resume import paid_feedback_hash
-from experiments.storage import compact_feedback
-from testing_methods.history_transfer import joint_selection
-from experiments.parallel import initialize_worker
-from experiments.storage import freeze, read_json, sha256_file, write_json
+from experiments.source_registration import source_contract_matches
+from experiments.storage import compact_feedback, freeze, read_json, sha256_file, write_json
+from testing_methods.baselines import joint_selection
 from testing_methods.manifold_transfer.selection import Settings
+
 from .banks import archived, controls, highway, metadrive, orders, regression
-from .lock import hashes, CONFIG
-from .calibrate import FROZEN, clusters, cluster_recall
+from .calibrate import FROZEN, cluster_recall, clusters
 from .folds import OUT, WORKERS
 from .ledger import costs, diagnostics, fixed_metrics, replay, windows
+from .lock import CONFIG, hashes
 from .statistics import endpoints
 
 
@@ -79,7 +80,14 @@ def comparison(task, identity, method):
                               paid_feedback_hash=paid_feedback_hash(ledger.records),
                               wall_s=perf_counter()-start, new_physical_calls=0))
     data = read_json(path)
-    assert data["specification"] == spec and data["new_physical_calls"] == 0
+    saved = data["specification"]
+    if strict and saved["code"] != spec["code"]:
+        assert source_contract_matches(
+            {"testing_methods/history_transfer/joint_selection.py": saved["code"]},
+            {"testing_methods/baselines/joint_selection.py": spec["code"]},
+        )
+        spec["code"] = saved["code"]
+    assert saved == spec and data["new_physical_calls"] == 0
     result, records = data["result"], data["query_ledger"]
     idx = result["selected_indices"]
     assert paid_feedback_hash(records) == data["paid_feedback_hash"]

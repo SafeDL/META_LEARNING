@@ -5,10 +5,10 @@ from dataclasses import replace
 import pytest
 
 from controllers.highway.control import Control
+from driving_envs.highway.collision_env import execute
 from experiments.query import QueryLedger, run_isolated
 from experiments.scenarios import sample
 from experiments.schema import QueryFeedback, SafetyMeasurements
-from simulator.highway.collision_env import execute
 
 
 class Brake:

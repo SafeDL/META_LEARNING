@@ -10,8 +10,8 @@ from controllers.highway.catalog import CURRENT_SUTS
 from controllers.highway.contracts import runtime_contract
 from controllers.highway.control import Control
 from controllers.highway.factory import create
-from simulator.highway.collision_env import CollisionWorld
-from simulator.highway.timing import PHYSICS_HZ, PHYSICS_PER_DECISION, timing_contract
+from driving_envs.highway.collision_env import CollisionWorld
+from driving_envs.highway.timing import PHYSICS_HZ, PHYSICS_PER_DECISION, timing_contract
 
 from .protocol import ROOT
 from .schema import Scenario

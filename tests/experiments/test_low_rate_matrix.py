@@ -3,11 +3,11 @@ import numpy as np
 import pytest
 
 from experiments.domain import Domain
+from experiments.low_rate.matrix import paid, trial
+from experiments.low_rate.scoring import discovery, prediction, support
+from experiments.low_rate.selection import ARMS, FIXED, RSS, arm_inputs, permutation
 from experiments.schema import Scenario
 from experiments.storage import read_json, write_json
-from experiments.low_rate.matrix import paid,trial
-from experiments.low_rate.scoring import discovery, support, prediction
-from experiments.low_rate.selection import arm_inputs, FIXED, permutation, RSS, ARMS
 
 
 def synthetic():

@@ -15,10 +15,11 @@ from time import perf_counter
 import numpy as np
 from scipy.special import logsumexp
 
+from experiments.source_registration import source_contract_matches
 from experiments.storage import freeze, read_json, sha256_file, write_json
 
 BASE = Path("results/manifold_transfer")
-NATURAL = BASE / "p2_standard_benchmark/natural"
+NATURAL = BASE / "standard_benchmark/natural"
 OUT = BASE / "naturalistic_gmm"
 MODELS = OUT / "gmm_models.json.gz"
 AUDIT = OUT / "empty_road_audit.json"
@@ -471,7 +472,7 @@ def existing_cases():
 
     names = dict(zip(("LVD", "Cut-In", "Merging", "SCP", "LTAP-OD", "Roundabout"), SCENES))
     archives = {s: [] for s in SCENES}
-    for name in ("p2_standard_benchmark", "symmetric_benchmark"):
+    for name in ("standard_benchmark", "symmetric_benchmark"):
         designs = read_json(BASE / name / "registration.json")["designs"]
         for label, scene in names.items():
             for plan in designs[label]["levels"].values():
@@ -569,7 +570,7 @@ def sample_scene(scene, model, old, env, n=N):
 
 def register():
     from .naturalistic_gmm_scenes import MAPS, ROLES
-    from experiments.metadrive_transfer.gate_zero import road_config, SEED
+    from experiments.collection.metadrive.gate_zero import road_config, SEED
 
     if REG.exists():
         if read_json(REG)["models_sha256"] != sha256_file(MODELS):
@@ -682,7 +683,8 @@ def pilot_case(job):
 def protocol():
     registration = read_json(REG)
     adapter = Path(__file__).with_name("naturalistic_gmm_scenes.py")
-    if (registration["adapter_sha256"] != sha256_file(adapter)
+    key = adapter.relative_to(Path.cwd()).as_posix()
+    if (not source_contract_matches({key: registration["adapter_sha256"]}, {key: sha256_file(adapter)})
             or registration["models_sha256"] != sha256_file(MODELS)
             or registration["audit_sha256"] != sha256_file(AUDIT)
             or registration["history"] + registration["targets"] != list(ADS)):
@@ -770,7 +772,7 @@ def empty_summary(audit):
 
 def read_cell(scene, name, plan, token):
     """Check the full native record before discarding its trace from the in-memory summary."""
-    from experiments.metadrive_transfer.feedback import minimum_envelope_clearance
+    from experiments.collection.metadrive.feedback import minimum_envelope_clearance
     from .naturalistic_gmm_scenes import ROLES, flip_rate
 
     digest = hashlib.sha256()

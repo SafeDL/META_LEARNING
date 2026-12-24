@@ -144,7 +144,7 @@ def register_bank():
     bounds = np.asarray(BOUNDS[scene] if strata else [domain(scene,level)])
     box = np.column_stack((bounds[:,:,0].min(0),bounds[:,:,1].max(0))).tolist()
     roster = dict(history=HW_H,target=gate["qualified"])
-    files = ["testing_methods/history_transfer/joint_selection.py","testing_methods/history_transfer/joint_likelihood.py",
+    files = ["testing_methods/baselines/joint_selection.py","testing_methods/history_transfer/joint_likelihood.py",
              "testing_methods/baselines/response_baselines/standardized_gp.py","experiments/query.py",
              "testing_methods/baselines/scenario_fuzz/pool.py"]
     folds = np.array_split(np.random.default_rng(77103).permutation(800),2)

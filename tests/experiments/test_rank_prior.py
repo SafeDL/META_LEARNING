@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from testing_methods.history_transfer.rank_prior import basis, history_split, Prior, RankGP
+from testing_methods.baselines.rank_prior import Prior, RankGP, basis, history_split
 
 
 def test_rank_basis():

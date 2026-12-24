@@ -20,11 +20,11 @@
 
 ## 一、同范式历史与目标控制器（8 历史 + 8 同范式目标）
 
-`catalog.FORMAL_SUTS` 登记 8 个固定历史 ADS（`FORMAL_HISTORY_SUTS`，历史 DQN 使用 `history_dqn_native`）与 8 个同范式偏移目标 ADS（`FORMAL_TARGET_SUTS`）。仿真执行、遮挡裁剪和轨迹记录见 [simulator/](../simulator/README.md)。
+`catalog.FORMAL_SUTS` 登记 8 个固定历史 ADS（`FORMAL_HISTORY_SUTS`，历史 DQN 使用 `history_dqn_native`）与 8 个同范式偏移目标 ADS（`FORMAL_TARGET_SUTS`）。仿真执行、遮挡裁剪和轨迹记录见 [driving_envs/](../driving_envs/README.md)。
 
 - **规则、优化与搜索控制器**：规则控制器在首次换道和车身跨线期间同时考虑被占车道；FVDM 采用 `a = 0.6 * (V(s) - v) + velocity_gain * (v_lead - v)` 跟驰与独立换道规则组合。优化规划器对可见交通作 20 Hz 匀速外推并进行非线性车身与道路边界复核；UCT 和束搜索同样按 20 Hz 物理步评估候选动作序列。
-- **离散强化学习控制器**：复现论文主队列使用 `controllers.highway.release.create_controller(sut_id)`。修订目标 DQN（`Continual DQN`）权重保存在 [checkpoints/collision/](highway/checkpoints/collision/)，基础与场景内持续学习协议见[修订 DQN 训练与评测记录](../results/dqn_continual_learning/README.md)。
-- **能力核验与训练入口**：执行契约绑定 20 Hz 物理／5 Hz 决策的源码、参数与权重（[原登记 ADS 能力轨迹](../results/k_shot_adaptation/qualification/) · [修订 DQN 能力轨迹](../results/dqn_continual_learning/base/qualification/)）。
+- **离散强化学习控制器**：复现论文主队列使用 `controllers.highway.release.create_controller(sut_id)`。修订目标 DQN（`Continual DQN`）权重保存在 [checkpoints/collision/](highway/checkpoints/collision/)，训练与场景内续训见 [dqn_learning.py](../experiments/comparisons/regression/dqn_learning.py)。
+- **能力核验与训练入口**：执行契约绑定 20 Hz 物理与 5 Hz 决策的源码、参数和权重。原登记 ADS 与修订 DQN 的能力轨迹分别保存在本地 `results/k_shot_adaptation/qualification/` 和 `results/dqn_continual_learning/base/qualification/`。
   - 正式队列能力核验：`python -B -m experiments.highway_collection qualify`
   - 原生学习型控制器训练：`python -B -m controllers.highway.train native`（或指定 `<ADS_ID>`）
 
@@ -32,29 +32,29 @@
 
 ## 二、跨架构异质控制器（4 跨范式目标）
 
-统一 12-ADS 基准包含 4 个跨范式目标：`OnlineMC PPO`、`Social Attention DDQN`、`Highway Decision Transformer` 与前瞻盲测准入的 `Continuous SAC`。[封存队列](../results/lifelong_transfer/joint_likelihood/evaluation_protocol.json) · [三项离散公开策略验收](../results/public_ads/qualification/README.md) · [Continuous SAC 验收](../results/lifelong_transfer/qualification/continuous_sac/acceptance.json)
+统一 12-ADS 基准包含 4 个跨范式目标：`OnlineMC PPO`、`Social Attention DDQN`、`Highway Decision Transformer` 与前瞻盲测准入的 `Continuous SAC`。[公开策略验收入口](../experiments/collection/public_ads/qualify.py) · [Continuous SAC 验收](../results/lifelong_transfer/qualification/continuous_sac/acceptance.json)
 
 ### 1. 公开来源离散动作策略（`OnlineMC PPO`、`Social Attention DDQN`、`Decision Transformer`）
 
-由 `controllers.highway.public_agents.create(sut_id)` 每幕独立实例化，采集前通过 `experiments.public_ads.qualify.verify_admitted(sut_id)` 核验。固定上游资产由准备命令写入 `cache/highway_agents/`，Python 依赖安装在实验环境中。
+由 `controllers.highway.public_agents.create(sut_id)` 每幕独立实例化，采集前通过 `experiments.collection.public_ads.qualify.verify_admitted(sut_id)` 核验。固定上游资产由准备命令写入 `cache/highway_agents/`，Python 依赖安装在实验环境中。
 
 ```powershell
 $adsCache = Join-Path (Get-Location) 'cache/highway_agents'
 python -m pip install maude==1.5.0 seaborn==0.13.2 numba==0.61.2 llvmlite==0.44.0 transformers==4.26.1 numpy==2.2.6
-python -B -m experiments.public_ads.prepare
+python -B -m experiments.collection.public_ads.prepare
 $adsSource = (Get-ChildItem (Join-Path $adsCache 'upstream') -Directory | ForEach-Object { $_.FullName }) -join ';'
 $env:PYTHONPATH = "$adsSource;$adsCache/highway_dt"
-python -B -m experiments.public_ads.qualify --verify online_mc_ppo social_attention_ddqn decision_transformer
+python -B -m experiments.collection.public_ads.qualify --verify online_mc_ppo social_attention_ddqn decision_transformer
 ```
 
-`experiments.public_ads.prepare` 恢复并校验固定上游版本；`experiments.public_ads.train <ADS_ID>` 以种子 `1301` 复现本地训练（拒绝覆盖 [checkpoints/public/](highway/checkpoints/public/) 中已登记权重）；`experiments.public_ads.qualify <ADS_ID>` 核验五项正式驾驶课程并导出四个开发点回放。
+`experiments.collection.public_ads.prepare` 恢复并校验固定上游版本；`experiments.collection.public_ads.train <ADS_ID>` 以种子 `1301` 复现本地训练（拒绝覆盖 [checkpoints/public/](highway/checkpoints/public/) 中已登记权重）；`experiments.collection.public_ads.qualify <ADS_ID>` 核验五项正式驾驶课程并导出四个开发点回放。
 
 ### 2. 连续动作策略（`Continuous SAC`）
 
-由 `controllers.highway.continuous_sac.create()` 加载冻结权重 [checkpoints/public/continuous_sac/policy.pt](highway/checkpoints/public/continuous_sac/policy.pt)。策略在 `Box(-1, 1, shape=(2,))` 连续动作空间输出确定性均值动作，经仿射映射转化为纵向加速度 $a \in [-8.0, +3.0]\text{ m/s}^2$ 与速度约束前轮转角，并经 `DecisionInterface` 限幅。训练与准入核验入口为：
+由 `controllers.highway.continuous_sac.create()` 加载冻结权重 `highway/checkpoints/public/continuous_sac/policy.pt`。策略在 `Box(-1, 1, shape=(2,))` 连续动作空间输出确定性均值动作，经仿射映射转化为纵向加速度 $a \in [-8.0, +3.0]\text{ m/s}^2$ 与速度约束前轮转角，并经 `DecisionInterface` 限幅。训练与准入核验入口为：
 
 ```powershell
-python -B -m experiments.public_ads.continuous_sac verify
+python -B -m experiments.collection.public_ads.continuous_sac verify
 ```
 
 联合似然复算与 12-ADS 结果核验见[实验运行说明](../experiments/README.md#封存结果复现)。

@@ -11,6 +11,7 @@ from experiments.query import PaidExecution, QueryLedger, run_isolated
 from experiments.resume import paid_feedback_hash
 from experiments.rss import measurement_contract
 from experiments.schema import QueryFeedback, SafetyMeasurements
+from experiments.source_registration import verify_sources
 from experiments.storage import compact_feedback, freeze, read_json, sha256_file, write_json
 from testing_methods.baselines import rgpe
 from testing_methods.history_transfer.joint_learning import load
@@ -29,10 +30,11 @@ def register(root,adapter):
         raise ValueError("Protocol mismatch")
     code = ["experiments/low_rate/"+s+".py" for s in ("matrix","selection","scoring",adapter)]
     code.extend(["experiments/query.py","experiments/resume.py","experiments/schema.py","experiments/costs.py",
-                 "testing_methods/selection.py","testing_methods/baselines/rgpe.py",
+                 "testing_methods/selection.py","testing_methods/baselines/static_prior.py",
+                 "testing_methods/baselines/rgpe.py",
                  "testing_methods/baselines/response_baselines/grouped_gp.py",
                  "testing_methods/history_transfer/inference.py","testing_methods/history_transfer/shared_private.py"])
-    if any(sha256_file(ROOT/p)!=sha for p,sha in bank["selector_sources"].items()):
+    if not verify_sources(bank["selector_sources"]):
         raise ValueError("Selector contract changed")
     return freeze(root/"evaluation/registration.json",dict(bank=sha256_file(root/"registration.json"),
         code={p:sha256_file(ROOT/p) for p in code},models=sha256_file(root/"models/registration.json"),

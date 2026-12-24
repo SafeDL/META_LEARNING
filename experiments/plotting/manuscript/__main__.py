@@ -11,30 +11,30 @@ from experiments.plotting.manuscript.naturalistic_overview import (
 from experiments.plotting.manuscript.rich_profiles import (
     draw_distribution_and_radar_profiles,
 )
-from experiments.plotting.manuscript.rq_main import (
-    draw_rq1_discovery_and_efficiency,
-    draw_rq2_cross_platform_regression,
+from experiments.plotting.manuscript.discovery_regression import (
+    draw_cross_platform_regression,
+    draw_discovery_and_efficiency,
 )
-from experiments.plotting.manuscript.rq_mechanism import (
-    draw_rq3_ablations_and_contest,
-    draw_rq4_dilution_and_mismatch,
+from experiments.plotting.manuscript.ablations_mismatch import (
+    draw_ablations_and_contest,
+    draw_dilution_and_mismatch,
 )
-from experiments.plotting.manuscript.rq_realism import (
-    draw_rq5_naturalistic_exposure,
-    draw_rq5_robustness_and_highdim,
+from experiments.plotting.manuscript.naturalistic_robustness import (
+    draw_naturalistic_exposure,
+    draw_robustness_and_highdim,
 )
-from experiments.plotting.manuscript.rq_visuals import (
+from experiments.plotting.manuscript.transfer_surfaces import (
     draw_parameter_space_transfer_grid,
 )
 
 BUILDERS = (
     ("framework_overview", draw_framework_overview),
-    ("rq1_discovery_and_efficiency", draw_rq1_discovery_and_efficiency),
-    ("rq2_cross_platform_regression", draw_rq2_cross_platform_regression),
-    ("rq3_ablations_and_contest", draw_rq3_ablations_and_contest),
-    ("rq4_dilution_and_mismatch", draw_rq4_dilution_and_mismatch),
-    ("rq5_naturalistic_exposure", draw_rq5_naturalistic_exposure),
-    ("rq5_robustness_and_highdim", draw_rq5_robustness_and_highdim),
+    ("discovery_and_efficiency", draw_discovery_and_efficiency),
+    ("cross_platform_regression", draw_cross_platform_regression),
+    ("ablations_and_contest", draw_ablations_and_contest),
+    ("dilution_and_mismatch", draw_dilution_and_mismatch),
+    ("naturalistic_exposure", draw_naturalistic_exposure),
+    ("robustness_and_highdim", draw_robustness_and_highdim),
     ("parameter_space_transfer_grid", draw_parameter_space_transfer_grid),
     ("naturalistic_datasets_and_results", draw_naturalistic_datasets_and_results),
     ("distribution_and_radar_profiles", draw_distribution_and_radar_profiles),

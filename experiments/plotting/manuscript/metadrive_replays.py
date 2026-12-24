@@ -3,7 +3,7 @@
 Groups replays by static map topology (SrS, SX, SSrS, O) so Panda3D opens at most one
 MetaDriveEnv per topology, rendering:
   1) All 26 effective Platform B (scene x ADS) scientific GIFs in scenario subfolders;
-  2) Five top-level canonical showcase GIFs (MD-S1..MD-S4 + rounD multi-lane roundabout);
+  2) Five showcase references to unique clips (MD-S1..MD-S4 + rounD multi-lane roundabout);
   3) Publication collision atlas figures/manuscript/metadrive_collision_scenes.png.
 
 The separate naturalistic_gmm_replays entry point owns the four-domain execution plate.
@@ -16,7 +16,6 @@ Run with the pinned runtime:
 from __future__ import annotations
 
 import os
-import shutil
 from collections import defaultdict
 from math import atan2, cos, sin, tan
 from pathlib import Path
@@ -29,8 +28,7 @@ from matplotlib.path import Path as MplPath
 from PIL import Image
 
 from experiments.plotting.animation import save_gif
-from experiments.plotting.export import finish
-from experiments.plotting.manuscript import AUDITS_DIR, FIGURES_DIR
+from experiments.plotting.manuscript import AUDITS_DIR
 from experiments.plotting.manuscript.theme import (
     INK,
     apply_ieee_style,
@@ -321,7 +319,7 @@ def _load_roundabout_showcase() -> tuple[SimpleNamespace, dict]:
         paid_query=None,
         tilt_query=None,
         w_nat=w_nat,
-        gif_rel="multi_lane_roundabout.gif",
+        gif_rel="multi_lane_roundabout/COptiDICE.gif",
     )
 
 
@@ -363,8 +361,8 @@ def _capture_map_batch(
     from metadrive.component.sensors.rgb_camera import RGBCamera
     from metadrive.component.vehicle.vehicle_type import TrafficDefaultVehicle
 
-    from experiments.metadrive_transfer.gate_zero import SEED as MAP_SEED
-    from experiments.metadrive_transfer.gate_zero import initialize_runtime, road_config
+    from experiments.collection.metadrive.gate_zero import SEED as MAP_SEED
+    from experiments.collection.metadrive.gate_zero import initialize_runtime, road_config
 
     os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
     initialize_runtime()
@@ -732,7 +730,7 @@ def main() -> None:
                     74.0,
                     replay,
                     frames,
-                    GIF_DIR / "multi_lane_roundabout.gif",
+                    GIF_DIR / round_meta["gif"],
                 )
                 print(f"  [OK] {gif_path.name} ({gif_path.stat().st_size / (1024 * 1024):.2f} MB)", flush=True)
                 continue
@@ -742,8 +740,6 @@ def main() -> None:
             out_path = GIF_DIR / cfg["slug"] / f"{ADS_DISPLAY[ads_key]}.gif"
             _render_gif(cfg["title"], cfg["view_offset"], cfg["view_width"], replay, frames, out_path)
             if (sc, ads_key) in CANONICAL_SHOWCASE:
-                top_gif = GIF_DIR / f"{cfg['slug']}.gif"
-                shutil.copy2(out_path, top_gif)
                 collision_rgb_by_key[(sc, ads_key)] = frames[replay.collision]
             print(
                 f"  [OK] {cfg['slug']}/{ADS_DISPLAY[ads_key]}.gif "
@@ -765,11 +761,8 @@ def main() -> None:
         "seed": SEED,
         "total_task_gifs": len(catalog_entries),
         "showcase_gifs": [
-            "ramp_merge.gif",
-            "unsignalized_intersection.gif",
-            "highway_weaving.gif",
-            "unprotected_left_turn.gif",
-            "multi_lane_roundabout.gif",
+            *(replays_by_key[key].source["gif"] for key in showcase_order),
+            round_meta["gif"],
         ],
         "tasks": catalog_entries,
         "roundabout_screening_showcase": round_meta,

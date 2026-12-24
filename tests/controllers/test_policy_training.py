@@ -12,12 +12,12 @@ from controllers.highway import train
 from controllers.highway.catalog import CURRENT_BY_ID, CURRENT_SUTS
 from controllers.highway.contracts import runtime_contract
 from controllers.highway.learning import DiscreteDriver
+from driving_envs.highway.collision_env import CollisionWorld
+from driving_envs.highway.observation import VehicleState, VisibleWorld
+from driving_envs.highway.training_env import EPISODE_DURATIONS, DrivingEnv, safety_penalty
 from experiments import executions
 from experiments.qualification import brake_scene
 from experiments.scenarios import sample
-from simulator.highway.collision_env import CollisionWorld
-from simulator.highway.observation import VehicleState, VisibleWorld
-from simulator.highway.training_env import EPISODE_DURATIONS, DrivingEnv, safety_penalty
 
 
 @pytest.fixture

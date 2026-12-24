@@ -1,16 +1,20 @@
 """Match recorded driving-system provenance across the reviewed directory reorganization."""
 
 import json
+from pathlib import Path
 
-from .protocol import RESULTS_ROOT
+from .protocol import RESULTS_ROOT, ROOT
+from .storage import sha256_file
 
-SOURCE_REORGANIZATION = RESULTS_ROOT / "provenance/source_reorganization.json"
+SOURCE_REORGANIZATION = Path(__file__).with_name("source_reorganization.json")
 ARTIFACT_MAINTENANCE = RESULTS_ROOT / "provenance/reorganization.json"
 CODE_MAINTENANCE = RESULTS_ROOT / "provenance/source_changes.json"
 
 # These paths occur in frozen manifests and source contracts. New writers use
 # the current layout directly; the recorded bytes remain unchanged.
 ARTIFACT_RELOCATIONS = (
+    ("figures/scene_replays/public_qualification/continuous_sac",
+     "results/lifelong_transfer/qualification/continuous_sac/development"),
     ("results/scene_design", "results/k_shot_adaptation/qualification/development"),
     ("results/dqn_continual_learning/physical_action_rehearsal", "results/dqn_continual_learning/policy_regression"),
     *(
@@ -59,14 +63,25 @@ def maintained_path(name):
             return new + name[len(old) :]
     for old, new in (
         ("benchmark/", "experiments/"),
-        ("simulation/", "simulator/"),
+        ("simulation/", "driving_envs/"),
+        ("simulator/", "driving_envs/"),
+        ("experiments/atbd/interactive/", "experiments/collection/interactive/"),
+        ("experiments/metadrive_transfer/", "experiments/collection/metadrive/"),
+        ("experiments/public_ads/", "experiments/collection/public_ads/"),
+        ("experiments/joint_likelihood/", "experiments/comparisons/joint_likelihood/"),
+        ("experiments/diagnostics/", "experiments/comparisons/diagnostics/"),
+        ("experiments/evaluation/", "experiments/comparisons/evaluation/"),
+        ("experiments/regression/", "experiments/comparisons/regression/"),
+        ("testing_methods/history_transfer/joint_selection.py", "testing_methods/baselines/joint_selection.py"),
+        ("testing_methods/history_transfer/supplemental_selection.py", "testing_methods/baselines/supplemental_selection.py"),
+        ("testing_methods/history_transfer/rank_prior.py", "testing_methods/baselines/rank_prior.py"),
         ("methods/gcrt/", "testing_methods/history_transfer/"),
         ("methods/", "testing_methods/"),
-        ("experiments/unified_ablation/sac_regression.py", "experiments/regression/sac_regression.py"),
-        ("experiments/unified_ablation/sac_repair.py", "experiments/regression/sac_repair.py"),
-        ("experiments/unified_ablation/curve_collection.py", "experiments/metadrive_transfer/curve_collection.py"),
-        ("experiments/unified_ablation/reactive_traffic.py", "experiments/diagnostics/reactive_traffic.py"),
-        ("experiments/unified_ablation/timing_diagnosis.py", "experiments/diagnostics/timing_diagnosis.py"),
+        ("experiments/unified_ablation/sac_regression.py", "experiments/comparisons/regression/sac_regression.py"),
+        ("experiments/unified_ablation/sac_repair.py", "experiments/comparisons/regression/sac_repair.py"),
+        ("experiments/unified_ablation/curve_collection.py", "experiments/collection/metadrive/curve_collection.py"),
+        ("experiments/unified_ablation/reactive_traffic.py", "experiments/comparisons/diagnostics/reactive_traffic.py"),
+        ("experiments/unified_ablation/timing_diagnosis.py", "experiments/comparisons/diagnostics/timing_diagnosis.py"),
     ):
         if name == old or name.startswith(old) and old.endswith("/"):
             return new + name[len(old) :]
@@ -74,45 +89,47 @@ def maintained_path(name):
 
 
 def source_contract_matches(recorded, current):
-    """Accept identical or explicitly reviewed source identities."""
+    """Require one current file per recorded file and exact, reviewed digest changes."""
     if recorded == current:
         return True
-    changes = json.loads(CODE_MAINTENANCE.read_text(encoding="utf-8"))["source_changes"]
-    if recorded.keys() == current.keys() and all(
-        recorded[name] == digest
-        or (
-            name in changes
-            and digest == changes[name]["after_sha256"]
-            and recorded[name]
-            in [changes[name]["before_sha256"], *changes[name].get("reviewed_sha256", [])]
-        )
-        for name, digest in current.items()
-    ):
-        return True
-    for path in (CODE_MAINTENANCE, ARTIFACT_MAINTENANCE):
-        changes = json.loads(path.read_text(encoding="utf-8"))["source_changes"]
-        current = {
-            name: changes[name]["before_sha256"]
-            if name in changes and digest == changes[name]["after_sha256"]
-            else digest
-            for name, digest in current.items()
-        }
-        if recorded == current:
-            return True
-    reviewed = json.loads(SOURCE_REORGANIZATION.read_text(encoding="utf-8"))[
-        "relocated_source_files"
-    ]
-    if {maintained_path(name) for name in recorded} != set(current):
+    paths = {name: maintained_path(name) for name in recorded}
+    if len(paths) != len(current) or set(paths.values()) != set(current):
         return False
-    return all(
-        current.get(name) == digest
-        or (
-            name in reviewed
-            and digest in [reviewed[name]["before_sha256"], *reviewed[name].get("reviewed_sha256", [])]
-            and reviewed[name]["after_sha256"] == current[maintained_path(name)]
-        )
-        for name, digest in recorded.items()
-    )
+
+    moved = json.loads(SOURCE_REORGANIZATION.read_text(encoding="utf-8"))["relocated_source_files"]
+    pending = {}
+    for name, expected in recorded.items():
+        actual = current[paths[name]]
+        if name == paths[name] and expected == actual:
+            continue
+        entry = moved.get(name)
+        if entry and entry["after_sha256"] == actual:
+            if expected in (entry["before_sha256"], *entry.get("reviewed_sha256", ())):
+                continue
+            actual = entry["before_sha256"]
+        elif name != paths[name]:
+            return False
+        pending[name] = actual
+
+    # Earlier maintenance can concern other files in the same execution contract.
+    for path in (CODE_MAINTENANCE, ARTIFACT_MAINTENANCE):
+        if not pending:
+            return True
+        changes = json.loads(path.read_text(encoding="utf-8"))["source_changes"]
+        for name, actual in list(pending.items()):
+            entry = changes.get(name)
+            if entry and entry["after_sha256"] == actual:
+                if recorded[name] in (entry["before_sha256"], *entry.get("reviewed_sha256", ())):
+                    del pending[name]
+                else:
+                    pending[name] = entry["before_sha256"]
+    return not pending
+
+
+def verify_sources(recorded):
+    """Check every registered source against its current on-disk bytes."""
+    current = {maintained_path(k): sha256_file(ROOT / maintained_path(k)) for k in recorded}
+    return source_contract_matches(recorded, current)
 
 
 def specification_matches(recorded, current, *, source_fields=None):

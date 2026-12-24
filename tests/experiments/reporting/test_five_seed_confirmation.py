@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from experiments.evaluation import confirmation as gate
+from experiments.comparisons.evaluation import confirmation as gate
 
 
 def test_missing_benchmark_stops_before_scoring_or_publication(tmp_path, monkeypatch):

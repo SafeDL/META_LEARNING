@@ -8,4 +8,4 @@ SDC-Scissor 从执行前可获取的特征预测用例是否失效。Birchler �
 | `fit_classifier` | 合并本场景准入的逐条历史和已付费的当前反馈。在每次拟合时以种子 0 对少数类有放回采样，与多数类等量。使用 scikit-learn L2 逻辑回归，C=1，lbfgs，容差 0.0001，最多 100 次迭代。 |
 | `select` | 原实时实验以随机生成的 60 个用例启动并在线过滤候选。本比较使用共同的前 20 次查询及准入历史，在固定池内逐次执行最高碰撞概率的未测点，然后纳入其反馈重新拟合。同分取索引最小者。只有一类训练标签时所有候选同分。 |
 
-入口为 `python -B -m experiments.regression.run_fixed replay --method sdc_scissor --workers 4`。分类器读取场景参数和碰撞标签。每次选择的查询前概率、拟合耗时和实测反馈保存在该版本的付费序列中。分类器设置、软件版本和历史指纹随回放登记。[实现](method.py) · [固定套件协议](../../../experiments/regression/protocol.py)
+入口为 `python -B -m experiments.comparisons.regression.run_fixed replay --method sdc_scissor --workers 4`。分类器读取场景参数和碰撞标签。每次选择的查询前概率、拟合耗时和实测反馈保存在该版本的付费序列中。分类器设置、软件版本和历史指纹随回放登记。[实现](method.py) · [固定套件协议](../../../experiments/comparisons/regression/protocol.py)

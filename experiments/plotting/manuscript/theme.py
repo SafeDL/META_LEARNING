@@ -12,7 +12,7 @@ from matplotlib.figure import Figure
 
 from experiments.plotting.export import finish
 from experiments.plotting.manuscript import AUDITS_DIR, FIGURES_DIR
-from experiments.plotting.style import STYLE, WIDTH, plt
+from experiments.plotting.style import STYLE, plt
 
 # Low-saturation, high-clarity, unified-family IEEE Transactions palette.
 INK = "#1F2937"

@@ -1,6 +1,6 @@
 import numpy as np
 
-from experiments.low_rate.design import HW, HW_ALT, MD, MD_ALT, LEVELS, draw, native_key, feasible
+from experiments.low_rate.design import HW, HW_ALT, LEVELS, MD, MD_ALT, draw, feasible, native_key
 from experiments.low_rate.highway import MergeWorld
 
 
@@ -33,8 +33,8 @@ def test_merge_start():
 
 
 def test_screen_boundaries():
-    from experiments.low_rate.screen_gate import classify
     from experiments.low_rate.design import HW_H
+    from experiments.low_rate.screen_gate import classify
 
     names = HW_H + ["a", "b", "c", "d", "cbf_qp"]
     families = {a:a for a in names}

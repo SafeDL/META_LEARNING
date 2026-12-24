@@ -5,11 +5,11 @@ import numpy as np
 
 from controllers.highway.low_rate_planners import PLANNERS
 from controllers.metadrive.planner_transfer import PLANNER_ID
-from experiments.metadrive_transfer.gate_zero import SEED,road_config
-from experiments.metadrive_transfer.scenes import spawn_on_route,HORIZON
-from experiments.metadrive_transfer.rollout import vehicle_state,traffic_action,EVENTS
-from experiments.metadrive_transfer.feedback import minimum_envelope_clearance,rss_margin
-from experiments.metadrive_transfer.audit_feedback import recompute
+from experiments.collection.metadrive.gate_zero import SEED,road_config
+from experiments.collection.metadrive.scenes import spawn_on_route,HORIZON
+from experiments.collection.metadrive.rollout import vehicle_state,traffic_action,EVENTS
+from experiments.collection.metadrive.feedback import minimum_envelope_clearance,rss_margin
+from experiments.collection.metadrive.audit_feedback import recompute
 from .metadrive import Ramp
 from .planner_checks import RoutePlanner
 from .route_checks import ROLES,MAPS,WEAVE,routes,check

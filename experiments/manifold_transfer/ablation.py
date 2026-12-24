@@ -7,11 +7,12 @@ def main():
 
     from experiments.parallel import initialize_worker
     from experiments.storage import write_json
+
     from .folds import OUT
     from .mechanisms import diagnostics_data, suite
     from .regression_arms import CACHE
-    from .study_report import publish, summarize
     from .study_replay import run
+    from .study_report import publish, summarize
 
     initialize_worker()
     if not (CACHE / "batch.json").exists():

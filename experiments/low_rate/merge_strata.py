@@ -73,8 +73,8 @@ def preregister():
         drivers[a] = dict(qualification=sha256_file(path),lineage=a if a in PLANNERS else record["actor"]["lineage"])
     paths = ["experiments/low_rate/merge_strata.py","experiments/low_rate/merge_screen.py",
              "experiments/low_rate/highway.py","experiments/low_rate/screen_gate.py",
-             "experiments/atbd/interactive/highway_scenes.py","experiments/rss.py",
-             "controllers/highway/low_rate_planners.py","simulator/highway/collision_env.py"]
+             "experiments/collection/interactive/highway_scenes.py","experiments/rss.py",
+             "controllers/highway/low_rate_planners.py","driving_envs/highway/collision_env.py"]
     return freeze(SCREEN/"registration.json",dict(
         plan=sha256_file(OUT/"registration.json"),code={p:sha256_file(ROOT/p) for p in paths},
         scope="HW-S2 supplements. Only activate after exhaustion or physical exclusion of both earlier designs.",

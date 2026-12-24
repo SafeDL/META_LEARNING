@@ -1,15 +1,29 @@
-from collections import Counter
 import math
+from collections import Counter
 
 import numpy as np
 import pytest
 
-from experiments.low_rate.confirmation_design import (KINDS,SLOTS,LEVELS,FIELDS,SHARES,
-    WEAVING,DOUBLE,CUTOUT,LEFT,TEE,WEAVE,CROSS,sample,highway_key,junction_key)
+from experiments.low_rate.confirmation_design import (
+    CROSS,
+    CUTOUT,
+    DOUBLE,
+    FIELDS,
+    KINDS,
+    LEFT,
+    LEVELS,
+    SHARES,
+    SLOTS,
+    TEE,
+    WEAVE,
+    WEAVING,
+    highway_key,
+    junction_key,
+    sample,
+)
 from experiments.low_rate.pilot_roles import compare_sets
 from experiments.low_rate.score_ablation import weight_error
 from testing_methods.history_transfer.joint_likelihood import MarginScale
-
 
 STATIONS = {LEFT:[[(86.42,61.04),(94.31,46.46)]],TEE:[[(111.76,111.76),(111.76,67.20)]],
             CROSS:[[(91.26,55.5),(94.76,52.)]],WEAVE:[[(s,s),(s,s-9.17)] for s in (80.59,88.59,96.59)]}

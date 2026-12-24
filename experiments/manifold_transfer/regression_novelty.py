@@ -1,4 +1,4 @@
-﻿"""Offline-only change proxy calibration and stopped, metered revision replay."""
+"""Offline-only change proxy calibration and stopped, metered revision replay."""
 
 import math
 import sys
@@ -12,10 +12,11 @@ from scipy.special import expit
 
 from experiments.costs import measure_resources
 from experiments.initialization import initial_indices
+from experiments.manifold_transfer.reports import report_path
 from experiments.parallel import initialize_worker
 from experiments.query import run_isolated
 from experiments.resume import paid_feedback_hash
-from experiments.storage import compact_feedback, read_json, write_json, sha256_file
+from experiments.storage import compact_feedback, read_json, sha256_file, write_json
 from testing_methods.common.classification import torch_moments
 from testing_methods.manifold_transfer import scaling, selection
 
@@ -214,7 +215,7 @@ def verify_zero():
 
 
 def freeze_gamma():
-    from .robustness_reports import matrix, audit_pairs
+    from .robustness_reports import audit_pairs, matrix
     rows = read_json(CACHE / "proxy/rows.json.gz")
     assert len(rows) == 480
     for r in rows:
@@ -240,8 +241,8 @@ def freeze_gamma():
 
 
 def highway():
-    from experiments.regression import matrix
-    from experiments.regression.fixed_inputs import VERSION_DIRECTORIES, VERSIONS
+    from experiments.comparisons.regression import matrix
+    from experiments.comparisons.regression.fixed_inputs import VERSION_DIRECTORIES, VERSIONS
     from experiments.scenarios import features
     from testing_methods.common.response import shared_domain
     from testing_methods.history_transfer.joint_likelihood import MarginScale, build_sources
@@ -272,8 +273,9 @@ def highway():
 
 
 def drive():
-    from . import metadrive_replay as md
     from testing_methods.history_transfer.joint_likelihood import MarginScale, build_sources
+
+    from . import metadrive_replay as md
 
     record = read_json(md.ROOT / "admission_audit.json")
     protocol = read_json(md.ROOT / "protocol.json")
@@ -323,12 +325,13 @@ def revision(task, seed, gamma):
 
 
 def references(task, seed):
+    from experiments.comparisons.regression.matrix import OUT as fixed
+    from experiments.protocol import ROOT
+    from experiments.source_registration import maintained_path
+
     from . import metadrive_replay as md
     from .regression_recent import directory
     from .regression_scaling import CACHE as scale
-    from experiments.regression.matrix import OUT as fixed
-    from experiments.source_registration import maintained_path
-    from experiments.protocol import ROOT
 
     if task["platform"] == "B":
         return {a: md.path_for(task, seed, a, False) for a in CONTROLS}
@@ -346,8 +349,8 @@ def references(task, seed):
 
 def score(task, seed, initial, path, err):
     """Evaluator only. Called after the final selector process has terminated."""
-    from .banks import archived
     from . import metadrive_replay as md
+    from .banks import archived
     from .paired_reports import NAMES_ADS
 
     if task["platform"] == "A":
@@ -406,6 +409,7 @@ def replay():
 
 def report(rows, gamma, proxy, stats):
     import json
+
     from .paired_reports import PROTOCOL, table
     from .robustness_reports import NOTES, audit_pairs, matrix
 
@@ -479,7 +483,7 @@ def report(rows, gamma, proxy, stats):
         assert token not in md and token not in raw
     path = OUT / "regression_novelty.json.gz"
     write_json(path, data)
-    (OUT / "regression_novelty.md").write_text(md, encoding="utf8")
+    report_path("regression_novelty").write_text(md, encoding="utf8")
     assert read_json(path) == data
     print(errors)
 

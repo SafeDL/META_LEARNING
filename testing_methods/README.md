@@ -1,14 +1,15 @@
-# 失效发现与回归测试核心算法
+# 有限预算失效选例方法
 
-本目录实现多源历史风险流形迁移框架与全部外部对比/消融方法。各方法在有限具体场景候选池中按序选择测试用例，并以仿真平台原生碰撞为发现目标；评估进程持有完整目标真值，选择器仅接收公开场景参数、获准开放的历史档案以及 [QueryLedger](../experiments/query.py) 逐次揭示的目标反馈。
+本文提出的方法是 **多源历史风险流形迁移**。正式选例入口为 [manifold_transfer/selection.py 的 select](manifold_transfer/selection.py)，论文表格标为 `Ours`，实验记录使用 `manifold`。复现实验配置见 [lock.py](../experiments/manifold_transfer/lock.py)。
 
-| 位置 | 职责 |
+| 阅读顺序 | 对应实现 |
 |---|---|
-| [manifold_transfer/](manifold_transfer/) | **现役主方法**：离线风险流形先验与在线残差适配（[posterior.py](manifold_transfer/posterior.py)）、统一测试选例入口（[selection.py](manifold_transfer/selection.py)）、多策略主动搜索与自然驾驶倾斜采集（[search.py](manifold_transfer/search.py)）、Lazy-Nyström 低秩扩展（[scaling.py](manifold_transfer/scaling.py)） |
-| [baselines/](baselines/README.md) | 外部文献与工程对照：Huang-BO-RF、HyperBO、ATSLG、RGPE-Mean、ScenarioFuzz、Target-only / Pooled GP 及回归排序基线（SDC-Scissor、DETOUR、SPECTRE、Birchler） |
-| [adaptive_transfer/](adaptive_transfer/) | 跨源迁移核构造与共享表示辅助模块 |
-| [common/](common/) | 历史响应档案、来源指纹、域校验、Newton–Laplace 推断与 Gauss–Hermite 概率积分 |
-| [history_transfer/](history_transfer/README.md) | 历史联合似然推断基线与兼容共享模块（供历史账本复核与基线对比调用） |
-| [selection.py](selection.py) | 共同初始化前缀校验与统一查询执行接口 |
+| 1. 离线学习跨系统共享的风险表示，分别建立各源的风险先验 | [历史核与来源先验](history_transfer/joint_likelihood.py) · [历史训练](history_transfer/joint_learning.py) |
+| 2. 用已付费的目标碰撞反馈适配残差与来源权重 | [Model](manifold_transfer/posterior.py) · [Gate](manifold_transfer/selection.py) |
+| 3. 区分预测不确定性与可通过查询减少的不确定性，决定下一次查询 | [decompose、acquire 与 select](manifold_transfer/selection.py) |
 
-[实验入口](../experiments/README.md) · [正式结果与证据](../results/README.md)
+[manifold_transfer/](manifold_transfer/) 还包含 [消融](manifold_transfer/ablations.py)、[主动搜索变体](manifold_transfer/search.py) 和 [低秩扩展](manifold_transfer/scaling.py)。**对比方法统一从 [baselines/](baselines/README.md) 查找**，包括外部基线和本项目的静态先验、联合反馈与排序先验对照。
+
+## 共用组件
+
+[common/](common/) 提供响应档案、数值推断和概率积分。[selection.py](selection.py) 校验初始化前缀并处理并列选择。[history_transfer/](history_transfer/README.md) 提供共用核与推断模块。[adaptive_transfer/online.py](adaptive_transfer/online.py) 仅决定何时更新后验。这两个包的导入路径写入了冻结的后验源码，均不代表单独参评的方法。

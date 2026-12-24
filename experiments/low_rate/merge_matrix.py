@@ -1,24 +1,26 @@
 """HW-S2 pilot evaluation with separate CPU, serial CUDA and ScenarioFuzz groups."""
 import argparse
+import time
 from dataclasses import asdict
 from functools import partial
 from pathlib import Path
-import time
+
 import psutil
 
 from experiments.parallel import initialize_worker
-from experiments.storage import freeze,read_json,sha256_file
+from experiments.storage import freeze, read_json, sha256_file
 from testing_methods.common.response import archive_fingerprints
-from .matrix import register,run_group,build_models
-from .merge_models import DEST,MODELS,archives,public,checked_split
-from .design import ROOT,OUT
+
+from .design import OUT, ROOT
+from .matrix import build_models, register, run_group
+from .merge_models import DEST, MODELS, archives, checked_split, public
 from .pilot_coverage import summarize
 
 FUZZ = MODELS/"scenario_fuzz"
 
 
 def graph_spec(spec,history):
-    from testing_methods.baselines.scenario_fuzz import model,pool
+    from testing_methods.baselines.scenario_fuzz import model, pool
     routes = dict(scene=spec["scene"],lane_centers_m=[-4,0,4],stations_m=[-100,0,100,200,400])
     definition = dict(graph=sha256_file(Path(__file__).with_name("merge_graph.py")),
                       inputs="public waypoints, speeds and scheduled motion only",routes=routes,
@@ -32,6 +34,7 @@ def graph_spec(spec,history):
 
 def train_graph(spec,history):
     from testing_methods.baselines.scenario_fuzz import model
+
     from .merge_graph import graph
     registration = graph_spec(spec,history)
     path = FUZZ/"risk.pt"

@@ -13,6 +13,7 @@ import torch
 
 from experiments.initialization import initial_indices
 from experiments.low_rate.scoring import support
+from experiments.manifold_transfer.reports import report_path
 from experiments.parallel import initialize_worker
 from experiments.query import run_isolated
 from experiments.storage import read_json, sha256_file, write_json
@@ -52,7 +53,7 @@ def history_only(event, args):
         return
     path = path.relative_to(Path.cwd())
     if path.name in {"antihijack.json.gz", "antihijack.json.tmp", "antihijack.md"}:
-        if path.parent == OUT or path.is_relative_to(HISTORY):
+        if path.parent == OUT or path == report_path("antihijack") or path.is_relative_to(HISTORY):
             return
     if args[1] in ("r", "rb") and (path in INPUTS or any(path.is_relative_to(p) for p in HISTORY_ROOTS)):
         return

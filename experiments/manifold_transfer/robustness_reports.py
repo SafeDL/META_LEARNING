@@ -7,10 +7,12 @@ from statistics import fmean
 
 import numpy as np
 
+from experiments.manifold_transfer.reports import report_path
 from experiments.storage import read_json, write_json
+
 from .evaluate import frozen
 from .folds import OUT
-from .paired_reports import ANCHOR, METHOD, NAMES_ADS, PROTOCOL, SLOTS, table
+from .paired_reports import ANCHOR, NAMES_ADS, PROTOCOL, SLOTS, table
 from .statistics import LOWER
 
 KEYS = ("aurc", "r100", "cluster100", "nll")
@@ -74,8 +76,8 @@ def paired(rows, left, right, key):
         np.quantile(z[:, 2][idx].mean(1), [0.025, 0.975]).tolist() if n > 1 else None
     )
     direction = -1 if key in LOWER or key in ("censored", "slot_s") else 1
-    w = sum(direction * v > 1e-12 for v in delta.values())
-    l = sum(direction * v < -1e-12 for v in delta.values())
+    wins = sum(direction * v > 1e-12 for v in delta.values())
+    losses = sum(direction * v < -1e-12 for v in delta.values())
     return dict(
         ours=fmean(z[:, 0]),
         reference=fmean(z[:, 1]),
@@ -84,7 +86,7 @@ def paired(rows, left, right, key):
         n_ads=n,
         tasks=len(tasks),
         pairs=sum(map(len, tasks.values())),
-        wtl=[w, len(tasks) - w - l, l],
+        wtl=[wins, len(tasks) - wins - losses, losses],
         worst=min(delta, key=lambda k: direction * delta[k]),
         deltas=delta,
         blocks=dict(zip(blocks, z[:, 2].tolist())),
@@ -167,6 +169,6 @@ def publish(name, title, lines, rows, groups, **details):
     for token in FORBIDDEN:
         assert token not in md and token not in raw, token
     write_json(OUT / (name + ".json.gz"), data)
-    (OUT / (name + ".md")).write_text(md, encoding="utf8")
+    report_path(name).write_text(md, encoding="utf8")
     assert read_json(OUT / (name + ".json.gz")) == data
     print(name, len(rows), peak, flush=True)

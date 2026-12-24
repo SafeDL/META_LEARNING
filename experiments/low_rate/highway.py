@@ -3,7 +3,7 @@
 import time
 
 from highway_env.envs.common.abstract import AbstractEnv
-from experiments.atbd.interactive.highway_scenes import (
+from experiments.collection.interactive.highway_scenes import (
     ENVIRONMENT_SEED, LANES, InteractiveCollisionWorld, load_highway_ads,
 )
 from experiments.rss import trajectory_margin

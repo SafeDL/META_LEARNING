@@ -2,8 +2,8 @@
 
 import pytest
 
+from experiments.comparisons.evaluation import ablation_replay as ablation
 from experiments.storage import write_json
-from experiments.evaluation import ablation_replay as ablation
 
 
 def test_greedy_has_only_discovery_tasks():

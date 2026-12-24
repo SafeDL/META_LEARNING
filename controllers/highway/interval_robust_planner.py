@@ -14,7 +14,7 @@ from highway_env.vehicle.controller import MDPVehicle
 from highway_env.vehicle.kinematics import Vehicle
 from highway_env.vehicle.uncertainty.prediction import IntervalVehicle
 
-from simulator.highway.timing import DECISION_HZ, PHYSICS_HZ
+from driving_envs.highway.timing import DECISION_HZ, PHYSICS_HZ
 
 from .control import Control
 from .decision_interface import DecisionInterface

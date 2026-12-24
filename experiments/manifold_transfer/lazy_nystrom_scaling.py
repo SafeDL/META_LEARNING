@@ -3,7 +3,6 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
-import torch
 
 from experiments.low_rate.matrix import paid
 from experiments.parallel import initialize_worker
@@ -12,8 +11,8 @@ from experiments.resume import paid_feedback_hash
 from experiments.storage import compact_feedback, read_json, sha256_file, write_json
 from testing_methods.manifold_transfer import scaling, selection
 
-from . import regression_scaling as prior
 from . import regression_recent as recent
+from . import regression_scaling as prior
 from .banks import archived
 from .evaluate import frozen
 from .folds import OUT

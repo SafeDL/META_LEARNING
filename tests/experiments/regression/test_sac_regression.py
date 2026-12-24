@@ -13,12 +13,12 @@ import pytest
 import torch
 from stable_baselines3.common.save_util import load_from_pkl, save_to_pkl
 
-from experiments.regression.protocol import sample_block
+from driving_envs.highway.repair_env import physical_coordinate
+from experiments.comparisons.regression import sac_regression as pipeline
+from experiments.comparisons.regression import sac_repair, sac_suite
+from experiments.comparisons.regression.protocol import sample_block
 from experiments.schema import QueryFeedback, SafetyMeasurements, Scenario
 from experiments.storage import read_json, write_json
-from experiments.regression import sac_regression as pipeline
-from experiments.regression import sac_repair, sac_suite
-from simulator.highway.repair_env import physical_coordinate
 
 
 def sample_case(i):

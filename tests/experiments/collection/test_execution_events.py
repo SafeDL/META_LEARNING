@@ -1,9 +1,9 @@
 import pytest
 
 from controllers.highway.control import Control
+from driving_envs.highway.collision_env import CollisionWorld
 from experiments.execution_events import analyze_events
 from experiments.qualification import brake_scene
-from simulator.highway.collision_env import CollisionWorld
 
 
 def test_event_and_response_times_reconstruct_from_actual_controls():

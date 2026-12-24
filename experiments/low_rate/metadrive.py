@@ -9,10 +9,10 @@ import numpy as np
 
 from controllers.metadrive.planner_transfer import PLANNER_ID, RouteMPC
 from controllers.metadrive.published import CACHE, LegacyObservation
-from experiments.metadrive_transfer.feedback import rss_margin, minimum_envelope_clearance
-from experiments.metadrive_transfer.gate_zero import SEED, road_config
-from experiments.metadrive_transfer.rollout import Rollout, traffic_action, vehicle_state, EVENTS
-from experiments.metadrive_transfer.scenes import merge_routes, polyline, spawn_on_route, HORIZON
+from experiments.collection.metadrive.feedback import rss_margin, minimum_envelope_clearance
+from experiments.collection.metadrive.gate_zero import SEED, road_config
+from experiments.collection.metadrive.rollout import Rollout, traffic_action, vehicle_state, EVENTS
+from experiments.collection.metadrive.scenes import merge_routes, polyline, spawn_on_route, HORIZON
 from .design import GEOMETRY, MD, native_key
 
 COPO = CACHE/"decisionforce_CoPO/copo_code/copo"

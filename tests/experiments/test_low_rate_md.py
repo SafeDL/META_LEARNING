@@ -3,11 +3,18 @@ import importlib.util
 import numpy as np
 import pytest
 
+from driving_envs.metadrive.scenario.route_geometry import RoutePolyline
+from experiments.collection.metadrive.audit_feedback import recompute
 from experiments.low_rate.metadrive import (
-    COPO, ADAPTED, ROLES, actor_path, adapted, classify, NeighborsMPC, role_margins,
+    ADAPTED,
+    COPO,
+    ROLES,
+    NeighborsMPC,
+    actor_path,
+    adapted,
+    classify,
+    role_margins,
 )
-from experiments.metadrive_transfer.audit_feedback import recompute
-from simulator.metadrive.scenario.route_geometry import RoutePolyline
 
 
 def test_contacts():

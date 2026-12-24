@@ -19,7 +19,9 @@ from testing_methods.common.response import archive_fingerprints
 from testing_methods.history_transfer import joint_learning
 from testing_methods.history_transfer.joint_likelihood import MarginScale, build_sources
 
-from . import study_inputs, study_replay as replay, subset_training as subsets
+from . import study_inputs
+from . import study_replay as replay
+from . import subset_training as subsets
 from .banks import orders
 from .evaluate import frozen
 from .expansion_ablations import expansion, paid_batch

@@ -1,7 +1,7 @@
 """Train the two shared priors in a history-only process, one pair per functional scene."""
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-import sys
 from time import perf_counter
 
 import torch
@@ -11,8 +11,9 @@ from experiments.parallel import initialize_worker
 from experiments.storage import freeze, read_json, sha256_file
 from testing_methods.baselines import recent
 from testing_methods.common.response import archive_fingerprints
+
 from .antihijack import HISTORY_ROOTS, INPUTS
-from .folds import OUT, FORMAL_SCENARIOS, BANKS, histories
+from .folds import BANKS, FORMAL_SCENARIOS, OUT, histories
 
 CACHE = OUT/"baselines"
 ARMS = ("hyperbo", "atslg")

@@ -1,7 +1,10 @@
 """Road graph and scheduled paths available before any HW-S2 execution."""
 import math
+
 import torch
+
 from testing_methods.baselines.scenario_fuzz.graphs import ScenarioGraph
+
 from .design import HW_ALT
 
 

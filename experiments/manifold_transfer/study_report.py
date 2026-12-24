@@ -3,7 +3,9 @@
 from collections import defaultdict
 from statistics import mean
 
+from experiments.manifold_transfer.reports import report_path
 from experiments.storage import read_json, sha256_file, write_json
+
 from .evaluate import frozen
 from .folds import OUT
 from .report import LABELS, NAMES
@@ -265,5 +267,5 @@ def publish(study, title, rows, stats, summary, extra):
             small = {(r["ads"], r["scene"]) for r in subset if r["clusters"] <= 1}
             lines.append(f"至多一簇的任务 {len(small)} 项。")
         table(lines, stats[label])
-    (OUT / (study + ".md")).write_text("\n".join(lines), encoding="utf-8")
+    report_path(study).write_text("\n".join(lines), encoding="utf-8")
     print(study, sum(v["runs"] for v in totals.values()), peak, flush=True)

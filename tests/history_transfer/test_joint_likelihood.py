@@ -8,6 +8,8 @@ from experiments.query import PaidExecution, QueryLedger
 from experiments.rss import measurement_contract
 from experiments.scenarios import features, sample
 from experiments.schema import QueryFeedback, SafetyMeasurements
+from testing_methods.baselines.joint_selection import adapt_implicit, select
+from testing_methods.baselines.supplemental_selection import select as supplemental_select
 from testing_methods.history_transfer.joint_learning import adapt
 from testing_methods.history_transfer.joint_likelihood import (
     CollisionKernel,
@@ -15,8 +17,6 @@ from testing_methods.history_transfer.joint_likelihood import (
     StandardizedJointKernel,
     posterior,
 )
-from testing_methods.history_transfer.joint_selection import adapt_implicit, select
-from testing_methods.history_transfer.supplemental_selection import select as supplemental_select
 
 
 def test_standardized_kernel_has_monotone_loading_and_observation_noise():

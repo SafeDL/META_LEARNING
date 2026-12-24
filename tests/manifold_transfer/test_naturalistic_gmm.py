@@ -8,12 +8,12 @@ import pytest
 from scipy.special import logsumexp
 from scipy.stats import multivariate_normal
 
+from driving_envs.metadrive.scenario.route_geometry import RoutePolyline
 from experiments.manifold_transfer import naturalistic_gmm as gmm
 from experiments.manifold_transfer import naturalistic_gmm_bank as bank
 from experiments.manifold_transfer import naturalistic_gmm_models as models
 from experiments.manifold_transfer import naturalistic_gmm_scenes as scenes
 from experiments.storage import read_json, sha256_file
-from simulator.metadrive.scenario.route_geometry import RoutePolyline
 
 
 def test_recording_partition_rejects_leaks():
@@ -410,7 +410,11 @@ def test_bank_exclusions_and_public_features(registration):
     pilot, old = gmm.protocol(), gmm.existing_cases()
     assert registration["pilot_sha256"] == sha256_file(gmm.REG)
     assert registration["models_sha256"] == sha256_file(gmm.MODELS)
-    assert registration["code_sha256"] == bank.code_hashes()
+    saved = registration["code_sha256"]
+    current = bank.code_hashes()
+    assert bank.source_contract_matches(saved, current)
+    for key in current:
+        assert not bank.source_contract_matches(saved, {**current, key: "tampered"})
     assert registration["history"] == list(gmm.ADS)[:6]
     assert registration["targets"] == list(gmm.ADS)[6:]
     seen = {tuple(c["physical_key"]) for p in pilot["plans"].values() for c in p["cases"]}
@@ -554,6 +558,7 @@ def test_invalid_covariance_or_mean_rejected():
 @pytest.mark.parametrize("subset", ["m6", "m4"])
 def test_offline_models_and_receipts(registration, scene, subset):
     import torch
+
     from testing_methods.baselines import recent
     from testing_methods.common.response import archive_fingerprints
     from testing_methods.history_transfer.joint_learning import load
@@ -570,7 +575,10 @@ def test_offline_models_and_receipts(registration, scene, subset):
     assert all(a.role == "history" and len(a.collision) == 600 and np.isfinite(a.continuous_margin).all()
                and np.isfinite(a.safety[:, 0]).all() and np.isposinf(a.safety[:, 1]).all() for a in history)
     spec = read_json(folder / "registration.json")
-    assert spec == models.protocol(registration, history, subset)
+    expected = models.protocol(registration, history, subset)
+    assert models.matches_protocol(spec, expected)
+    assert not models.matches_protocol(spec, {**expected, "code": {}})
+    assert not models.matches_protocol(spec, {**expected, "bank": "changed"})
     assert spec["config"]["budget"] == 180 and spec["lambda_r"] == .1
     fingerprints = archive_fingerprints(history)
     assert spec["history"] == fingerprints

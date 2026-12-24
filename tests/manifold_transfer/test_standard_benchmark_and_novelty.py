@@ -1,4 +1,4 @@
-﻿"""Wave 3B release, separation and native admission tests."""
+"""Wave 3B release, separation and native admission tests."""
 
 import numpy as np
 import pytest
@@ -74,8 +74,9 @@ def test_proxy_rule_including_fallback():
 
 @pytest.mark.parametrize("lib", ["A", "B"])
 def test_rectangles_and_disjoint_source_counts(lib):
-    from experiments.manifold_transfer import standard_benchmark as bench
     from itertools import product
+
+    from experiments.manifold_transfer import standard_benchmark as bench
 
     size, scenes = (2, bench.A) if lib == "A" else (3, bench.B)
     h, t = [{k: v[:size] for k, v in choices[lib].items()} for choices in (bench.HISTORY, bench.CANDIDATES)]

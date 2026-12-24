@@ -9,9 +9,11 @@ from statistics import mean
 
 import numpy as np
 
+from experiments.manifold_transfer.reports import report_path
 from experiments.parallel import initialize_worker
 from experiments.resume import paid_feedback_hash
 from experiments.storage import read_json
+
 from .evaluate import frozen
 from .folds import OUT, SEEDS
 from .robustness_reports import ANCHOR, FORBIDDEN
@@ -72,7 +74,7 @@ def check_pair(rows, pair, key, summary):
 
 def audit(name):
     n, blocks, runs = SIZES[name]
-    md = (OUT / (name + ".md")).read_text(encoding="utf8")
+    md = report_path(name).read_text(encoding="utf8")
     raw = gzip.decompress((OUT / (name + ".json.gz")).read_bytes()).decode()
     assert all(token not in md and token not in raw for token in FORBIDDEN)
     assert not re.search(r"(?<![a-z])(?:nan|[+-]?inf(?:inity)?)(?![a-z])", md, re.I)

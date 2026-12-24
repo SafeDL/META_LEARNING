@@ -9,7 +9,7 @@ from .rss import measurement_contract
 
 
 def background_profile(bank, truth):
-    from simulator.highway.collision_env import default_lane_centers
+    from driving_envs.highway.collision_env import default_lane_centers
 
     profile = {
         "background_road_departures": 0,

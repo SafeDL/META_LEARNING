@@ -3,9 +3,19 @@
 from itertools import combinations, product
 
 from experiments.storage import write_json
-from .symmetric_benchmark import (A, B, SCENES, LEVELS, N, AUDIT, HISTORY, CANDIDATES,
-                                  SIZES, disjoint)
-from .symmetric_benchmark_collect import load_audit, collect
+
+from .symmetric_benchmark import (
+    AUDIT,
+    CANDIDATES,
+    HISTORY,
+    LEVELS,
+    SCENES,
+    SIZES,
+    B,
+    N,
+    disjoint,
+)
+from .symmetric_benchmark_collect import collect, load_audit
 
 
 def names(groups):

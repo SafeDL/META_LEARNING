@@ -9,8 +9,8 @@ import numpy as np
 import psutil
 
 from controllers.highway.low_rate_planners import PLANNERS
-from experiments.metadrive_transfer.gate_zero import initialize_runtime
-from experiments.metadrive_transfer.audit_feedback import recompute
+from experiments.collection.metadrive.gate_zero import initialize_runtime
+from experiments.collection.metadrive.audit_feedback import recompute
 from experiments.parallel import prepare_processes
 from experiments.storage import freeze, read_json, sha256_file, write_json
 from .design import OUT, MD, MD_H, MD_T, MD_ALT, LEVELS, native_key, feasible, register

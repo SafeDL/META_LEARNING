@@ -34,8 +34,9 @@ from experiments.low_rate.selection import static_prior
 from experiments.parallel import initialize_worker
 from experiments.rss import measurement_contract
 from experiments.schema import Scenario
+from experiments.source_registration import source_contract_matches
 from experiments.storage import freeze, read_json, sha256_file
-from simulator.metadrive.scenario.route_geometry import RoutePolyline
+from driving_envs.metadrive.scenario.route_geometry import RoutePolyline
 from testing_methods.baselines import recent, rgpe
 from testing_methods.common.response import ResponseArchive, archive_fingerprints
 from testing_methods.history_transfer import joint_learning
@@ -80,7 +81,7 @@ def historical_io(event, args, *, allowed=None, output=MODELS, reads=None):
         return
     path = Path(os.fsdecode(args[0])).resolve()
     if not path.is_relative_to(RESULTS):
-        if (path.is_relative_to(ROOT / "natural_dataset") or path.is_relative_to(ROOT / "process_dataset")
+        if (path.is_relative_to(ROOT / "natural_dataset")
                 or "results" in path.as_posix().casefold().split("/")):
             raise PermissionError(path)
         deny_target(event, args)
@@ -115,7 +116,7 @@ def public(reg, scene, stage):
 def archives(reg, scene, subset):
     token = sha256_file(bank.REG)
     if (reg["history"] != list(bank.HISTORY) or reg["models_sha256"] != sha256_file(gmm.MODELS)
-            or reg["code_sha256"] != bank.code_hashes()):
+            or not source_contract_matches(reg["code_sha256"], bank.code_hashes())):
         raise ValueError("Changed bank inputs")
     domain, cases = public(reg, scene, "history")
     rows = reg["plans"][scene]["history"]["cases"]
@@ -358,6 +359,11 @@ def caches(root, history, x, base, sources, train):
     return info
 
 
+def matches_protocol(saved, current):
+    return (saved == {**current, "code": saved["code"]}
+            and source_contract_matches(saved["code"], current["code"]))
+
+
 def graph_model(root, routes, history, cases, train):
     from testing_methods.baselines.scenario_fuzz import model, pool
 
@@ -391,7 +397,11 @@ def graph_model(root, routes, history, cases, train):
             or info["history"] != archive_fingerprints(history) or info["config"] != asdict(model.DEFAULT)):
         raise ValueError("Changed graph inputs")
     classifier, state = model.load(risk)
-    if (state["history_fingerprints"] != info["history"] or state["graph_definition"] != definition
+    key = Path(__file__).resolve().relative_to(ROOT).as_posix()
+    recorded = state["graph_definition"]
+    if (state["history_fingerprints"] != info["history"]
+            or recorded != {**definition, "adapter": recorded["adapter"]}
+            or not source_contract_matches({key: recorded["adapter"]}, {key: definition["adapter"]})
             or state["parameter_definition"] != history[0].domain.to_dict()
             or state["config"] != info["config"] or state["training_device"] != "cuda"
             or state["history_ids"] != list(bank.HISTORY) or state["training_s"] != info["training_s"]
@@ -414,7 +424,7 @@ def fit_or_verify(reg, scene, subset, graph, train):
     spec = protocol(reg, history, subset)
     if train:
         freeze(registration, spec)
-    if read_json(registration) != spec:
+    if not matches_protocol(read_json(registration), spec):
         raise ValueError(("Changed model protocol", root))
     if graph:
         return {"scenario_fuzz": graph_model(root, reg["plans"][scene]["routes"], history, cases, train)}

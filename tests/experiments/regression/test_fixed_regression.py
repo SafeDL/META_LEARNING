@@ -3,15 +3,15 @@
 import numpy as np
 import pytest
 
+from driving_envs.highway.repair_env import RepairEnv
+from experiments.comparisons.regression.fixed_replay import FixedReplayLedger, fixed_selector
+from experiments.comparisons.regression.fixed_report import score
+from experiments.comparisons.regression.protocol import sample_block
 from experiments.formal_scenarios import BRAKING_KIND
 from experiments.query import run_isolated
-from experiments.regression.fixed_replay import FixedReplayLedger, fixed_selector
-from experiments.regression.fixed_report import score
-from experiments.regression.protocol import sample_block
 from experiments.resume import paid_feedback_hash
 from experiments.schema import QueryFeedback, SafetyMeasurements, Scenario
 from experiments.storage import read_json
-from simulator.highway.repair_env import RepairEnv
 from testing_methods.baselines.birchler_greedy.method import prioritize
 from testing_methods.baselines.spectre import method as spectre
 

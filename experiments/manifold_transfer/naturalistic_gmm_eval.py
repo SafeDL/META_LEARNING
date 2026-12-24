@@ -13,7 +13,7 @@ from time import perf_counter, time
 def selector_io(event, args):
     if event in ("open", "os.listdir", "os.scandir") and isinstance(args[0], (str, bytes)):
         path = os.fsdecode(args[0]).casefold().replace("\\", "/")
-        if {"results", "natural_dataset", "process_dataset"}.intersection(path.split("/")):
+        if {"results", "natural_dataset"}.intersection(path.split("/")):
             raise PermissionError(path)
 
 
@@ -75,7 +75,7 @@ def check_lock():
 def load_models(reg, scene, subset, summary, cases):
     root = models.MODELS / scene / subset
     history = models.archives(reg, scene, subset)
-    assert read_json(root / "registration.json") == models.protocol(reg, history, subset)
+    assert models.matches_protocol(read_json(root / "registration.json"), models.protocol(reg, history, subset))
     info = summary["scenes"][scene][subset]["models"]
     base, sources, receipt = models.branch(root, "joint", history, cases, False)
     assert receipt == info["joint"]

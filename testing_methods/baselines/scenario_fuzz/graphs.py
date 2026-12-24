@@ -6,7 +6,7 @@ import torch
 from torch_geometric.data import Data
 
 from experiments.scenarios import validate
-from simulator.highway.interaction_env import GUARD_FRONT_GAP_M, GUARD_REAR_GAP_M
+from driving_envs.highway.interaction_env import GUARD_FRONT_GAP_M, GUARD_REAR_GAP_M
 
 SUPPORTED_SCENARIOS = (
     "car_following",

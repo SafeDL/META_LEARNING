@@ -1,12 +1,11 @@
 """Build RQ1–RQ4 from sealed studies and the verified expansion, without selecting or training."""
-from collections import defaultdict
 import json
-import os
-from pathlib import Path
+from collections import defaultdict
 from statistics import mean
 
 import numpy as np
 
+from experiments.manifold_transfer.reports import report_path
 from experiments.storage import read_json, sha256_file, write_json
 
 from . import expansion_report as tables
@@ -21,11 +20,10 @@ from .study_replay import ABLATIONS, COLD
 WINDOWS = tables.WINDOWS
 RISK = ("strict", "gp50")
 NAMES = tables.NAMES
-ROOT = physical.ROOT
 
 
 def clean_tables(data):
-    """Restrict this check to publication tables, excluding maintenance paths."""
+    """Validate the labels in the consolidated paper tables."""
     raw = json.dumps(data, ensure_ascii=False, allow_nan=False)
     if "joint" in raw.lower() or "坐标" in raw:
         raise ValueError("Invalid publication label")
@@ -378,107 +376,6 @@ def tradeoffs(lines, groups):
                                                                       for k in WINDOWS)+"|")
 
 
-def cleanup_lines():
-    """Live inventory only. Neither the candidates nor their sizes go in the JSON."""
-    inputs = read_json(OUT/"inputs.json.gz")
-    assert inputs["calibration"] == physical.FROZEN
-    locked = {Path(k).resolve() for k in (*inputs["files"], *inputs["banks"])}
-    docs = {}
-    for directory in ("docs", "results", "experiments", "testing_methods", "tests"):
-        base = ROOT/directory
-        if directory == "results":
-            paths = [base/"README.md", base/"unified_ablation/completion.json", base/"low_rate/completion.json",
-                     base/"low_rate/audit/index.json"]
-        else:
-            paths = [p for p in base.rglob("*") if p.suffix in (".md",".py")]
-        for path in paths:
-            if path.is_file() and path.resolve() != Path(__file__).resolve():
-                docs[path] = path.read_text(encoding="utf-8", errors="replace").replace("\\","/").lower()
-
-    def inventory(path, pattern):
-        files, links = [], []
-        if path.is_file():
-            return [path], []
-        for base, dirs, names in os.walk(path, followlinks=False):
-            filenames = set(names)
-            for name in dirs.copy()+names:
-                p = Path(base)/name
-                if p.is_symlink() or getattr(p.lstat(), "st_file_attributes", 0) & 1024:
-                    links.append(p.resolve())
-                    if name in dirs:
-                        dirs.remove(name)
-                elif name in filenames and p.match(pattern):
-                    files.append(p)
-        return files, links
-
-    lines = ["", "## 待确认的清理候选与保留范围", "",
-             "仅列核验结果，未删除文件。按 CLEAN.md 递归统计逻辑文件大小，检查重解析点、现行 inputs.json.gz "
-             "文件与库引用、代码及文档、发布与核验清单。文本命中按路径或模块名检索，不能排除动态拼接。"
-             "大小含受保护内容，不等于可释放容量。所有处置均待确认。", "",
-             "### 旧 Risk-UCB 实现与回放", ""]
-    entries = [
-        ("testing_methods/history_transfer/joint_selection.py", "*", "joint_selection",
-         "严格无历史仍调用此入口，仅可在拆分共用逻辑并复验后考虑退役旧采集分支。"),
-        ("testing_methods/history_transfer/joint_likelihood.py", "*", "joint_likelihood",
-         "离线核、历史先验与工程对照共用，保留。"),
-        ("experiments/joint_likelihood/evaluation.py", "*", "joint_likelihood.evaluation",
-         "旧评测编排候选，现行对照路径解析和旧发布核验仍有依赖。"),
-        ("experiments/diagnostics", "*.py", "experiments.diagnostics",
-         "旧计时与机制绘图入口需逐项退役，反应式交通及核验代码保留。"),
-        ("results/lifelong_transfer/joint_likelihood/paid", "joint*.json.gz", "lifelong_transfer",
-         "旧选择收据仍用于账本复核。"),
-        *[("results/unified_ablation/"+k+"/highway", "joint*.json.gz", k,
-           "旧读数与对照共存，先解除封存输入与历史发布依赖。")
-          for k in ("single_seed_probe", "blind_validation", "five_seed_confirmation", "comparative_evaluation")],
-        ("results/unified_ablation/supplement/reactive_traffic", "joint*.json.gz", "reactive_traffic",
-         "反应式敏感性复核仍读取此目录，保留。"),
-        ("results/low_rate", "joint*.json.gz", "low_rate", "只读，保留原平台 B 的审计回放。"),
-    ]
-    retired = [
-        ("results/low_rate/pilot/highway_merge", "HW-S2 先导"),
-        *[("results/low_rate/confirmation/banks/"+k, "HW-S"+str(i)+" 确认")
-          for i,k in enumerate(("wide_weaving_gap_negotiation", "wide_reactive_double_cutin",
-                                "wide_cutout_emergency_evasion"), 3)],
-        ("results/metadrive_transfer", "早期 MetaDrive 物理库、场景排重和准入证据"),
-        ("results/unified_ablation/metadrive_extension", "早期 MetaDrive 扩建与模型"),
-        *[("results/unified_ablation/"+k+"/metadrive", "早期 MetaDrive 配对与核验")
-          for k in ("comparative_evaluation", "five_seed_confirmation", "single_seed_probe", "rgpe")],
-        ("results/atbd/interactive/pilot", "ATBD 初筛与排重黑名单"),
-        ("results/atbd/cross_paradigm", "ATBD 跨范式诊断"),
-        ("results/atbd/sparse_island", "W1 开发库及宽域候选筛查，含排重黑名单"),
-        ("results/ds_jrt", "W1 停机与机制诊断"),
-        ("results/low_rate/development/w1_joint", "W1 复核"),
-    ]
-    for i, (rel, pattern, token, note) in enumerate(entries+[
-            (rel, "*", Path(rel).name, label+"。保留停机、排重和溯源证据。") for rel,label in retired]):
-        if i == len(entries):
-            lines.extend(["", "### 第 1.4 节退出库", "",
-                          "下列目录退出主评测。low_rate 全部只读。早期 MetaDrive 原生库与 ATBD 黑名单还承担排重，"
-                          "须核对共享来源与过往发布清单，不能整库清退。", ""])
-        path = ROOT/rel
-        if not path.exists():
-            continue
-        files, links = inventory(path, pattern)
-        total = sum(p.stat().st_size for p in files)
-        refs = sum(p in locked for p in files)
-        hits = sum(any(q.lower() in text for q in (rel, token)) for p,text in docs.items()
-                   if p != path and path not in p.parents)
-        displayed = rel if pattern=="*" else rel+"/**/"+pattern
-        lines.append(f"- `{displayed}` 约 {total/2**20:,.3f} MiB，{len(files):,} 个文件，"
-                     f"主清单直接命中 {refs}，文本线索 {hits}，重解析点 {len(links)}。{note}")
-    probes = [Path(base)/name for base, dirs, _ in os.walk(ROOT/"results") for name in dirs
-              if name.lower().replace("-","").replace("_","") in {"pearl","fbrt","cgbrt"}]
-    if not probes:
-        lines.append("- PEARL、FBRT、CG-BRT 在实验记录中有记载，未找到同名独立结果目录，"
-                     "无法可靠估计其单独容量。保留原始记录。")
-    else:
-        for p in probes:
-            files, _ = inventory(p, "*")
-            lines.append(f"- `{p.relative_to(ROOT).as_posix()}` 约 {sum(f.stat().st_size for f in files)/2**20:.3f} MiB，"
-                         "保留开发与停机证据。")
-    return lines
-
-
 def markdown(data):
     main = data["rq1"]
     ext = main["B8"]["gp50"]
@@ -488,17 +385,16 @@ def markdown(data):
     low = data["cold_start"]["扩充低碰撞率合并"]["strict"]
     reg = data["rq2"]["真实换权"]["sdc_scissor"]
     lines = ["# RQ1–RQ4 多源历史响应迁移测试", "",
-        f"平台 B 从 6 个 ADS、20 项任务扩充到 8 个 ADS、26 项任务。新增的 coptidice 通过全部四项，"
-        "md_idm_policy 通过无信号交叉口与无保护左转。两套 ADS 通过后即停止盲筛。"
-        "原队列与扩充队列共享既有观测，扩充结果属于事后扩样。", "",
-        f"- 扩充平台 B 的 AURC 为 {ext['aurc']['ours']:.5f}，相对 GP50 变化 {ext['aurc']['estimate']:+.5f}，"
+        "双平台基准包含 20 套目标 ADS、74 项任务。HighwayEnv 覆盖 12 套 ADS、48 项任务，"
+        "MetaDrive 覆盖 8 套 ADS、26 项任务。下表另列历史子集，供核对实验覆盖范围。", "",
+        f"- MetaDrive 的 AURC 为 {ext['aurc']['ours']:.5f}，相对 GP50 变化 {ext['aurc']['estimate']:+.5f}，"
         f"Oracle 归一化效率为 {ext['efficiency']['ours']:.2%}。跨平台 20 块的 AURC 为 {combined['ours']:.5f}，"
         f"相对 GP50 提高 {100*combined['estimate']:.2f} 个百分点。",
         f"- 真实换权的 Q90 为 {reg['q90']['ours']:.2f}，比 SDC-Scissor 少 {-reg['q90']['estimate']:.2f} 次查询，"
         f"但前 100 次的新增碰撞命中少 {-reg['new100']['estimate']:.3f} 个。",
         "- 低碰撞率任务中，秩门控的发现速度、NLL 和簇召回点估计均优于冻结方案。"
         "完整消融只覆盖原队列。",
-        f"- 扩充平台 B 移除同范式来源后，规划型相对 GP50 的 AURC 高 {100*plan['estimate']:.2f} 个百分点，"
+        f"- MetaDrive 移除同范式来源后，规划型相对 GP50 的 AURC 高 {100*plan['estimate']:.2f} 个百分点，"
         f"学习型低 {-100*learning['estimate']:.2f} 个百分点。学习型区间跨零。",
         f"- 冻结校准 SHA-256 `{physical.FROZEN}`。全部选例新增物理执行 0，"
         f"各研究最大复算误差 {data['max_error']:.3g}。", "",
@@ -552,7 +448,6 @@ def markdown(data):
     full_tables(lines, data["rq4"], "范式错配与完整历史全表")
     ledger_lines(lines, data["resources"])
     assert "joint" not in "\n".join(lines).lower()
-    lines.extend(cleanup_lines())
     text = "\n".join(lines)+"\n"
     assert "坐标" not in text
     return text
@@ -571,8 +466,8 @@ def main():
     clean_tables(data)
     text = markdown(data)
     assert frozen()[0] == physical.FROZEN
-    write_json(OUT/"summary_rq1_to_rq4.json", data)
-    (OUT/"summary_rq1_to_rq4.md").write_text(text, encoding="utf-8")
+    write_json(OUT/"benchmark_summary.json", data)
+    report_path("benchmark_summary").write_text(text, encoding="utf-8")
     print("Verified", data["max_error"], len(text), flush=True)
 
 

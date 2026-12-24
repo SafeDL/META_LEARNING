@@ -14,8 +14,9 @@ from pathlib import Path
 import numpy as np
 import psutil
 
-from experiments.metadrive_transfer.feedback import minimum_envelope_clearance
+from experiments.collection.metadrive.feedback import minimum_envelope_clearance
 from experiments.parallel import prepare_processes
+from experiments.source_registration import source_contract_matches
 from experiments.storage import freeze, read_json, sha256_file, write_json
 
 from . import naturalistic_gmm as gmm
@@ -41,10 +42,10 @@ def code_hashes():
         ("experiments/manifold_transfer", "platform_b_expand standard_benchmark"),
         ("experiments/low_rate", "design junction_conflicts metadrive planner_checks route_checks "
          "confirmation_evaluation"),
-        ("experiments/metadrive_transfer", "feedback audit_feedback rollout gate_zero scenes external_baselines"),
+        ("experiments/collection/metadrive", "feedback audit_feedback rollout gate_zero scenes external_baselines"),
         ("experiments", "rss storage parallel"),
         ("testing_methods/baselines/scenario_fuzz", "driving_quality"),
-        ("simulator/metadrive/scenario", "route_geometry"),
+        ("driving_envs/metadrive/scenario", "route_geometry"),
     ):
         files.extend(ROOT / folder / (m + ".py") for m in modules.split())
     for folder in ("controllers/highway", "controllers/metadrive"):
@@ -138,7 +139,7 @@ def sample(env, scene, designs, model, stage, excluded):
 def validate_registration(reg):
     pilot = gmm.protocol()
     if (reg["models_sha256"] != sha256_file(gmm.MODELS) or reg["pilot_sha256"] != sha256_file(gmm.REG)
-            or reg["code_sha256"] != code_hashes() or reg["versions"] != pilot["versions"]
+            or not source_contract_matches(reg["code_sha256"], code_hashes()) or reg["versions"] != pilot["versions"]
             or reg["history"] != list(HISTORY) or reg["targets"] != list(TARGETS)
             or list(reg["plans"]) != list(gmm.SCENES)
             or (reg["physics_hz"], reg["control_hz"], reg["horizon"]) != (50, 10, 150)):
@@ -179,7 +180,7 @@ def validate_registration(reg):
 
 
 def register():
-    from experiments.metadrive_transfer.gate_zero import SEED, road_config
+    from experiments.collection.metadrive.gate_zero import SEED, road_config
 
     if REG.exists():
         return validate_registration(read_json(REG))

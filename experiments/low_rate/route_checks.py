@@ -4,11 +4,11 @@ from pathlib import Path
 
 import numpy as np
 from shapely.geometry import LineString
-from experiments.metadrive_transfer.gate_zero import SEED,road_config,initialize_runtime
-from experiments.metadrive_transfer.scenes import polyline
+from experiments.collection.metadrive.gate_zero import SEED,road_config,initialize_runtime
+from experiments.collection.metadrive.scenes import polyline
 from experiments.storage import freeze,sha256_file
-from simulator.metadrive.scenario.adapters.intersection import intersection_routes
-from simulator.metadrive.scenario.route_geometry import RoutePolyline
+from driving_envs.metadrive.scenario.adapters.intersection import intersection_routes
+from driving_envs.metadrive.scenario.route_geometry import RoutePolyline
 from .design import OUT
 
 CROSS = "two_vehicle_unsignalized_intersection"

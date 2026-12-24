@@ -1,5 +1,13 @@
 import pytest
-from experiments.low_rate.confirmation_results import aggregate,recall,adjust,PRIMARY,PLATFORMS,FACTORS
+
+from experiments.low_rate.confirmation_results import (
+    FACTORS,
+    PLATFORMS,
+    PRIMARY,
+    adjust,
+    aggregate,
+    recall,
+)
 
 
 def test_unbalanced_cohort_does_not_overweight_more_scenes_or_seeds():

@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from experiments.storage import freeze, read_json, sha256_file
-from experiments.atbd.interactive.metadrive_scenes import conflict_to_rollout
+from experiments.collection.interactive.metadrive_scenes import conflict_to_rollout
 from testing_methods.history_transfer.joint_learning import contract
 from .design import ROOT, OUT, MD, MD_H, SEEDS, native_key
 from .screen_gate import classify
@@ -77,9 +77,9 @@ def register_bank():
     if len(set(roster["history"]+roster["target"]))!=sum(map(len,roster.values())):
         raise ValueError("Roster overlap")
     folds = np.array_split(np.random.default_rng(75203).permutation(800),2)
-    files = ["testing_methods/history_transfer/joint_selection.py","testing_methods/history_transfer/joint_likelihood.py",
+    files = ["testing_methods/baselines/joint_selection.py","testing_methods/history_transfer/joint_likelihood.py",
              "testing_methods/baselines/response_baselines/standardized_gp.py","experiments/query.py",
-             "testing_methods/history_transfer/rank_prior.py","testing_methods/baselines/scenario_fuzz/pool.py"]
+             "testing_methods/baselines/rank_prior.py","testing_methods/baselines/scenario_fuzz/pool.py"]
     return freeze(DEST/"registration.json",dict(scope="MD-S1 pilot only. Never merge with independent confirmation",
         scene=SCENE,roster=roster,design=design,code=sha256_file(Path(__file__)),
         source=sha256_file(SCREEN/"registration.json"),eligibility=sha256_file(BASE/"gate.json"),

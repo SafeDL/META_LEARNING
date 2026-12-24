@@ -12,12 +12,12 @@ from experiments.protocol import ROOT
 
 AUDITED_FIGURES = (
     "framework_overview",
-    "rq1_discovery_and_efficiency",
-    "rq2_cross_platform_regression",
-    "rq3_ablations_and_contest",
-    "rq4_dilution_and_mismatch",
-    "rq5_naturalistic_exposure",
-    "rq5_robustness_and_highdim",
+    "discovery_and_efficiency",
+    "cross_platform_regression",
+    "ablations_and_contest",
+    "dilution_and_mismatch",
+    "naturalistic_exposure",
+    "robustness_and_highdim",
     "parameter_space_transfer_grid",
     "naturalistic_datasets_and_results",
     "naturalistic_simulator_executions",
@@ -27,11 +27,11 @@ AUDITED_FIGURES = (
 )
 EXPECTED_MANUSCRIPT_PNGS = {f"{n}.png" for n in AUDITED_FIGURES}
 EXPECTED_SHOWCASE_GIFS = {
-    "ramp_merge.gif",
-    "unsignalized_intersection.gif",
-    "highway_weaving.gif",
-    "unprotected_left_turn.gif",
-    "multi_lane_roundabout.gif",
+    "ramp_merge/COptiDICE.gif",
+    "unsignalized_intersection/CBF-QP.gif",
+    "highway_weaving/CBF-QP.gif",
+    "unprotected_left_turn/Frenet-Lattice.gif",
+    "multi_lane_roundabout/COptiDICE.gif",
 }
 EXPECTED_TASK_GIF_COUNTS = {
     "ramp_merge": 5,
@@ -42,7 +42,7 @@ EXPECTED_TASK_GIF_COUNTS = {
 
 
 def test_manuscript_ieee_figures_contract() -> None:
-    """Verify all 13 active PNGs, 300 dpi, >=6 pt readable fonts, PASS audits, zero PDFs, and 26+5 GIFs."""
+    """Verify all 13 active PNGs, 300 dpi, >=6 pt readable fonts, PASS audits, zero PDFs, and indexed showcase GIFs."""
     assert not (ROOT / "figures/low_rate").exists(), "Legacy figures/low_rate/ should be removed"
     assert not (FIGURES_DIR / "benchmark_gain_matrix.png").exists(), "Forbidden matrix figure must not exist"
     assert list(FIGURES_DIR.glob("*.pdf")) == []
@@ -54,8 +54,8 @@ def test_manuscript_ieee_figures_contract() -> None:
     assert actual_pngs == EXPECTED_MANUSCRIPT_PNGS, f"Unexpected PNG roster: {sorted(actual_pngs)}"
 
     gif_dir = ROOT / "figures/scene_replays/metadrive"
-    actual_top_gifs = {p.name for p in gif_dir.glob("*.gif")}
-    assert actual_top_gifs == EXPECTED_SHOWCASE_GIFS, f"Unexpected top MetaDrive GIFs: {sorted(actual_top_gifs)}"
+    assert not list(gif_dir.glob("*.gif"))
+    assert all(p.is_dir() for p in gif_dir.iterdir())
 
     total_task_gifs = 0
     for folder, expected_count in EXPECTED_TASK_GIF_COUNTS.items():
@@ -74,6 +74,10 @@ def test_manuscript_ieee_figures_contract() -> None:
     catalog = json.loads(raw_catalog)
     assert catalog["total_task_gifs"] == 26
     assert len(catalog["tasks"]) == 26
+    assert set(catalog["showcase_gifs"]) == EXPECTED_SHOWCASE_GIFS
+    assert all((gif_dir / path).is_file() for path in EXPECTED_SHOWCASE_GIFS)
+    assert catalog["roundabout_screening_showcase"]["gif"] == "multi_lane_roundabout/COptiDICE.gif"
+    assert len(list(gif_dir.rglob("*.gif"))) == 26 + 1 + 6
     for entry in catalog["tasks"]:
         assert (gif_dir / entry["gif"]).exists(), f"Missing task GIF listed in catalog: {entry['gif']}"
 
@@ -97,14 +101,26 @@ def test_manuscript_ieee_figures_contract() -> None:
         assert audit["collision_audit"]["minimum_font_pt"] >= 6.0, f"{name} min font < 6.0 pt"
 
         raw_data = data_path.read_text(encoding="utf-8")
-        json.loads(raw_data)
+        assert json.loads(raw_data)["figure"] == name
         hits = _find_forbidden_hits(raw_data)
         assert hits == [], f"Forbidden tokens in {data_path.name}: {hits}"
 
 
+def test_transfer_grid_gp50_points_match_the_published_case() -> None:
+    points = json.loads((AUDITS_DIR / "linear_mpc_gp50_queries.json").read_text(encoding="utf-8"))
+    data = json.loads((AUDITS_DIR / "parameter_space_transfer_grid_data.json").read_text(encoding="utf-8"))
+    case = data["cut_in_case"]
+    assert points["figure"] == data["figure"] and points["panel"] == "b"
+    assert points["ads"] == case["ads"] and points["seed"] == case["seed"]
+    indices = points["indices"]
+    assert len(indices) == len(set(indices)) == points["paid_queries"] == 100
+    assert min(indices) >= 0 and max(indices) < 2000
+    assert points["physical_calls"] == 0
+
+
 def test_code_readmes_terminology_clean() -> None:
     """Verify code-directory READMEs contain zero forbidden legacy terms or non-standard case names."""
-    for sub in ("controllers", "experiments", "figures", "simulator", "testing_methods", "tests"):
+    for sub in ("controllers", "experiments", "figures", "driving_envs", "testing_methods", "tests"):
         for rm in sorted((ROOT / sub).rglob("README.md")):
             hits = _find_forbidden_hits(rm.read_text(encoding="utf-8"))
             assert hits == [], f"Forbidden tokens in {rm.relative_to(ROOT)}: {hits}"
@@ -164,3 +180,32 @@ def test_naturalistic_execution_curves_match_catalog() -> None:
         k = record["paid_query"]
         gain = curves["Ours"][k - 1] - curves["Ours"][k - 2]
         assert abs(gain * case["pool_collisions"] - 1) < 1e-12
+
+
+def test_highway_paid_replays():
+    """All four published views use the atlas cases and every 20 Hz sample."""
+    from experiments.plotting.manuscript.highway_replays import GIF_DIR
+
+    data = json.loads((AUDITS_DIR / "highway_collision_scenes_data.json").read_text("utf-8"))
+    assert data["span_m"] == 68 and data["trail_s"] == 1
+    assert [r["lane_centers_m"] for r in data["cases"]] == [[4], [0, 4, 8], [0, 4], [4, 8]]
+    assert {p.relative_to(GIF_DIR).as_posix() for p in GIF_DIR.glob("*/*.gif")} == {
+        case["gif"] for case in data["cases"]
+    }
+    for case in data["cases"]:
+        assert case["seed"] == 11 and 20 < case["paid_query"] <= 200
+        with Image.open(GIF_DIR / case["gif"]) as clip:
+            assert clip.is_animated and clip.n_frames == case["frames"]
+            assert 0 < round(case["collision_time_s"] * 20) < clip.n_frames
+            for i in range(clip.n_frames):
+                clip.seek(i)
+                assert clip.info["duration"] == (500 if i == clip.n_frames - 1 else 50)
+
+
+def test_manuscript_report_paths():
+    from experiments.manifold_transfer.reports import TOPICS, report_path
+
+    names = [name for group in TOPICS.values() for name in group]
+    assert len(names) == len(set(names)) == 26
+    paths = {ROOT / report_path(name) for name in names}
+    assert paths == set((ROOT / "results/reports").rglob("*.md"))

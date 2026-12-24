@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-from simulator.highway.timing import timing_contract
+from driving_envs.highway.timing import timing_contract
 
 from .protocol import ROOT
 from .scenarios import DEVELOPMENT_BOUNDS, DOMAINS, FORMAL_SCENARIOS, validate
@@ -113,9 +113,9 @@ def domain_contract():
             for name in (
                 "experiments/formal_scenarios.py",
                 "experiments/scenarios.py",
-                "simulator/highway/collision_env.py",
-                "simulator/highway/observation.py",
-                "simulator/highway/timing.py",
+                "driving_envs/highway/collision_env.py",
+                "driving_envs/highway/observation.py",
+                "driving_envs/highway/timing.py",
                 "controllers/highway/control.py",
             )
         },

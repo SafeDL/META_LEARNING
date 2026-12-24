@@ -28,7 +28,7 @@ def training(actor):
                 seed=cfg["training_seed"],steps=cfg["actual_timesteps"],selected=step,
                 checkpoints=len(unique),passed=len(qualified),passed_steps=sorted(qualified),
                 initial=(cfg.get("initial_checkpoint") or {}).get("sha256"),
-                environment_match=env==sha256_file(ROOT/"simulator/highway/training_env.py"))
+                environment_match=env==sha256_file(ROOT/"driving_envs/highway/training_env.py"))
 
 
 def pair(a,b):

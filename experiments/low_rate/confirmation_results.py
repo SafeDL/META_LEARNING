@@ -4,12 +4,13 @@ from pathlib import Path
 
 import numpy as np
 
-from experiments.storage import read_json,freeze,sha256_file
+from experiments.storage import freeze, read_json, sha256_file
+
 from .design import SEEDS
-from .paired import FACTORS,contrast,effect,holm,metric
-from .selection import ARMS,FIXED
+from .paired import FACTORS, contrast, effect, holm, metric
+from .pilot_results import GROUPS, checked
 from .scoring import RADII
-from .pilot_results import checked,GROUPS
+from .selection import ARMS, FIXED
 
 PRIMARY = ("strict","gp50")
 PLATFORMS = ("highway","metadrive")

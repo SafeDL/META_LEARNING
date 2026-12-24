@@ -12,7 +12,7 @@ from .route_checks import MAPS,WEAVE,routes,check,SEED
 def geometry(kind):
     if kind in FIELDS:
         return {"kind":kind,"lanes":[0.,4.,8.],"road_stations":[0.,100.,200.,300.,500.]}
-    from experiments.metadrive_transfer.gate_zero import initialize_runtime,road_config
+    from experiments.collection.metadrive.gate_zero import initialize_runtime,road_config
     initialize_runtime()
     from metadrive import MetaDriveEnv
     env = MetaDriveEnv(road_config(MAPS[kind],150))

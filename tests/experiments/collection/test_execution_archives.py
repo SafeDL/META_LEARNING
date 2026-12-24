@@ -64,7 +64,7 @@ def test_current_registration_preserves_frozen_ads_parameters_versions_and_weigh
 
 
 def test_current_following_bank_uses_explicit_registration_and_rejects_mixed_types(tmp_path):
-    from experiments.regression.protocol import sample_block
+    from experiments.comparisons.regression.protocol import sample_block
     from experiments.scenarios import FORMAL_SCENARIOS
 
     scenes = sample_block("car_following_braking_onset", 2, 18, set(), "test")

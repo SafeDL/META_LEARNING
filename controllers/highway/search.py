@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from simulator.highway.timing import DECISION_DT
+from driving_envs.highway.timing import DECISION_DT
 
 from .control import Control, lane_steering
 from .planning import advance_visible, overlap_margin

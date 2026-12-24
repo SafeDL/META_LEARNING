@@ -10,7 +10,8 @@ from scipy.spatial import cKDTree
 from scipy.special import logsumexp
 
 from experiments.costs import measure_resources
-from experiments.storage import read_json, write_json, sha256_file
+from experiments.storage import read_json, sha256_file, write_json
+
 from .folds import BANKS, FORMAL_SCENARIOS, OUT
 
 ROOT = Path("natural_dataset")
@@ -281,6 +282,7 @@ def exposure(scene, pool, bounds, arrays):
 
 def densities(tasks, read_only=False):
     from experiments.scenarios import DOMAINS
+
     from .paired_reports import SLOTS
 
     if read_only:
@@ -315,6 +317,7 @@ def densities(tasks, read_only=False):
 @measure_resources
 def select(oracle, x, base, sources, initial, budget, cfg, weights):
     import torch
+
     from testing_methods.common.classification import torch_moments
     from testing_methods.manifold_transfer.selection import Gate, Model
 

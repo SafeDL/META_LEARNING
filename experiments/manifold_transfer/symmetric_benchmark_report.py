@@ -1,21 +1,39 @@
 """Public admission tables and independent native bank checks."""
 
+import json
+import re
 from concurrent.futures import ProcessPoolExecutor
 from itertools import product
 from pathlib import Path
-import json
-import re
 
 import numpy as np
 
-from experiments.storage import read_json, write_json, sha256_file
-from experiments.parallel import prepare_processes, initialize_worker
-from .symmetric_benchmark import (A, B, SCENES, LEVELS, AUDIT, ROOT, REG, SEEDS,
-                                  FROZEN, HISTORY, CANDIDATES, first, old_keys, disjoint, identity,
-                                  effective_registration)
-from .symmetric_benchmark_admission import decision, rectangle, names
+from experiments.manifold_transfer.reports import report_path
+from experiments.parallel import initialize_worker, prepare_processes
+from experiments.storage import read_json, sha256_file, write_json
 
-MD = ROOT.parent / "standard_benchmark.md"
+from .symmetric_benchmark import (
+    AUDIT,
+    CANDIDATES,
+    FROZEN,
+    HISTORY,
+    LEVELS,
+    OBS,
+    REG,
+    ROOT,
+    SCENES,
+    SEEDS,
+    A,
+    B,
+    disjoint,
+    effective_registration,
+    first,
+    identity,
+    old_keys,
+)
+from .symmetric_benchmark_admission import decision, names, rectangle
+
+MD = report_path("standard_benchmark")
 JSON = ROOT.parent / "standard_benchmark.json.gz"
 FORBIDDEN = ("target_", "md_", "_hist", "_round", "_inter", "HRT-JF")
 COORDS = re.compile(r'(?i)\b(?:coordinates?|coords?|selected_indices|scenario_id|queries|initial_indices)\b')
@@ -45,10 +63,12 @@ def label(lib, a, source=False):
 def ego_routes():
     from . import platform_b_expand as platform
     platform.runtime()
-    from experiments.low_rate.route_checks import CROSS, LEFT, routes
-    from experiments.metadrive_transfer.scenes import conflict_routes, HORIZON
-    from experiments.metadrive_transfer.gate_zero import road_config, SEED as map_seed
     from metadrive import MetaDriveEnv
+
+    from experiments.collection.metadrive.gate_zero import SEED as map_seed
+    from experiments.collection.metadrive.gate_zero import road_config
+    from experiments.collection.metadrive.scenes import HORIZON, conflict_routes
+    from experiments.low_rate.route_checks import CROSS, LEFT, routes
     paths = {}
     for scene, topology in zip(B, ("SrS", "SX", "SX", "O"), strict=True):
         config = road_config(topology, HORIZON)
@@ -68,7 +88,7 @@ def ego_routes():
 
 
 def verify_group(path, scene, stage, a, rows, coords, reg_id, routes):
-    from experiments.metadrive_transfer.audit_feedback import recompute
+    from experiments.collection.metadrive.audit_feedback import recompute
     from experiments.rss import frame_margin
     errors = [0.]
     for i, (r, row) in enumerate(zip(rows, coords, strict=True)):
@@ -133,7 +153,7 @@ def verify_banks(pool=None, routes=None):
     assert audit["registration"] == sha256_file(REG)
     assert reg["original_stop"] == sha256_file(first.AUDIT)
     assert reg["original_protocol"] == sha256_file(first.REG)
-    assert reg["observations"] == sha256_file(Path(reg["observation_file"]))
+    assert reg["observations"] == prior["observations"] == sha256_file(OBS)
     assert audit["method_scores_read"] == 0
     errors = [audit["max_error"]]
     for lib, scenes in SCENES.items():
@@ -258,8 +278,9 @@ def publish(lines, report):
 
 def separation(reg):
     """Check the realized draw against the pilot, confirmation, reserve and published pools."""
-    from experiments.low_rate.design import MD as ramp, native_key
     from experiments.low_rate.confirmation_design import junction_key
+    from experiments.low_rate.design import MD as ramp
+    from experiments.low_rate.design import native_key
     from experiments.low_rate.route_checks import CROSS, LEFT
     low = Path("results/low_rate")
     prior = read_json(first.REG)
@@ -351,7 +372,7 @@ def natural_table(lines, reg):
         "Cut-Out": "自车速度、后车间距、切出时长 × 独立均匀障碍距离",
     }
     data, table = {}, []
-    with np.load(reg["observation_file"]) as archive:
+    with np.load(OBS) as archive:
         arrays = {key: archive[key] for key in archive}
     for scene, entry in reg["designs"].items():
         output = read_json(ROOT / "natural" / (scene+".json.gz"))
@@ -485,11 +506,11 @@ def stop_report():
         "|B · MetaDrive|1,836|2|30,450|1|6 × 4|4 × 4|0|",
         "|A · HighwayEnv|1,539|0|25,650|0|8 × 3|6 × 3|0|",
         "", "## 域修订及准入依据", "",
-        "初版[停止裁决](p2_standard_benchmark/admission_audit.json)完整保留，仓库路径为 "
-        "`results/manifold_transfer/p2_standard_benchmark/admission_audit.json`。"
+        "初版[停止裁决](../../manifold_transfer/standard_benchmark/admission_audit.json)完整保留，仓库路径为 "
+        "`results/manifold_transfer/standard_benchmark/admission_audit.json`。"
         "初版 Cut-In 的最短换道时长为 2.32 秒且包含负闭合速度，Beam-Search 为 0/1/1 碰。"
         "LVD 最小间距约 4.31 米，八源分别在相同的 7/16/20 个用例上碰撞。"
-        "本轮[独立登记](symmetric_benchmark/registration.json)和[盲筛审计](symmetric_benchmark/admission_audit.json)"
+        "本轮独立登记（本地 `symmetric_benchmark/registration.json`）和[盲筛审计](../../manifold_transfer/symmetric_benchmark/admission_audit.json)"
         "记录了新设计及两个平台各自的停止裁决。法规名称仅指功能场景对应关系，不构成认证结论。", "",
         "平台 B 先运行。采用 MetaDrive 0.4.3、Panda3D 1.10.13、NumPy 2.2.6。"
         "合流、横穿、左转、环岛分别使用 SrS、SX、SX、O。"
@@ -497,7 +518,7 @@ def stop_report():
         "冲突分层占比设为 7.5%、15.5%、27%，按各池规模取整。IPPO 取代空路不稳定的 SAC-MD。"
         "Route-Beam 是候补源或目标，同一组合不得兼任。", "",
         "双车环岛使用六个连续参数。第一次有车运行发现沿路间距不足以排除弯道上的初始车身重叠。"
-        "在原登记拒绝无效几何原则下补做了[原生第零帧检查](symmetric_benchmark/spawn_clearance.json.gz)。"
+        "在原登记拒绝无效几何原则下补做了原生第零帧检查（本地 `symmetric_benchmark/spawn_clearance.json.gz`）。"
         "保留原始抽样和已接受的用例，沿对应随机流补足同路线、同分层的宽档用例。"
         f"盲筛、历史、评价各替换 {totals['screen']}、{totals['history']}、{totals['evaluation']} 例。"
         "空路样本未变。未完成的初始重叠尝试及静态出生检查不计入完整执行数。", "",
@@ -518,7 +539,7 @@ def stop_report():
     lines.extend(["", "## 审计与结论边界", "",
         f"七场景共登记 36,750 个互斥设计点，与 {sum(v['previous'] for v in old.values()):,} 个同拓扑旧库及初版设计点"
         "的交集为 0。每场景每档的 600 个历史点和 1,000 个目标点仅完成设计。"
-        f"[逐条核验](symmetric_benchmark/verification.json)共 {verification['checked']:,} 条完整执行，"
+        f"[逐条核验](../../manifold_transfer/symmetric_benchmark/verification.json)共 {verification['checked']:,} 条完整执行，"
         f"检查文件摘要、登记、原生碰撞和有车轨迹 RSS，最大绝对误差 {peak:.6g}。", "",
         f"冻结校准 SHA-256 为 `{FROZEN}`。报告不含禁用术语或非有限数值。", "",
         "双停后未启动迁移模型训练、留出重训和付费回放。选例阶段新增物理调用 0。"

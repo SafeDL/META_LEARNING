@@ -4,7 +4,7 @@ import numpy as np
 
 from controllers.highway.control import Control
 from controllers.highway.decision_interface import DecisionInterface, public_world
-from simulator.highway.observation import VehicleState, VisibleWorld, policy_observation
+from driving_envs.highway.observation import VehicleState, VisibleWorld, policy_observation
 
 
 def test_script_intent_names_do_not_enter_the_controller_boundary():

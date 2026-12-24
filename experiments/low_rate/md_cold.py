@@ -5,8 +5,8 @@ from pathlib import Path
 import time
 import numpy as np
 
-from experiments.metadrive_transfer.audit_feedback import recompute
-from experiments.metadrive_transfer.gate_zero import initialize_runtime
+from experiments.collection.metadrive.audit_feedback import recompute
+from experiments.collection.metadrive.gate_zero import initialize_runtime
 from experiments.parallel import prepare_processes
 from experiments.storage import read_json, write_json, freeze, sha256_file
 from .design import MD, MD_ALT, MD_H, MD_T, draw, native_key, register

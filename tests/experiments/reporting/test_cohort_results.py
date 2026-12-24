@@ -1,6 +1,6 @@
 import numpy as np
 
-from experiments.evaluation.cohort_results import rss_gate
+from experiments.comparisons.evaluation.cohort_results import rss_gate
 
 
 def test_rss_gate_uses_sparse_tasks_for_predictions_and_all_tasks_for_discovery():

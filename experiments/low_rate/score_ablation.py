@@ -10,7 +10,7 @@ from experiments.parallel import initialize_worker
 from experiments.query import QueryLedger,run_isolated
 from experiments.resume import paid_feedback_hash
 from experiments.storage import compact_feedback,freeze,read_json,sha256_file,write_json
-from testing_methods.history_transfer import joint_selection
+from testing_methods.baselines import joint_selection
 from .design import OUT,SEEDS
 from .matrix import branch,paid
 from .selection import FIXED,permutation

@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 import torch
 
+from driving_envs.highway.collision_env import execute
 from experiments.domain_risk import disclose_driving_quality, disclose_impact
 from experiments.failure_metrics import summarize
 from experiments.initialization import initial_indices
@@ -15,7 +16,6 @@ from experiments.query import QueryLedger
 from experiments.record_audit import BankTruth, budget_record, prediction_scores
 from experiments.scenarios import DOMAINS, sample
 from experiments.storage import compact_feedback, compact_result
-from simulator.highway.collision_env import execute
 from testing_methods.baselines.response_baselines.collision import run as random_select
 from tests.fixtures.executions import Coast, execution_fingerprint
 

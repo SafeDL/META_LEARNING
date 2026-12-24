@@ -1,6 +1,7 @@
 from collections import Counter
-from experiments.low_rate.design import LEVELS,HW,feasible,native_key
-from experiments.low_rate.merge_strata import sample,NAMES,QUOTAS
+
+from experiments.low_rate.design import HW, LEVELS, feasible, native_key
+from experiments.low_rate.merge_strata import NAMES, QUOTAS, sample
 
 
 def test_sampling_disjoint_screen_and_formal():

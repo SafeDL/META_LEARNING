@@ -29,10 +29,10 @@
 
 ## 接入与验证
 
-`build_proxy` 构建历史代理，`run` 接收代理、候选库和共同初始化前缀，在给定预算内选例。 [基线实现](method.py) · [正式结果复核](../../../experiments/joint_likelihood/__main__.py)
+`build_proxy` 构建历史代理，`run` 接收代理、候选库和共同初始化前缀，在给定预算内选例。 [基线实现](method.py) · [正式结果复核](../../../experiments/comparisons/joint_likelihood/__main__.py)
 
 ~~~powershell
 python -B -m pytest tests/baselines/test_paired_system_active_evaluation.py -q
 ~~~
 
-测试覆盖控制变量数值、互信息、正负相关、重复几何和批次反馈隔离。12-ADS 五种子对照见[预算内碰撞发现结果](../../../results/lifelong_transfer/README.md#跨系统碰撞发现与少反馈预测)。
+测试覆盖控制变量数值、互信息、正负相关、重复几何和批次反馈隔离。12-ADS 五种子对照见[预算内碰撞发现结果](../../../results/reports/discovery/paired.md)。

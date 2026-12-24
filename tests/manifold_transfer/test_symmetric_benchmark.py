@@ -127,8 +127,8 @@ def test_admission_and_paid_isolation():
 
 
 def test_gate_does_not_open_scores_or_paid_files(monkeypatch):
-    from pathlib import Path
     import builtins
+    from pathlib import Path
 
     audit = dict(screen=synthetic("B"))
 
@@ -169,3 +169,13 @@ def test_stop_evidence_and_report_bounds():
     for text in (report.MD.read_text(encoding="utf-8"), json.dumps(data, allow_nan=False)):
         assert not report.COORDS.search(text)
         assert all(tag not in text for tag in report.FORBIDDEN)
+
+
+def test_symmetric_report_uses_the_registered_observations():
+    from experiments.manifold_transfer import symmetric_benchmark_report as report
+
+    if not report.JSON.exists():
+        pytest.skip("No published stop decision")
+    reg = bench.effective_registration()
+    assert sha256_file(bench.OBS) == reg["observations"] == read_json(bench.first.REG)["observations"]
+    assert report.natural_table([], reg) == read_json(report.JSON)["natural"]

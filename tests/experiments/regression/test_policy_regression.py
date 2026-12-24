@@ -6,11 +6,15 @@ import numpy as np
 import pytest
 import torch
 
-from experiments.regression.protocol import numeric_coordinate, repair_subset, sample_block
+from driving_envs.highway.repair_env import RepairEnv, physical_coordinate
+from experiments.comparisons.regression.protocol import (
+    numeric_coordinate,
+    repair_subset,
+    sample_block,
+)
 from experiments.rss import measurement_contract
 from experiments.scenarios import DOMAINS
 from experiments.schema import QueryFeedback, SafetyMeasurements
-from simulator.highway.repair_env import RepairEnv, physical_coordinate
 
 
 def scenes(count=12):
@@ -18,7 +22,7 @@ def scenes(count=12):
 
 
 def test_dqn_uses_shared_reference_coordinates_and_attention_uses_its_own(tmp_path, monkeypatch):
-    from experiments.regression import fixed_inputs
+    from experiments.comparisons.regression import fixed_inputs
     from experiments.storage import write_json
 
     monkeypatch.setattr(fixed_inputs, "reference_root", lambda kind, policy: tmp_path / policy / kind)
@@ -30,7 +34,7 @@ def test_dqn_uses_shared_reference_coordinates_and_attention_uses_its_own(tmp_pa
 
 
 def test_dqn_reuses_only_the_registered_paired_driving_confirmation(tmp_path):
-    from experiments.regression import dqn_learning
+    from experiments.comparisons.regression import dqn_learning
     from experiments.storage import write_json
 
     parent, selected = tmp_path / "parent.zip", tmp_path / "selected.zip"
@@ -83,7 +87,7 @@ def test_farthest_selection_is_stable_and_does_not_duplicate_reset_points():
 
 
 def test_stratified_rehearsal_retains_the_rare_lane_change_in_each_minibatch():
-    from experiments.regression.dqn_learning import rehearsal_indices
+    from experiments.comparisons.regression.dqn_learning import rehearsal_indices
 
     actions = torch.tensor([0] * 4 + [2] * 242 + [3] * 196 + [4] * 378)
     groups = [torch.where(actions == a)[0] for a in actions.unique()]
@@ -96,12 +100,12 @@ def test_stratified_rehearsal_retains_the_rare_lane_change_in_each_minibatch():
 def test_driving_course_splits_and_skill_specific_acceptance():
     from collections import Counter
 
-    from experiments.qualification import COURSES, DEVELOPMENT_COURSES
-    from experiments.regression.dqn_learning import (
+    from experiments.comparisons.regression.dqn_learning import (
         legacy_rehearsal_courses,
         ordinary_courses,
         retains_skills,
     )
+    from experiments.qualification import COURSES, DEVELOPMENT_COURSES
 
     previous = {physical_coordinate(c.scenario) for c in (*COURSES, *DEVELOPMENT_COURSES, *legacy_rehearsal_courses())}
     for split, per_skill in (("training", 32), ("development", 8), ("confirmation", 8)):
@@ -120,8 +124,8 @@ def test_driving_course_splits_and_skill_specific_acceptance():
 
 def test_rehearsal_uses_physical_actions_and_persistent_speed_targets():
     from controllers.highway.learning import DiscreteDriver
-    from experiments.regression.dqn_learning import action_labels, demonstration_loss
-    from simulator.highway.observation import VehicleState, VisibleWorld
+    from driving_envs.highway.observation import VehicleState, VisibleWorld
+    from experiments.comparisons.regression.dqn_learning import action_labels, demonstration_loss
 
     world = VisibleWorld(0, VehicleState("ego", 100, 4, 25, 0), (), (4,))
     driver = DiscreteDriver()
@@ -176,8 +180,11 @@ def test_detour_uses_official_static_prioritizer_and_only_known_labels():
 
 
 def test_regression_random_selector_respects_the_shared_stop_in_isolation(tmp_path):
+    from experiments.comparisons.regression.queries import (
+        CollisionStoppingLedger,
+        random_reference_selector,
+    )
     from experiments.query import PaidExecution, run_isolated
-    from experiments.regression.queries import CollisionStoppingLedger, random_reference_selector
     from experiments.storage import read_json, write_json
 
     candidates = scenes(130)

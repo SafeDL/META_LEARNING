@@ -60,39 +60,3 @@ def extract_paired(
         "n_ads": int(entry.get("n_ads", 0)),
         "inverted": invert,
     }
-
-
-def aggregate_exposure_risk_curves(
-    et_data: dict[str, Any],
-    methods: tuple[str, ...],
-    budgets: tuple[int, ...] = (20, 50, 100, 150, 180),
-) -> dict[str, list[float]]:
-    """Compute ADS-block equal-weighted mean Risk@k / risk_total across tasks.
-
-    Follows INVARIANTS Rule 12: average seeds within each (ads, scene) task,
-    average tasks within each ADS block, then average equally across ADS blocks.
-    Note: stops at budget 180 because Platform B tasks have budget=180 while
-    Platform A tasks have budget=200.
-    """
-    rows = et_data["rows"]
-    curves: dict[str, list[float]] = {}
-    for method in methods:
-        series: list[float] = []
-        for k in budgets:
-            by_ads_task: dict[str, dict[str, list[float]]] = {}
-            for row in rows:
-                m = row["methods"][method]
-                total = float(m["risk_total"])
-                if total <= 0.0:
-                    continue
-                val = float(m[f"risk{k}"]) / total
-                ads = row["ads"]
-                scene = row["scene"]
-                by_ads_task.setdefault(ads, {}).setdefault(scene, []).append(val)
-            ads_means = [
-                float(np.mean([float(np.mean(vals)) for vals in scenes.values()]))
-                for scenes in by_ads_task.values()
-            ]
-            series.append(float(np.mean(ads_means)))
-        curves[method] = series
-    return curves

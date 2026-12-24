@@ -4,7 +4,7 @@ import hashlib
 from importlib.metadata import version
 from pathlib import Path
 
-from simulator.highway.timing import timing_contract
+from driving_envs.highway.timing import timing_contract
 
 IMPLEMENTATION_VERSION = "ads-native-highway-v2"
 SOURCE_ROOT = Path(__file__).resolve().parents[2]
@@ -12,9 +12,9 @@ SOURCE_ROOT = Path(__file__).resolve().parents[2]
 
 def runtime_contract(sut, *, checkpoint_path=None):
     paths = [
-        "simulator/highway/collision_env.py",
-        "simulator/highway/timing.py",
-        "simulator/highway/observation.py",
+        "driving_envs/highway/collision_env.py",
+        "driving_envs/highway/timing.py",
+        "driving_envs/highway/observation.py",
         "controllers/highway/control.py",
         "controllers/highway/decision_interface.py",
         "controllers/highway/factory.py",

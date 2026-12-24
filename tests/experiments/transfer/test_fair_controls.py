@@ -2,9 +2,9 @@
 
 import pytest
 
+from experiments.comparisons.evaluation import fair_controls as fair
 from experiments.schema import Scenario
 from experiments.storage import write_json
-from experiments.evaluation import fair_controls as fair
 
 
 @pytest.mark.parametrize("scene", ["car_following_braking_onset", "ramp_merge"])

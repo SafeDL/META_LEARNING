@@ -68,7 +68,7 @@ class MacroDQN:
         self.commands = []
 
     def act(self, tick):
-        from simulator.metadrive.scenario.route_geometry import wrap_to_pi
+        from driving_envs.metadrive.scenario.route_geometry import wrap_to_pi
 
         ego = self.ego
         lanes = ego.navigation.current_ref_lanes

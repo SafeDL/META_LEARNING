@@ -6,6 +6,7 @@ from time import perf_counter
 import numpy as np
 
 from experiments.low_rate.paired import holm
+from experiments.manifold_transfer.reports import report_path
 from experiments.plotting.manuscript.theme import _find_forbidden_hits
 from experiments.storage import read_json, sha256_file, write_json, write_json_text
 
@@ -15,8 +16,8 @@ from . import naturalistic_gmm_eval as replay
 from . import naturalistic_gmm_models as models
 from .statistics import LOWER, paired
 
-REPORT = gmm.BASE / "naturalistic_gmm_benchmark.md"
-RESULT = REPORT.with_suffix(".json.gz")
+REPORT = report_path("naturalistic_gmm_benchmark")
+RESULT = gmm.BASE / "naturalistic_gmm_benchmark.json.gz"
 METHOD = dict(manifold="Ours", huang_bo_rf="Huang-BO-RF", atslg="ATSLG", scenario_fuzz="ScenarioFuzz",
               hyperbo="HyperBO", rgpe_mean="RGPE-Mean", gp50="GP50", strict="严格无历史",
               pooled="Standardized Pooled GP", static="静态先验", random="随机顺序",

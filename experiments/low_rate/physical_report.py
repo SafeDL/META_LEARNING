@@ -3,11 +3,11 @@ from collections import Counter
 from itertools import combinations
 from pathlib import Path
 
-from experiments.storage import read_json,write_json,sha256_file
-from .confirmation_bank import BANKS,DEST,PILOTS,OUT
+from experiments.storage import read_json, sha256_file, write_json
+
+from .confirmation_bank import BANKS, DEST, OUT, PILOTS
 from .confirmation_models import read_bank
 from .ramp_models import checked_split
-
 
 NAMES = {"wide_weaving_gap_negotiation":"HW-S3","wide_reactive_double_cutin":"HW-S4",
          "wide_cutout_emergency_evasion":"HW-S5","two_vehicle_unsignalized_intersection":"MD-S2",

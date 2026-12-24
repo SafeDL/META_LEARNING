@@ -18,7 +18,12 @@ from experiments.plotting.manuscript.theme import (
     save_manuscript_figure,
     style_value_axis,
 )
-from experiments.plotting.replays.artwork import add_vehicles, paint_map, update_vehicles, vehicle_legend
+from experiments.plotting.replays.artwork import (
+    add_vehicles,
+    paint_map,
+    update_vehicles,
+    vehicle_legend,
+)
 from experiments.plotting.style import WIDTH, plt
 
 PREFIX_FILL = "#E9EFF5"

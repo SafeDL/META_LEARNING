@@ -9,10 +9,11 @@ from itertools import combinations
 
 import numpy as np
 
-from experiments.storage import read_json, sha256_file, freeze
 from experiments.parallel import prepare_processes
-from .symmetric_benchmark import REG, ROOT, B, identity, first, old_keys
+from experiments.storage import freeze, read_json, sha256_file
+
 from .standard_benchmark_collect import start_worker
+from .symmetric_benchmark import REG, ROOT, B, first, identity, old_keys
 
 GEOMETRY = ROOT / "spawn_clearance.json.gz"
 SCENE = B[-1]
@@ -21,9 +22,10 @@ SCENE = B[-1]
 def initialize():
     global env, routes
     start_worker("B")
-    from experiments.metadrive_transfer.scenes import conflict_routes, HORIZON
-    from experiments.metadrive_transfer.gate_zero import road_config, SEED
     from metadrive import MetaDriveEnv
+
+    from experiments.collection.metadrive.gate_zero import SEED, road_config
+    from experiments.collection.metadrive.scenes import HORIZON, conflict_routes
     config = road_config("O", HORIZON)
     config["random_spawn_lane_index"] = False
     env = MetaDriveEnv(config)
@@ -33,11 +35,12 @@ def initialize():
 
 
 def clearance(row):
-    from experiments.metadrive_transfer.scenes import spawn_on_route
-    from experiments.metadrive_transfer.gate_zero import SEED
-    from experiments.metadrive_transfer.rollout import vehicle_state
-    from experiments.metadrive_transfer.feedback import minimum_envelope_clearance
     from metadrive.component.vehicle.vehicle_type import TrafficDefaultVehicle
+
+    from experiments.collection.metadrive.feedback import minimum_envelope_clearance
+    from experiments.collection.metadrive.gate_zero import SEED
+    from experiments.collection.metadrive.rollout import vehicle_state
+    from experiments.collection.metadrive.scenes import spawn_on_route
     variant, d, v, u, dt, w, lag = row
     pair = routes[variant]
     ego = spawn_on_route(env, pair.ego, pair.ego_conflict_m-d, v)

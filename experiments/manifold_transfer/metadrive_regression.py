@@ -1,27 +1,27 @@
 """Native same-lineage revision study. Collect and admit before importing replay code."""
+import json
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 from io import BytesIO
-from pathlib import Path
 from time import perf_counter
 from zipfile import ZipFile
-import json
-
-from . import platform_b_expand as platform
 
 import numpy as np
 import psutil
 import torch
 
 from controllers.metadrive.published import LegacyObservation, legacy_navigation, ppo_history_actor
-from experiments.low_rate.metadrive import COPO, Ramp, ROLES
+from experiments.collection.metadrive.audit_feedback import recompute
+from experiments.collection.metadrive.feedback import minimum_envelope_clearance
 from experiments.low_rate.junction_conflicts import Junction
-from experiments.metadrive_transfer.audit_feedback import recompute
-from experiments.metadrive_transfer.feedback import minimum_envelope_clearance
+from experiments.low_rate.metadrive import COPO, ROLES, Ramp
 from experiments.parallel import initialize_worker
+from experiments.source_registration import verify_sources
 from experiments.storage import freeze, read_json, sha256_file, write_json
 
-OUT = platform.OUT.parent / "p2_metadrive_regression"
+from . import platform_b_expand as platform
+
+OUT = platform.OUT.parent / "metadrive_regression"
 CHECK = OUT / "checkpoints"
 TS, SB = "PPO-TS2C", "SB3-PPO"
 FAMILIES = (TS, SB, "CCPPO", "CL-PPO", "IPPO")
@@ -85,8 +85,8 @@ def actor(family, index, view="legacy"):
 
 
 def fine_tune():
-    from metadrive import MetaDriveEnv
     import stable_baselines3 as sb3
+    from metadrive import MetaDriveEnv
 
     assert sb3.__version__ == "2.3.0"
     paths = checkpoints()[SB]
@@ -213,7 +213,7 @@ def reusable(bank, family, version, sealed):
     source = platform.ISO.parents[1] / "registration.json"
     registration = read_json(source)
     assert read_json(platform.ISO)["parent"] == sha256_file(source)
-    assert all(sha256_file(platform.ROOT / k) == v for k, v in registration["code"].items())
+    assert verify_sources(registration["code"])
     pinned = spec["weights"][key]
     qualification = platform.ISO.parent / key / "qualification.json"
     assert sha256_file(qualification) == (pinned if isinstance(pinned, str) else pinned["qualification"])
@@ -222,8 +222,8 @@ def reusable(bank, family, version, sealed):
         return None
     if isinstance(pinned, dict):
         assert old == pinned["actor"]
-    from experiments.low_rate.metadrive import adapted
     from controllers.metadrive.published import load_profile_for_audit
+    from experiments.low_rate.metadrive import adapted
     predict = actor(family, version)
     legacy = adapted(key) if family == "CL-PPO" else load_profile_for_audit(key)
     for i, x in enumerate(np.random.default_rng(SEED).random((32, 259), dtype=np.float32)):

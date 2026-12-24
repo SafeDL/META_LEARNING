@@ -82,7 +82,7 @@ def quality(r,platform):
     if platform=="highway":
         from testing_methods.baselines.scenario_fuzz.driving_quality import trajectory_score
         return None if r["collision"] or r["steps"]<4 else trajectory_score(r["trace"])[0]
-    from experiments.metadrive_transfer.external_baselines import quality as drive_quality
+    from experiments.collection.metadrive.external_baselines import quality as drive_quality
     ego = np.array([f["ego"] for f in r["trace"]])
     distance = min(float(np.linalg.norm(ego[:,:2]-np.array([f[k][:2] for f in r["trace"]]),axis=1).min())
                    for k in r["trace"][0] if k!="ego")

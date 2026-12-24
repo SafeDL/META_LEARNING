@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from experiments.manifold_transfer.reports import report_path
 from experiments.storage import read_json, write_json
 from testing_methods.manifold_transfer.selection import Gate
 
@@ -155,7 +156,7 @@ def publish(name, title, notes, rows, groups, **extra):
         for s in ("坐标", "target_", "md_", "_hist", "_round", "_inter", "HRT-JF", "joint")
     )
     write_json(OUT / (name + ".json.gz"), data)
-    (OUT / (name + ".md")).write_text(text, encoding="utf-8")
+    report_path(name).write_text(text, encoding="utf-8")
     print(name, len(rows), peak, flush=True)
 
 
@@ -313,7 +314,7 @@ def ablations():
     batch = read_json(OUT / "paid/expansion_ablations/batch.json")
     batch["straddle"] = read_json(OUT / "paid/expansion_ablations/straddle.json")
     publish(
-        "b8_ablations",
+        "platform_b_ablations",
         "完整平台消融与去除 MD-S2 的敏感性",
         [
             DISCOVERY_NOTE,
@@ -356,7 +357,10 @@ def ablations():
                 pairs.append((left, right))
     pairs.extend((a + "_mismatch", a + "_full") for a in ("hyperbo", "atslg", "full_var_lq"))
     groups = {
-        k: {l + " vs " + r: contrast(v, l, r, (*DISCOVERY, "escape", "censored")) for l, r in pairs}
+        k: {
+            f"{left} vs {right}": contrast(v, left, right, (*DISCOVERY, "escape", "censored"))
+            for left, right in pairs
+        }
         for k, v in subs.items()
     }
     publish(

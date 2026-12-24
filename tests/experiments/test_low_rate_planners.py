@@ -3,9 +3,9 @@ import numpy as np
 import pytest
 
 from controllers.highway.low_rate_planners import PLANNERS, create
+from driving_envs.highway.observation import VehicleState, VisibleWorld
 from experiments.low_rate.evidence import gp_bridge
 from experiments.low_rate.stratified_ramp import LEVELS, MD, QUOTAS, SCENES, native_key, sample
-from simulator.highway.observation import VehicleState, VisibleWorld
 
 
 @pytest.mark.parametrize("name",PLANNERS)

@@ -6,7 +6,7 @@ from dataclasses import asdict, replace
 
 import numpy as np
 
-from simulator.highway.timing import PHYSICS_DT
+from driving_envs.highway.timing import PHYSICS_DT
 
 from .domain_risk import disclose_driving_quality, disclose_impact
 from .initialization import initial_indices
@@ -229,7 +229,7 @@ class BankTruth:
             "noncollision_early_ends": 0,
             "background_crash_without_ego": 0,
         }
-        from simulator.highway.collision_env import default_lane_centers
+        from driving_envs.highway.collision_env import default_lane_centers
 
         for scene in self.candidates:
             centers = default_lane_centers(scene.kind)

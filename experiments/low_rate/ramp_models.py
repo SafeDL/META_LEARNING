@@ -11,7 +11,7 @@ import psutil
 import torch
 
 from experiments.domain import Domain
-from experiments.metadrive_transfer.feedback import minimum_envelope_clearance
+from experiments.collection.metadrive.feedback import minimum_envelope_clearance
 from experiments.rss import measurement_contract
 from experiments.schema import Scenario
 from experiments.storage import read_json, sha256_file, freeze

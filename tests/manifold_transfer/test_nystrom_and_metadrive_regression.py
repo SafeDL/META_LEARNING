@@ -119,8 +119,8 @@ def test_banks_and_private_labels():
 
 
 def test_rss_and_admission():
-    from experiments.metadrive_transfer.feedback import rss_margin
-    from simulator.metadrive.scenario.route_geometry import RoutePolyline
+    from driving_envs.metadrive.scenario.route_geometry import RoutePolyline
+    from experiments.collection.metadrive.feedback import rss_margin
 
     route = RoutePolyline((("A", "B", 0),), np.array([[0., 0.], [100., 0.]]),
                           np.array([0., 100.]), (100.,))
