@@ -9,7 +9,7 @@ ramp_arrival_strata/target_linear_mpc/1 全折无碰撞，所有臂命中 0，�
 ## 平台 A，最低碰撞数 3，63 个方向
 
 
-|臂|aurc|r100|uu100|nll|brier|top20|wall_s|local|max_a|max_b|AURC 差(对旧)|AURC 差(对 core_k025)|
+|臂|aurc|r100|uu100|nll|brier|top20|wall_s|local|max_a|max_b|AURC 差(对联合反馈)|AURC 差(对 core_k025)|
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 |joint|0.7760|0.8186|0.8185 (63)|-|-|-|115.1031|-|-|-|+0.00000|-0.00131|
 |core_k0|0.7767|0.8194|0.8215 (63)|0.2356|0.0671|16.2603|5.6208|0.5000|0.0000|0.0000|+0.00071|-0.00060|
@@ -51,18 +51,18 @@ ramp_arrival_strata/target_linear_mpc/1 全折无碰撞，所有臂命中 0，�
 
 |对比|差值|95% 区间|胜/平/负|最差场景/来源/方向|最差差值|
 |---|---:|---|---|---|---:|
-|core_k0 − 旧|+0.00071|[-0.00617, +0.00703]|40/4/19|cut_out_rear_gap/history_idm_mobil/1|-0.12259|
-|core_k025 − 旧|+0.00131|[-0.00403, +0.00584]|39/3/21|cut_out_rear_gap/history_idm_mobil/1|-0.11278|
-|core_k050 − 旧|+0.00162|[-0.00321, +0.00501]|39/3/21|cut_out_rear_gap/history_idm_mobil/1|-0.10611|
-|core_affine_k0 − 旧|-0.00045|[-0.00846, +0.00672]|40/6/17|cut_out_rear_gap/history_idm_mobil/1|-0.13352|
-|core_affine_k025 − 旧|+0.00132|[-0.00463, +0.00638]|38/3/22|cut_out_rear_gap/history_idm_mobil/1|-0.12704|
-|core_affine_k050 − 旧|+0.00182|[-0.00364, +0.00572]|39/6/18|cut_out_rear_gap/history_idm_mobil/1|-0.11944|
-|core_local_k0 − 旧|+0.00107|[-0.00558, +0.00737]|41/3/19|cut_out_rear_gap/history_idm_mobil/1|-0.08185|
-|core_local_k025 − 旧|+0.00133|[-0.00322, +0.00574]|38/2/23|cut_out_rear_gap/history_idm_mobil/1|-0.07648|
-|core_local_k050 − 旧|+0.00177|[-0.00207, +0.00495]|36/5/22|cut_out_rear_gap/history_idm_mobil/1|-0.07667|
-|full_k0 − 旧|+0.00068|[-0.00631, +0.00726]|39/5/19|cut_out_rear_gap/history_idm_mobil/1|-0.09241|
-|full_k025 − 旧|+0.00134|[-0.00383, +0.00642]|39/4/20|cut_out_rear_gap/history_idm_mobil/1|-0.08667|
-|full_k050 − 旧|+0.00187|[-0.00231, +0.00543]|36/7/20|cut_out_rear_gap/history_idm_mobil/1|-0.08352|
+|core_k0 − 联合反馈|+0.00071|[-0.00617, +0.00703]|40/4/19|cut_out_rear_gap/history_idm_mobil/1|-0.12259|
+|core_k025 − 联合反馈|+0.00131|[-0.00403, +0.00584]|39/3/21|cut_out_rear_gap/history_idm_mobil/1|-0.11278|
+|core_k050 − 联合反馈|+0.00162|[-0.00321, +0.00501]|39/3/21|cut_out_rear_gap/history_idm_mobil/1|-0.10611|
+|core_affine_k0 − 联合反馈|-0.00045|[-0.00846, +0.00672]|40/6/17|cut_out_rear_gap/history_idm_mobil/1|-0.13352|
+|core_affine_k025 − 联合反馈|+0.00132|[-0.00463, +0.00638]|38/3/22|cut_out_rear_gap/history_idm_mobil/1|-0.12704|
+|core_affine_k050 − 联合反馈|+0.00182|[-0.00364, +0.00572]|39/6/18|cut_out_rear_gap/history_idm_mobil/1|-0.11944|
+|core_local_k0 − 联合反馈|+0.00107|[-0.00558, +0.00737]|41/3/19|cut_out_rear_gap/history_idm_mobil/1|-0.08185|
+|core_local_k025 − 联合反馈|+0.00133|[-0.00322, +0.00574]|38/2/23|cut_out_rear_gap/history_idm_mobil/1|-0.07648|
+|core_local_k050 − 联合反馈|+0.00177|[-0.00207, +0.00495]|36/5/22|cut_out_rear_gap/history_idm_mobil/1|-0.07667|
+|full_k0 − 联合反馈|+0.00068|[-0.00631, +0.00726]|39/5/19|cut_out_rear_gap/history_idm_mobil/1|-0.09241|
+|full_k025 − 联合反馈|+0.00134|[-0.00383, +0.00642]|39/4/20|cut_out_rear_gap/history_idm_mobil/1|-0.08667|
+|full_k050 − 联合反馈|+0.00187|[-0.00231, +0.00543]|36/7/20|cut_out_rear_gap/history_idm_mobil/1|-0.08352|
 |core_affine − core @ k0|-0.00116|[-0.00286, -0.00011]|24/11/28|cut_out_rear_gap/history_linear_mpc/1|-0.02722|
 |core_local − core @ k0|+0.00036|[-0.00107, +0.00204]|26/11/26|cut_out_rear_gap/history_linear_mpc/1|-0.03706|
 |full − core @ k0|-0.00003|[-0.00164, +0.00151]|24/9/30|cut_out_rear_gap/history_linear_mpc/1|-0.04139|
@@ -84,7 +84,7 @@ ramp_arrival_strata/target_linear_mpc/1 全折无碰撞，所有臂命中 0，�
 ## 平台 A，最低碰撞数 1，64 个方向
 
 
-|臂|aurc|r100|uu100|nll|brier|top20|wall_s|local|max_a|max_b|AURC 差(对旧)|AURC 差(对 core_k025)|
+|臂|aurc|r100|uu100|nll|brier|top20|wall_s|local|max_a|max_b|AURC 差(对联合反馈)|AURC 差(对 core_k025)|
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 |joint|0.7787|0.8214|0.8213 (64)|-|-|-|115.1668|-|-|-|+0.00000|-0.00122|
 |core_k0|0.7792|0.8222|0.8243 (64)|0.2340|0.0664|16.0188|5.6182|0.5000|0.0000|0.0000|+0.00054|-0.00067|
@@ -126,18 +126,18 @@ ramp_arrival_strata/target_linear_mpc/1 全折无碰撞，所有臂命中 0，�
 
 |对比|差值|95% 区间|胜/平/负|最差场景/来源/方向|最差差值|
 |---|---:|---|---|---|---:|
-|core_k0 − 旧|+0.00054|[-0.00629, +0.00700]|40/4/20|cut_out_rear_gap/history_idm_mobil/1|-0.12259|
-|core_k025 − 旧|+0.00122|[-0.00405, +0.00584]|39/3/22|cut_out_rear_gap/history_idm_mobil/1|-0.11278|
-|core_k050 − 旧|+0.00158|[-0.00311, +0.00501]|39/3/22|cut_out_rear_gap/history_idm_mobil/1|-0.10611|
-|core_affine_k0 − 旧|-0.00062|[-0.00856, +0.00671]|40/6/18|cut_out_rear_gap/history_idm_mobil/1|-0.13352|
-|core_affine_k025 − 旧|+0.00109|[-0.00501, +0.00638]|38/3/23|cut_out_rear_gap/history_idm_mobil/1|-0.12704|
-|core_affine_k050 − 旧|+0.00174|[-0.00362, +0.00572]|39/6/19|cut_out_rear_gap/history_idm_mobil/1|-0.11944|
-|core_local_k0 − 旧|+0.00108|[-0.00538, +0.00736]|42/3/19|cut_out_rear_gap/history_idm_mobil/1|-0.08185|
-|core_local_k025 − 旧|+0.00137|[-0.00296, +0.00573]|39/2/23|cut_out_rear_gap/history_idm_mobil/1|-0.07648|
-|core_local_k050 − 旧|+0.00187|[-0.00155, +0.00495]|37/5/22|cut_out_rear_gap/history_idm_mobil/1|-0.07667|
-|full_k0 − 旧|+0.00060|[-0.00625, +0.00721]|39/5/20|cut_out_rear_gap/history_idm_mobil/1|-0.09241|
-|full_k025 − 旧|+0.00134|[-0.00364, +0.00641]|40/4/20|cut_out_rear_gap/history_idm_mobil/1|-0.08667|
-|full_k050 − 旧|+0.00196|[-0.00183, +0.00543]|37/7/20|cut_out_rear_gap/history_idm_mobil/1|-0.08352|
+|core_k0 − 联合反馈|+0.00054|[-0.00629, +0.00700]|40/4/20|cut_out_rear_gap/history_idm_mobil/1|-0.12259|
+|core_k025 − 联合反馈|+0.00122|[-0.00405, +0.00584]|39/3/22|cut_out_rear_gap/history_idm_mobil/1|-0.11278|
+|core_k050 − 联合反馈|+0.00158|[-0.00311, +0.00501]|39/3/22|cut_out_rear_gap/history_idm_mobil/1|-0.10611|
+|core_affine_k0 − 联合反馈|-0.00062|[-0.00856, +0.00671]|40/6/18|cut_out_rear_gap/history_idm_mobil/1|-0.13352|
+|core_affine_k025 − 联合反馈|+0.00109|[-0.00501, +0.00638]|38/3/23|cut_out_rear_gap/history_idm_mobil/1|-0.12704|
+|core_affine_k050 − 联合反馈|+0.00174|[-0.00362, +0.00572]|39/6/19|cut_out_rear_gap/history_idm_mobil/1|-0.11944|
+|core_local_k0 − 联合反馈|+0.00108|[-0.00538, +0.00736]|42/3/19|cut_out_rear_gap/history_idm_mobil/1|-0.08185|
+|core_local_k025 − 联合反馈|+0.00137|[-0.00296, +0.00573]|39/2/23|cut_out_rear_gap/history_idm_mobil/1|-0.07648|
+|core_local_k050 − 联合反馈|+0.00187|[-0.00155, +0.00495]|37/5/22|cut_out_rear_gap/history_idm_mobil/1|-0.07667|
+|full_k0 − 联合反馈|+0.00060|[-0.00625, +0.00721]|39/5/20|cut_out_rear_gap/history_idm_mobil/1|-0.09241|
+|full_k025 − 联合反馈|+0.00134|[-0.00364, +0.00641]|40/4/20|cut_out_rear_gap/history_idm_mobil/1|-0.08667|
+|full_k050 − 联合反馈|+0.00196|[-0.00183, +0.00543]|37/7/20|cut_out_rear_gap/history_idm_mobil/1|-0.08352|
 |core_affine − core @ k0|-0.00116|[-0.00285, -0.00011]|24/11/29|cut_out_rear_gap/history_linear_mpc/1|-0.02722|
 |core_local − core @ k0|+0.00053|[-0.00106, +0.00249]|27/11/26|cut_out_rear_gap/history_linear_mpc/1|-0.03706|
 |full − core @ k0|+0.00006|[-0.00161, +0.00170]|25/9/30|cut_out_rear_gap/history_linear_mpc/1|-0.04139|
@@ -159,7 +159,7 @@ ramp_arrival_strata/target_linear_mpc/1 全折无碰撞，所有臂命中 0，�
 ## 平台 B，最低碰撞数 3，28 个方向
 
 
-|臂|aurc|r100|uu100|nll|brier|top20|wall_s|local|max_a|max_b|AURC 差(对旧)|AURC 差(对 core_k025)|
+|臂|aurc|r100|uu100|nll|brier|top20|wall_s|local|max_a|max_b|AURC 差(对联合反馈)|AURC 差(对 core_k025)|
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 |joint|0.7636|0.8822|0.8792 (28)|-|-|-|75.9823|-|-|-|+0.00000|-0.00332|
 |core_k0|0.7659|0.8846|0.8861 (28)|0.1896|0.0545|9.5786|2.8198|0.5000|0.0000|0.0000|+0.00229|-0.00103|
@@ -201,18 +201,18 @@ ramp_arrival_strata/target_linear_mpc/1 全折无碰撞，所有臂命中 0，�
 
 |对比|差值|95% 区间|胜/平/负|最差场景/来源/方向|最差差值|
 |---|---:|---|---|---|---:|
-|core_k0 − 旧|+0.00229|[-0.02227, +0.05410]|10/2/16|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.11322|
-|core_k025 − 旧|+0.00332|[-0.01810, +0.04838]|10/2/16|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.08414|
-|core_k050 − 旧|+0.00399|[-0.01335, +0.04005]|12/2/14|two_vehicle_unsignalized_intersection/md_sac_hist/0|-0.05417|
-|core_affine_k0 − 旧|+0.00260|[-0.02234, +0.05412]|10/2/16|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.11839|
-|core_affine_k025 − 旧|+0.00371|[-0.01796, +0.04981]|11/2/15|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.08664|
-|core_affine_k050 − 旧|+0.00410|[-0.01400, +0.04177]|12/2/14|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.06174|
-|core_local_k0 − 旧|-0.00035|[-0.02420, +0.05130]|10/2/16|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.14434|
-|core_local_k025 − 旧|+0.00242|[-0.01781, +0.04757]|12/2/14|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.09947|
-|core_local_k050 − 旧|+0.00288|[-0.01340, +0.04137]|12/2/14|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.06664|
-|full_k0 − 旧|-0.00110|[-0.02274, +0.04484]|10/2/16|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.12944|
-|full_k025 − 旧|+0.00330|[-0.01750, +0.04983]|12/2/14|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.09757|
-|full_k050 − 旧|+0.00341|[-0.01278, +0.04106]|11/2/15|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.06299|
+|core_k0 − 联合反馈|+0.00229|[-0.02227, +0.05410]|10/2/16|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.11322|
+|core_k025 − 联合反馈|+0.00332|[-0.01810, +0.04838]|10/2/16|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.08414|
+|core_k050 − 联合反馈|+0.00399|[-0.01335, +0.04005]|12/2/14|two_vehicle_unsignalized_intersection/md_sac_hist/0|-0.05417|
+|core_affine_k0 − 联合反馈|+0.00260|[-0.02234, +0.05412]|10/2/16|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.11839|
+|core_affine_k025 − 联合反馈|+0.00371|[-0.01796, +0.04981]|11/2/15|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.08664|
+|core_affine_k050 − 联合反馈|+0.00410|[-0.01400, +0.04177]|12/2/14|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.06174|
+|core_local_k0 − 联合反馈|-0.00035|[-0.02420, +0.05130]|10/2/16|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.14434|
+|core_local_k025 − 联合反馈|+0.00242|[-0.01781, +0.04757]|12/2/14|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.09947|
+|core_local_k050 − 联合反馈|+0.00288|[-0.01340, +0.04137]|12/2/14|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.06664|
+|full_k0 − 联合反馈|-0.00110|[-0.02274, +0.04484]|10/2/16|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.12944|
+|full_k025 − 联合反馈|+0.00330|[-0.01750, +0.04983]|12/2/14|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.09757|
+|full_k050 − 联合反馈|+0.00341|[-0.01278, +0.04106]|11/2/15|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.06299|
 |core_affine − core @ k0|+0.00031|[-0.00035, +0.00086]|13/4/11|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.00516|
 |core_local − core @ k0|-0.00264|[-0.00404, -0.00089]|10/2/16|ramp_arrival_strata/md_ppo_expert/0|-0.03240|
 |full − core @ k0|-0.00339|[-0.00926, -0.00047]|11/2/15|two_vehicle_unprotected_left_turn/target_linear_mpc/0|-0.05375|
@@ -234,7 +234,7 @@ ramp_arrival_strata/target_linear_mpc/1 全折无碰撞，所有臂命中 0，�
 ## 平台 B，最低碰撞数 1，31 个方向
 
 
-|臂|aurc|r100|uu100|nll|brier|top20|wall_s|local|max_a|max_b|AURC 差(对旧)|AURC 差(对 core_k025)|
+|臂|aurc|r100|uu100|nll|brier|top20|wall_s|local|max_a|max_b|AURC 差(对联合反馈)|AURC 差(对 core_k025)|
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 |joint|0.7706|0.8936|0.8873 (30)|-|-|-|75.8137|-|-|-|+0.00000|+0.00523|
 |core_k0|0.7657|0.8958|0.8937 (30)|0.1797|0.0511|8.6774|2.8082|0.5000|0.0000|0.0000|-0.00485|+0.00038|
@@ -276,18 +276,18 @@ ramp_arrival_strata/target_linear_mpc/1 全折无碰撞，所有臂命中 0，�
 
 |对比|差值|95% 区间|胜/平/负|最差场景/来源/方向|最差差值|
 |---|---:|---|---|---|---:|
-|core_k0 − 旧|-0.00485|[-0.02227, +0.01513]|10/2/19|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.11322|
-|core_k025 − 旧|-0.00523|[-0.01810, +0.00850]|10/2/19|two_vehicle_t_junction_merge/target_linear_mpc/1|-0.09250|
-|core_k050 − 旧|-0.00583|[-0.01335, +0.00218]|12/2/17|two_vehicle_t_junction_merge/target_linear_mpc/1|-0.11625|
-|core_affine_k0 − 旧|-0.00425|[-0.02234, +0.01618]|10/2/19|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.11839|
-|core_affine_k025 − 旧|-0.00448|[-0.01796, +0.00991]|11/2/18|two_vehicle_t_junction_merge/target_linear_mpc/0|-0.08875|
-|core_affine_k050 − 旧|-0.00501|[-0.01400, +0.00459]|12/2/17|two_vehicle_t_junction_merge/target_linear_mpc/1|-0.10375|
-|core_local_k0 − 旧|-0.01268|[-0.02452, -0.00074]|10/2/19|ramp_arrival_strata/target_linear_mpc/0|-0.17000|
-|core_local_k025 − 旧|-0.01122|[-0.01781, -0.00420]|12/2/17|two_vehicle_t_junction_merge/target_linear_mpc/0|-0.15875|
-|core_local_k050 − 旧|-0.01115|[-0.01556, -0.00491]|12/2/17|two_vehicle_t_junction_merge/target_linear_mpc/0|-0.18000|
-|full_k0 − 旧|-0.01287|[-0.02314, -0.00233]|10/2/19|ramp_arrival_strata/target_linear_mpc/0|-0.16750|
-|full_k025 − 旧|-0.01017|[-0.01750, -0.00234]|12/2/17|ramp_arrival_strata/target_linear_mpc/0|-0.16000|
-|full_k050 − 旧|-0.01027|[-0.01448, -0.00394]|11/2/18|two_vehicle_t_junction_merge/target_linear_mpc/0|-0.17375|
+|core_k0 − 联合反馈|-0.00485|[-0.02227, +0.01513]|10/2/19|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.11322|
+|core_k025 − 联合反馈|-0.00523|[-0.01810, +0.00850]|10/2/19|two_vehicle_t_junction_merge/target_linear_mpc/1|-0.09250|
+|core_k050 − 联合反馈|-0.00583|[-0.01335, +0.00218]|12/2/17|two_vehicle_t_junction_merge/target_linear_mpc/1|-0.11625|
+|core_affine_k0 − 联合反馈|-0.00425|[-0.02234, +0.01618]|10/2/19|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.11839|
+|core_affine_k025 − 联合反馈|-0.00448|[-0.01796, +0.00991]|11/2/18|two_vehicle_t_junction_merge/target_linear_mpc/0|-0.08875|
+|core_affine_k050 − 联合反馈|-0.00501|[-0.01400, +0.00459]|12/2/17|two_vehicle_t_junction_merge/target_linear_mpc/1|-0.10375|
+|core_local_k0 − 联合反馈|-0.01268|[-0.02452, -0.00074]|10/2/19|ramp_arrival_strata/target_linear_mpc/0|-0.17000|
+|core_local_k025 − 联合反馈|-0.01122|[-0.01781, -0.00420]|12/2/17|two_vehicle_t_junction_merge/target_linear_mpc/0|-0.15875|
+|core_local_k050 − 联合反馈|-0.01115|[-0.01556, -0.00491]|12/2/17|two_vehicle_t_junction_merge/target_linear_mpc/0|-0.18000|
+|full_k0 − 联合反馈|-0.01287|[-0.02314, -0.00233]|10/2/19|ramp_arrival_strata/target_linear_mpc/0|-0.16750|
+|full_k025 − 联合反馈|-0.01017|[-0.01750, -0.00234]|12/2/17|ramp_arrival_strata/target_linear_mpc/0|-0.16000|
+|full_k050 − 联合反馈|-0.01027|[-0.01448, -0.00394]|11/2/18|two_vehicle_t_junction_merge/target_linear_mpc/0|-0.17375|
 |core_affine − core @ k0|+0.00060|[-0.00023, +0.00136]|15/5/11|two_vehicle_unsignalized_intersection/md_sac_hist/1|-0.00516|
 |core_local − core @ k0|-0.00783|[-0.02017, -0.00109]|11/2/18|ramp_arrival_strata/target_linear_mpc/0|-0.09125|
 |full − core @ k0|-0.00802|[-0.02229, -0.00047]|12/2/17|ramp_arrival_strata/target_linear_mpc/0|-0.08875|

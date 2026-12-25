@@ -7,7 +7,7 @@
 | [manifold_transfer/](manifold_transfer/) | 运行论文主实验、消融与机制验证 | [冻结配置](manifold_transfer/lock.py) · [配对汇总](manifold_transfer/summarize_all.py) · [机制与校准](manifold_transfer/mechanism_calibration.py) |
 | [collection/](collection/) | 准备场景、采集轨迹和验收公开策略 | [交互场景](collection/interactive/) · [MetaDrive](collection/metadrive/README.md) · [公开 ADS](collection/public_ads/qualify.py) |
 | [low_rate/](low_rate/README.md) | 建立低碰撞率场景库，完成盲筛和付费反馈转换 | [场景设计](low_rate/design.py) · [入库](low_rate/confirmation_bank.py) · [反馈通道](low_rate/matrix.py) |
-| [comparisons/](comparisons/) | 复核既有比较协议、同谱系回归与成本诊断 | [配对对照](comparisons/evaluation/README.md) · [联合似然校准](comparisons/joint_likelihood/calibration.py) · [回归](comparisons/regression/README.md) · [诊断](comparisons/diagnostics/README.md) |
+| [comparisons/](comparisons/) | 复核既有配对比较、计时与同谱系回归 | [配对对照](comparisons/evaluation/README.md) · [联合似然校准](comparisons/joint_likelihood/calibration.py) · [回归](comparisons/regression/README.md) |
 | [plotting/](plotting/README.md) | 绘制论文静图与双平台回放 | [图件索引](../figures/README.md) |
 
 ## 按论文问题查找

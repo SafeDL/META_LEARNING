@@ -1,4 +1,4 @@
-"""Audit HRT-JF static ordering and summarize the registered MetaDrive sensitivity cohorts."""
+"""核验联合反馈基线的静态排序，汇总 MetaDrive 登记的敏感性分析。"""
 
 import numpy as np
 
@@ -158,7 +158,7 @@ def render(report):
              "scenario_fuzz": "ScenarioFuzz", "gbdt": "GBDT", "random_forest": "Random Forest",
              "source_mean_ensemble": "Source-mean ensemble", "random": "Random", "static_prior": "Static prior"}
     lines = ["# MetaDrive 外部对照与敏感性分析", "",
-             "差值为 HRT-JF 减对照。先在任务内平均五个种子，再对同一 ADS 的保留拓扑取均值，"
+             "差值为联合反馈基线减对照。先在任务内平均五个种子，再对同一 ADS 的保留拓扑取均值，"
              "最后等权平均六个 ADS。方括号为按 ADS 整块重采样 10,000 次的逐指标 95% 区间。"
              "AIM 教师与带护栏策略共享基础 actor。"]
 
@@ -181,7 +181,7 @@ def render(report):
         lines.append(f"| {names[m]} | " + " | ".join(entries) + " |")
     lines.extend(["", "## 原三拓扑的静态先验", "",
                   "| 静态策略 | ΔC(100) ↑ | Δ发现 AUC ↑ |", "|---|---:|---:|"])
-    for key, label in (("legacy", "封存静态先验"), ("unified", "HRT-JF 零反馈排序")):
+    for key, label in (("legacy", "封存静态先验"), ("unified", "联合反馈基线的零反馈排序")):
         row = report["static_prior_original_topologies"][key]["comparisons"]["static_prior"]
         lines.append(f"| {label} | {interval(row, 0)} | {interval(row, 1)} |")
     lines.extend(["", "零阳性留出集的召回率记为未定义。逐任务发现差值、各指标有效任务数、"

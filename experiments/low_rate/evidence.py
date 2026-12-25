@@ -71,7 +71,7 @@ def build():
         "[已登记变更](../../provenance/source_changes.json)。从当前源码精确移除默认关闭的 "
         "record_scores 参数与写入 pool_scores 的两行语句后，SHA-256 与维护摘要相同。"
         "该记录发生在付费选例之后，未改动默认路径的预测或选择。保留历史摘要。", "",
-        "HRT-JF 的 JointPrior 按每个坐标的完整双通道构造交错矩阵。"
+        "联合反馈基线的 JointPrior 按每个坐标的完整双通道构造交错矩阵。"
         "component_predictions 在联合预测完成后才提取碰撞通道。"
         "旧 W1 的不完整通道掩码错误发生在另一条只取部分行的 SourcePrior 路径。"
         "W1 的停机裁决和 U2 的计时裁决均保留。", "",
@@ -89,13 +89,13 @@ def build():
             cells = [values[k]["mean_delta"] for k in ("q90","auc_500","new_in_first_100")]
             lines.append(f"| {label} | {m} | {record['n']} | "+" | ".join(
                 "未定义" if x is None else f"{x:+.4f}" for x in cells)+" |")
-    lines += ["","差值为 HRT-JF 减对照。先平均同场景下的轮次，再平均场景和策略。"
+    lines += ["","差值为联合反馈基线减对照。先平均同场景下的轮次，再平均场景和策略。"
               "Q90 越小越好，另两项越大越好。实际查询至少 500 次。", "",
               "| 组别 | 方法 | 任务 | 实际查询均值 | 召回@500 | 新增总数的策略等权均值 |",
               "|---|---|---:|---:|---:|---:|"]
     for tag,label in (("updated","真实换权"),("updated_with_new","换权且有新增"),("fixed","固定权重")):
         for m,record in fixed["groups"][tag]["methods"].items():
-            name = "HRT-JF" if m=="unified" else m
+            name = "联合反馈基线" if m=="unified" else m
             cells = [record["absolute"][k]["mean"] for k in ("logical_queries","recall_500","new_collisions")]
             lines.append(f"| {label} | {name} | {record['n']} | "+" | ".join(
                 "未定义" if x is None else f"{x:.4f}" for x in cells)+" |")

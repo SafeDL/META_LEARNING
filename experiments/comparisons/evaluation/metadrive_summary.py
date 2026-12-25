@@ -199,13 +199,13 @@ def contrasts(values, targets):
 
 
 def paired_table(report):
-    names = {"joint": "HRT-JF", "collision_only": "Collision only", POOLED: "Standardized Pooled GP",
+    names = {"joint": "联合反馈基线", "collision_only": "Collision only", POOLED: "Standardized Pooled GP",
              TARGET: "Target-only GP (Unfrozen, 50-step)", "gbdt": "GBDT", "random_forest": "Random Forest",
              "source_mean_ensemble": "Source-mean ensemble", "random": "Random", "static_prior": "Static prior",
              "scenario_fuzz": "ScenarioFuzz"}
     lines = ["# MetaDrive 四拓扑五种子配对结果", "",
              "每个目标与拓扑组合使用同一组 1,000 个候选和五个配对种子，预算为 100 次查询。"
-             "差值为 HRT-JF 减对照，先在任务内平均五个种子，再在每个 ADS 内等权平均拓扑。"
+             "差值为联合反馈基线减对照，先在任务内平均五个种子，再在每个 ADS 内等权平均拓扑。"
              "方括号给出对六个目标 ADS 整块重采样 10,000 次的逐指标 95% 区间。"
              "AIM 教师和带护栏策略共用基础 actor。",
              "", "| 对照 | 拓扑 | ΔC(100) ↑ | Δ发现 AUC ↑ | Δ少反馈 NLL ↓ |",
@@ -235,7 +235,7 @@ def paired_table(report):
                       "六个目标 ADS 的五种子测试共用该模型。"])
     lines.extend(["", "少反馈 NLL 平均 K = 5、10、20、50 的固定留出结果。"
                   "四项非 GP、Random 和 Static prior 只参加主动发现。"
-                  "原三拓扑的静态先验沿用封存模型，弯道静态先验使用 HRT-JF 的零反馈排序。",
+                  "原三拓扑的静态先验沿用封存模型，弯道静态先验使用联合反馈基线的零反馈排序。",
                   "", "| 目标 ADS | " + " | ".join(report["scenes"]) + " |",
                   "|---|" + "---:|" * len(report["scenes"])])
     for t in report["targets"]:

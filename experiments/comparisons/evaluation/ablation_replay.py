@@ -1,4 +1,4 @@
-"""Replay the three registered HRT-JF ablations against the full paired cohort."""
+"""在完整配对队列上回放联合反馈基线的三项登记消融。"""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed

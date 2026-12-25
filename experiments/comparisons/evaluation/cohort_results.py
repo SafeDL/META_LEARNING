@@ -1,4 +1,4 @@
-"""Audit Stage 3 ledgers and score the two registered HRT-JF cohorts."""
+"""核验第三阶段账本，评估联合反馈基线的两个登记队列。"""
 
 import argparse
 
@@ -23,7 +23,7 @@ SEALED_CONTROLS = (ev.FAIR[0], "pooled_history", "random", "static_prior", "scen
                    "paired_system_active_evaluation")
 METRICS = ("c_budget", "discovery_auc", "prior_nll", "few_shot_nll", "few_shot_brier", "few_shot_recall")
 LOWER = md_summary.LOWER
-NAMES = {"joint": "HRT-JF", "joint_pretrained_collision_online": "Joint pretrained, collision online",
+NAMES = {"joint": "联合反馈基线", "joint_pretrained_collision_online": "Joint pretrained, collision online",
          "joint_greedy": "Joint greedy", "joint_frozen": "Frozen source weights",
          "collision_only": "Collision only", ev.FAIR[0]: "Target-only GP (Fair Joint)", "pooled_history": "Pooled GP",
          TARGET: "Target-only GP (Unfrozen, 50-step)", POOLED: "Standardized Pooled GP", "random": "Random",
@@ -132,7 +132,7 @@ def report(platform):
                     for e in ablation.EXPERIMENTS
                 }
                 if any((r["source_model"], r["target_model"]) != (version, version) for r in references.values()):
-                    raise ValueError(f"HRT-JF does not use the frozen joint kernel at {scene}/{target}/{seed}")
+                    raise ValueError(f"联合反馈基线在 {scene}/{target}/{seed} 未使用冻结的联合核")
                 for m, method in enumerate(methods):
                     discovery_only = method == "joint_greedy" or method in SEALED_CONTROLS[2:]
                     for experiment in (("discovery",) if discovery_only else ablation.EXPERIMENTS):
@@ -182,7 +182,7 @@ def report(platform):
     budget = ev.BUDGET[platform]
     lines = [f"# {title} 单模型配对结果", "",
              f"{len(targets)} 个目标 ADS、{len(scenes)} 个场景、每个任务五个共同种子。"
-             "表格给出 HRT-JF 减各对照的差值和 ADS 整块 bootstrap 逐指标 95% 区间。"
+             "表格给出联合反馈基线减各对照的差值和 ADS 整块 bootstrap 逐指标 95% 区间。"
              "少反馈 NLL 平均第 5、10、20、50 次查询后的留出集指标。",
              "", f"| 对照 | ΔC({budget}) ↑ | Δ发现 AUC ↑ | Δ少反馈 NLL ↓ |", "|---|---:|---:|---:|"]
     for method, summary in comparisons.items():

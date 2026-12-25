@@ -8,3 +8,9 @@
 | [metadrive.py](metadrive.py) · [confirmation_bank.py](confirmation_bank.py) · [route_checks.py](route_checks.py) | 锁定 `MetaDrive 0.4.3` 场景路线生成、原生执行采集与封存真值读取 |
 | [highway.py](highway.py) · [merge_bank.py](merge_bank.py) · [merge_strata.py](merge_strata.py) | HighwayEnv 扩展交互场景参数与分层真值校验接口 |
 | [scoring.py](scoring.py) · [matrix.py](matrix.py) · [ramp_models.py](ramp_models.py) | 历史支撑范围与掩码、模型加载与配对评分工具 |
+
+## 历史基线核验
+
+[evidence.py](evidence.py) 从本地 `results/low_rate/audit/` 读取双平台的八份核验表和 `fixed_suite.json`，汇总 6,600 份发现与预测回执及 348 份回归回执。同目录的 `w1/review.json` 保存未通过门限的原始裁决。
+
+`resources.json` 和 `completion.json` 分别登记了 [resources.py](resources.py) 和 [completion.py](completion.py) 的源码摘要。后者使用 [physical_report.py](physical_report.py) 的场景名称。完整重建还需要各轮盲筛的原始轨迹、开发对照和原版图件。仅有汇总文件时，可核对现存摘要，无法重建全部采集成本。

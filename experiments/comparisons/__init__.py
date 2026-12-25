@@ -1,1 +1,1 @@
-"""Baseline evaluations, diagnostics and policy regression protocols."""
+"""Paired baseline evaluations, timing and policy regression protocols."""

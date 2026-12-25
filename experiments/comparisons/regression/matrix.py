@@ -1,4 +1,4 @@
-"""Replay HRT-JF on the 48 registered same-lineage regression suites."""
+"""在已登记的 48 个同谱系回归套件上回放联合反馈基线。"""
 
 import argparse
 import inspect

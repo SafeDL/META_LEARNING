@@ -89,7 +89,7 @@ def replay_scene(scene):
     if path.is_file():
         saved = read_json(path)
         if not specification_matches(saved["specification"], task_spec, source_fields=SELECTOR_SOURCE):
-            raise ValueError("Existing HRT-JF replay belongs to a different task")
+            raise ValueError("已有的联合反馈基线回放属于另一项任务")
     else:
         scale = MarginScale(**model_spec["margin_scale"])
         sources = build_sources(base, history, candidates, scale)

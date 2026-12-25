@@ -67,7 +67,7 @@ def report(models):
     write_json(OUT / "highway.json", data)
     metrics = np.asarray(data["task_metrics"], dtype=float)[TARGETS.index(NEW_TARGET), ..., :3]
     lines = ["# Continuous SAC 前瞻盲测与 HighwayEnv 12 ADS 配对结果", "",
-             "每项差值为 HRT-JF 减对照。发现数和 AUC 越高越好，少反馈 NLL 越低越好。",
+             "每项差值为联合反馈基线减对照。发现数和 AUC 越高越好，少反馈 NLL 越低越好。",
              "每项任务按五种子平均，每个 ADS 再按四场景等权平均。全队列区间为 ADS 整块 bootstrap 95% 区间。",
              "", "| 范围 | 对照 | ΔC(200) ↑ | ΔAUC ↑ | Δ少反馈 NLL ↓ |",
              "|---|---|---:|---:|---:|"]

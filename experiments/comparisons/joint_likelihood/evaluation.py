@@ -1,4 +1,4 @@
-"""Evaluate HRT-JF with isolated paid ledgers and inspect sealed controls."""
+"""用隔离的付费账本评估联合反馈基线，核验封存对照。"""
 
 import hashlib
 from dataclasses import asdict

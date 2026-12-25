@@ -29,7 +29,7 @@
 
 ## 接入与验证
 
-`build_proxy` 构建历史代理，`run` 接收代理、候选库和共同初始化前缀，在给定预算内选例。 [基线实现](method.py) · [正式结果复核](../../../experiments/comparisons/joint_likelihood/__main__.py)
+[基线实现](method.py)中的 `build_proxy` 构建历史代理，`run` 接收代理、候选库和共同初始化前缀，在给定预算内选例。
 
 ~~~powershell
 python -B -m pytest tests/baselines/test_paired_system_active_evaluation.py -q

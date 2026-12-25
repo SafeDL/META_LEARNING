@@ -219,7 +219,7 @@ def report_markdown(reports):
               "pooled_history": "Pooled GP"}
     scopes = {"all": "全量", "in_family": "同范式", "cross_architecture": "跨架构", "sparse": "稀疏"}
     lines = ["# 单模型单种子配对结果", "",
-             "种子为 11。表中差值均为 HRT-JF 减对照。发现数、Discovery AUC 和召回越高越好，"
+             "种子为 11。表中差值均为联合反馈基线减对照。发现数、Discovery AUC 和召回越高越好，"
              "NLL 与 Brier 越低越好。先在同一 ADS 内对场景等权，再对 ADS 等权。稀疏任务的封存碰撞率低于 10%。",
              "", "少反馈 NLL 和稀疏召回取 K = 5、10、20、50 的均值。K = 0 与各少反馈检查点共用固定留出集。"
              "Discovery AUC 是逐查询累计碰撞数的预算内均值。", ""]
@@ -257,7 +257,7 @@ def report_markdown(reports):
         if "case_861_paid_step" in row:
             counts = " | ".join(str(row["region_collisions"][key]) for key in REGIONS)
             step = row["case_861_paid_step"] or "预算内未查询"
-            lines.append(f"| {labels.get(row['method'], 'HRT-JF')} | {step} | {counts} |")
+            lines.append(f"| {labels.get(row['method'], '联合反馈基线')} | {step} | {counts} |")
     lines.extend(["", "区域列为该方法在切入场景 200 次查询中发现的碰撞数，"
                   "完整四场景区域统计及留出区域校准见 HighwayEnv 数据文件。", ""])
     return "\n".join(lines)

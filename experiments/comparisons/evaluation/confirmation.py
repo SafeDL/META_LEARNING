@@ -2,7 +2,6 @@
 
 import numpy as np
 
-from experiments.comparisons.diagnostics.timing import validate_timing
 from experiments.comparisons.evaluation.cohort_scoring import (
     METHODS,
     METRICS,
@@ -18,6 +17,7 @@ from experiments.comparisons.evaluation.replay import (
     model_registry,
     paid_directory,
 )
+from experiments.comparisons.evaluation.timing import validate_timing
 from experiments.comparisons.joint_likelihood import evaluation as ev
 from experiments.history import model_version
 from experiments.prediction_metrics import finite_mean
@@ -209,7 +209,7 @@ def seed_details(report, platform):
 
 
 def report_markdown(reports, gate):
-    names = {"joint": "Two-Stage", "unified_collision_only": "HRT-JF (collision only)",
+    names = {"joint": "Two-Stage", "unified_collision_only": "联合反馈基线（仅碰撞）",
              TARGET_ONLY: "Target-only GP (Fair Joint)", POOLED: "Pooled GP"}
     titles = {"highway": "HighwayEnv", "metadrive": "MetaDrive"}
     scopes = {"all": "全量", "in_family": "同范式", "cross_architecture": "跨架构", "sparse": "稀疏"}
@@ -220,8 +220,8 @@ def report_markdown(reports, gate):
     lines = ["# 两阶段 LOSO 迁移精调消融", "", f"**Gate U2 裁决为 {gate['decision']}。**",
              "", "复用单种子联合模式的 118 次回放，补齐联合模式 472 次和纯碰撞模式 590 次。"
              "每个任务使用 5 个共同初始化种子，发现与预测各运行一次。"
-             "每个对照与 HRT-JF 共享候选库、各实验内的初始化前缀和预测留出集。",
-             "", "表内差值为 HRT-JF 联合模式减对照。先在每个场景内配对取五种子均值，再对场景和 ADS 分别等权平均。"
+             "每个对照与联合反馈基线共享候选库、各实验内的初始化前缀和预测留出集。",
+             "", "表内差值为 联合反馈基线减对照。先在每个场景内配对取五种子均值，再对场景和 ADS 分别等权平均。"
              "方括号为按 ADS 整块重采样 10,000 次的逐指标百分位 95% 区间，重采样种子为 1301。"
              "稀疏指候选库碰撞率低于 10%。少反馈指标平均 K = 5、10、20、50 四个检查点。"
              "召回为 HighwayEnv 的 Recall@100 或 MetaDrive 的 Recall@50，零阳性留出集的召回记为未定义。",
@@ -243,11 +243,11 @@ def report_markdown(reports, gate):
                   f"{samples} 次决策。 [同负载测速明细](timing.json)", "",
                   "| 配置 | 选择与适配总耗时 (s) | 每次决策耗时 (s) |",
                   "|---|---:|---:|",
-                  f"| HRT-JF | {costs['unified']:.4f} | {costs['unified'] / samples:.6f} |",
+                  f"| 联合反馈基线 | {costs['unified']:.4f} | {costs['unified'] / samples:.6f} |",
                   f"| Two-Stage | {costs['two_stage']:.4f} | {costs['two_stage'] / samples:.6f} |", "",
-                  f"HRT-JF / Two-Stage 耗时比为 {efficiency['ratio']:.6f}，预登记通过上限为 "
+                  f"联合反馈基线 / Two-Stage 耗时比为 {efficiency['ratio']:.6f}，预登记通过上限为 "
                   f"{efficiency['threshold']:.2f}。离线建模使用协议估计，阶段一约 57 秒，"
-                  "阶段二额外约 4 小时。HRT-JF 直接复用阶段一封存权重。"
+                  "阶段二额外约 4 小时。联合反馈基线 直接复用阶段一封存权重。"
                   " [条件 4 登记](gate.json)"])
     if gate["decision"] == "No-Go":
         lines.extend(["", "按预登记规则，主方法保留 Two-Stage，Phase 3 在 Gate U2 终止。"
@@ -273,17 +273,17 @@ def report_markdown(reports, gate):
             simulated = sum(rec["equivalent_execution_s"] for rec in records)
             memory = max(rec["sampled_peak_cpu_bytes"] for rec in records) / 2**20
             cuda = max(rec["peak_cuda_allocated_bytes"] for rec in records) / 2**20
-            lines.append(f"| {names.get(method, 'HRT-JF')} | {len(records)} | {elapsed:.1f} | "
+            lines.append(f"| {names.get(method, '联合反馈基线')} | {len(records)} | {elapsed:.1f} | "
                          f"{simulated:.1f} | {memory:.1f} | {cuda:.1f} |")
         lines.extend(["",
                       "### 逐种子差值", "", *seed_details(r, platform), "",
                       "### 相对纯目标学习的逐系统迁移收益", "",
-                      "按发现数、AUC、少反馈 NLL 的有利方向列出旧配置和统一配置的增益。"
+                      "按发现数、AUC、少反馈 NLL 的有利方向列出双阶段配置和联合反馈基线的增益。"
                       "同一 ADS 的五种子场景均值从非负变为负记作新增负迁移。"
                       + ("HighwayEnv 的门控对象为三个登记的跨架构回顾目标。"
                          if platform == "highway" else
                          "按用户确认的裁决范围，MetaDrive 的全部五个目标均计入此项门控。"), "",
-                      "| ADS | 旧配置 ΔC / ΔAUC / NLL 降幅 | 统一配置 ΔC / ΔAUC / NLL 降幅 | 新转负指标 |",
+                      "| ADS | 双阶段配置 ΔC / ΔAUC / NLL 降幅 | 联合反馈基线 ΔC / ΔAUC / NLL 降幅 | 新转负指标 |",
                       "|---|---:|---:|---|"])
         for target, row in checks["external_baselines"]["per_target"].items():
             cols = [" / ".join(f"{v:+.4f}" for v in row[k].values()) for k in ("two_stage_gain", "unified_gain")]
