@@ -281,6 +281,20 @@ def layers(rows):
     return groups
 
 
+def mismatch_layers(removed):
+    subs = layers(removed)
+    b = subs["平台 B"]
+    for k, n, count, label in [("planning", 8, 3, "规划及非学习型"), ("learning", 18, 5, "学习型")]:
+        selected = [r for r in b if r["removed"] == k]
+        assert len(selected) == 5 * n and len({r["ads"] for r in selected}) == count
+        subs["平台 B " + label] = selected
+    for slot in ("MD-S1", "MD-S3"):
+        selected = [r for r in subs["平台 B 学习型"] if r["slot"] == slot]
+        subs[slot + " 学习型"] = selected
+        subs[slot + " PPO-MD"] = [r for r in selected if r["ads"] == "md_ppo_hist"]
+    return subs
+
+
 def ablations():
     from .expansion_ablations import complete_straddle
     from .study_replay import roster
@@ -328,16 +342,7 @@ def ablations():
             dict(r, methods={a: r["methods"][a] for a in ["manifold", *controls]}) for r in sub
         ],
     )
-    subs = layers(removed)
-    b = subs["平台 B"]
-    for k, n, count, label in [("planning", 8, 3, "规划及非学习型"), ("learning", 18, 5, "学习型")]:
-        selected = [r for r in b if r["removed"] == k]
-        assert len(selected) == 5 * n and len({r["ads"] for r in selected}) == count
-        subs["平台 B " + label] = selected
-    for slot in ("MD-S1", "MD-S3"):
-        selected = [r for r in subs["平台 B 学习型"] if r["slot"] == slot]
-        subs[slot + " 学习型"] = selected
-        subs[slot + " PPO-MD"] = [r for r in selected if r["ads"] == "md_ppo_hist"]
+    subs = mismatch_layers(removed)
     pairs = []
     for name in ("manifold", "flat_uniform", "online_rank_rss"):
         left = name + "_mismatch"

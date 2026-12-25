@@ -6,7 +6,7 @@ def main():
     import sys
 
     from experiments.parallel import initialize_worker
-    from experiments.storage import write_json
+    from experiments.storage import freeze
 
     from .folds import OUT
     from .mechanisms import diagnostics_data, suite
@@ -24,7 +24,7 @@ def main():
     rows.extend(reg)
     stats = summarize("ablations", rows)
     diag = diagnostics_data(rows, traces)
-    write_json(OUT / "mechanism_diagnostics.json", diag)
+    freeze(OUT / "mechanism_diagnostics.json", diag)
     lines = [
         "冻结方法直接复用主评估，所有差值为冻结方法减干预。AURC 取第 21 次至预算末，"
         "留出预测取第 21 次前的快照。回归使用封存共同前缀，按 max(500,Q90) 停止。"

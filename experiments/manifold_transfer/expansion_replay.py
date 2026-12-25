@@ -17,9 +17,8 @@ from experiments.low_rate import (
 )
 from experiments.parallel import initialize_worker
 from experiments.query import QueryLedger, run_isolated
-from experiments.resume import paid_feedback_hash
 from experiments.source_registration import source_contract_matches
-from experiments.storage import compact_feedback, freeze, read_json, sha256_file, write_json
+from experiments.storage import freeze, read_json, sha256_file, write_json
 
 from . import platform_b_expand as physical
 from . import study_audit, study_inputs, study_replay
@@ -29,6 +28,7 @@ from .evaluate import RECENT, frozen, oracle_aurc
 from .folds import BANKS, SEEDS, histories
 from .ledger import audit, costs, fixed_metrics, windows
 from .priors import load_priors
+from .receipts import replay_receipt
 from .statistics import endpoints
 
 OUT = physical.OUT
@@ -184,10 +184,8 @@ def run_batch(task, jobs):
     public = dict(calls=[call[:2] for _, _, call in missing])
     result = run_isolated(isolated, public, transport)
     for (path, spec, _), row, ledger in zip(missing, result["rows"], transport.ledgers, strict=True):
-        records = compact_feedback(ledger.records)
-        row["queries"] = compact_feedback(row["queries"])
-        data = dict(specification=spec, result=row, query_ledger=records, wall_s=row["resources"]["wall_s"],
-                    paid_feedback_hash=paid_feedback_hash(records), new_physical_calls=0)
+        data = replay_receipt(spec, row, ledger)
+        data["wall_s"] = row["resources"]["wall_s"]
         study_replay.verify(data, ledger, spec["initial"], spec)
         write_json(path, data)
 
@@ -222,7 +220,9 @@ def measure(task, seed, files):
         if arm.startswith("manifold"):
             assert all("rss_margin" not in q["feedback"]["safety"] for q in result["queries"])
         if arm in CANONICAL and study in ("discovery", "prediction"):
-            record = scoring.audit(data, spec, task["cases"], task["rows"], ledger.execute,
+            # verify() has matched every field, including the reviewed source relocations.
+            registered = dict(spec, code=data["specification"]["code"])
+            record = scoring.audit(data, registered, task["cases"], task["rows"], ledger.execute,
                                    {"1.0":task["outside"]})
             errors.append(record["max_error"])
             if arm == "pooled":

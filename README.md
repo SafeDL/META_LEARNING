@@ -1,12 +1,13 @@
 # 多源历史风险流形迁移自动驾驶闭环失效测试
 
-本项目围绕**多源历史响应风险流形迁移、在线残差适配与有限预算主动失效发现/回归测试**，在标准逻辑场景固定、具体场景（测试用例）严格互斥且禁止补测历史系统的条件下，利用多个自动驾驶系统（ADS）的历史测试档案，在受限仿真查询预算与共同物理时间窗内高效发现目标 ADS 的高风险碰撞用例。
+项目研究如何利用多个自动驾驶系统（ADS）的历史测试档案，在有限闭环仿真预算下发现目标系统的碰撞用例。历史库和目标库采用相同的逻辑场景，具体用例互不重合。测试期间禁止在目标用例上补测历史系统。
 
 ## 核心方法概览
 
-1. **离线风险流形与分源先验提炼：** 联合建模历史来源的原生碰撞标签与连续 `RSS` 安全裕度，学习跨系统共享的风险表征与各来源专属的失效先验，通过逐点边际先验接口规避多源合池偏差。
-2. **在线单通道残差适配与对称门控：** 在线阶段仅接入目标原生碰撞反馈，采用两层对称 `Fixed-Share` 门控动态分配历史迁移族与纯目标分支族（共享表征目标分支与原始特征目标分支）的权重，保持退路先验份额不随历史源数量增加而被稀释。
-3. **异方差先验块金解耦的有限视野主动搜索：** 保留完整分支后验方差用于碰撞概率预测与门控评分，仅以可约在线残差方差与跨源风险分歧构造潜风险空间的探索奖励，并随剩余预算退火以兼顾早期碰撞发现与参数空间碰撞簇覆盖；长预算回归场景提供可选的惰性低秩加速后端。
+1. **分离迁移两类历史知识。** 用历史碰撞标签与连续 `RSS` 安全裕度学习跨系统共享的场景风险表征，并为每个来源单独估计失效先验。
+2. **根据目标反馈调整迁移权重。** 在线仅使用目标系统的原生碰撞反馈更新残差模型。两层对称 `Fixed-Share` 门控根据查询前的预测表现调整各分支权重，纯目标分支的先验份额不随历史源增多而下降。
+
+选例实验考察探索奖励如何影响碰撞发现和碰撞簇覆盖。概率预测与门控使用完整后验方差，探索奖励使用可约残差方差与分支均值分歧，并随剩余预算退火。长预算回归另有惰性 Nyström 加速实现。
 
 ## 目录结构
 
@@ -23,24 +24,31 @@
 
 ## 环境与常用命令
 
-- **常规测试与定量分析：** 在仓库根目录使用 Python 3.10 及以上版本与 `metadrive` 环境执行：
+在仓库根目录使用 Python 3.10 及以上版本。运行测试后，具备本地封存资料的工作区可用最后一条命令只读复算论文统计。
 
-  ```powershell
-  conda activate metadrive
-  python -B -m pytest -q
-  ```
+```powershell
+conda activate metadrive
+python -B -m pytest -q
+python -B -m experiments.manifold_transfer.paper_statistics
+```
 
-- **论文静态图件导出：** 生成 11 张非 Panda3D 的 `300 dpi PNG` 主图并同步输出源数据与排版审校 JSON：
+复算范围和原始回执缺口见 [结果索引](results/README.md)。复算不会启动重放、训练或物理仿真。保留 `cache/` 下的策略依赖与锁定运行时，以及 `results/` 下未纳入 Git 的原生真值、模型和付费回执。
 
-  ```powershell
-  python -B -m experiments.plotting.manuscript
-  ```
+## 论文图件
 
-- **MetaDrive 3D 场景回放渲染：** 使用锁定的 `MetaDrive 0.4.3 + Panda3D 1.10.13` 运行时进行零步进原生画面回放：
+在 `metadrive` 环境导出 11 张不依赖 Panda3D 的 `300 dpi PNG` 主图，同步输出源数据与排版审校 JSON。
 
-  ```powershell
-  cache\metadrive_agents\runtime\Scripts\python.exe -B -m experiments.plotting.manuscript.metadrive_replays
-  cache\metadrive_agents\runtime\Scripts\python.exe -B -m experiments.plotting.manuscript.naturalistic_gmm_replays
-  ```
+```powershell
+python -B -m experiments.plotting.manuscript
+```
 
-- **维护规范：** 清理与命名遵循 [docs/CLEAN.md](docs/CLEAN.md)，长期约束与对外表述规范遵循 [docs/INVARIANTS.md](docs/INVARIANTS.md)，研究路线与实验记录分别见 [docs/RESEARCH.md](docs/RESEARCH.md) 和 [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md)。
+MetaDrive 原生画面回放使用锁定的 `MetaDrive 0.4.3 + Panda3D 1.10.13` 运行时，渲染时不推进物理状态。
+
+```powershell
+cache\metadrive_agents\runtime\Scripts\python.exe -B -m experiments.plotting.manuscript.metadrive_replays
+cache\metadrive_agents\runtime\Scripts\python.exe -B -m experiments.plotting.manuscript.naturalistic_gmm_replays
+```
+
+## 研究与维护
+
+[研究路线](docs/RESEARCH.md) · [实验记录](docs/EXPERIMENTS.md) · [项目不变量](docs/INVARIANTS.md) · [清洁规范](docs/CLEAN.md)

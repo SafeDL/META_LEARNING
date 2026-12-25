@@ -72,8 +72,9 @@ def check_pair(rows, pair, key, summary):
     return max(errors)
 
 
-def audit(name):
-    n, blocks, runs = SIZES[name]
+def statistics(name):
+    """Recompute contrasts and intervals from complete task-level records."""
+    n, blocks, _ = SIZES[name]
     md = report_path(name).read_text(encoding="utf8")
     raw = gzip.decompress((OUT / (name + ".json.gz")).read_bytes()).decode()
     assert all(token not in md and token not in raw for token in FORBIDDEN)
@@ -108,6 +109,12 @@ def audit(name):
             for key, v in stats.items():
                 err = max(err, check_pair(sub, pair, key, v))
     assert err < 1e-12, err
+    return err
+
+
+def audit(name):
+    n, blocks, runs = SIZES[name]
+    err = statistics(name)
     paths = list((OUT / "paid" / name).rglob("*.json.gz"))
     assert len(paths) == runs, (name, len(paths), runs)
     count = 0
@@ -147,6 +154,14 @@ def audit(name):
 if __name__ == "__main__":
     initialize_worker()
     print(frozen()[0], flush=True)
-    for experiment in SIZES:
-        audit(experiment)
+    missing = {}
+    for experiment, (_, _, expected) in SIZES.items():
+        found = sum(1 for _ in (OUT / "paid" / experiment).rglob("*.json.gz"))
+        if found == expected:
+            audit(experiment)
+        else:
+            missing[experiment] = (found, expected)
+            print(experiment, "statistics only, max error", statistics(experiment), flush=True)
+    if missing:
+        raise SystemExit(f"Incomplete original receipts (found, expected): {missing}")
     assert sorted(p.name for p in OUT.glob("*.txt")) == ["decision_summary.txt"]

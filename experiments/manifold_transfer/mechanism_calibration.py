@@ -41,7 +41,8 @@ from testing_methods.manifold_transfer import selection
 from testing_methods.manifold_transfer.posterior import Model
 from testing_methods.manifold_transfer.selection import Gate, Settings, decompose
 
-from . import ledger, study_replay, study_inputs, expansion_ablations
+from . import expansion_ablations, ledger, study_inputs, study_replay
+from . import mechanism_calibration_report as report
 from . import naturalistic_gmm as gmm
 from . import naturalistic_gmm_bank as bank
 from . import naturalistic_gmm_eval as ng
@@ -50,8 +51,8 @@ from .banks import orders
 from .calibrate import cluster_recall
 from .folds import OUT, SEEDS
 from .lock import CONFIG
+from .receipts import replay_receipt
 from .statistics import endpoints
-from . import mechanism_calibration_report as report
 
 ROOT = OUT / "mechanism_calibration"
 SUMMARY = ROOT / "sensitivity_audit.json.gz"
@@ -393,13 +394,6 @@ def reference_metrics(task, seed, cohort):
     return actual
 
 
-def receipt(result, account, spec):
-    records = compact_feedback(account.records)
-    result["queries"] = compact_feedback(result["queries"])
-    return dict(**LOCK, specification=spec, result=result, query_ledger=records,
-                paid_feedback_hash=paid_feedback_hash(records))
-
-
 def identity(task, seed):
     return dict(scene=task["scene"], ads=report.ADS[task["ads"]], seed=seed,
                 digest=task["identity"]["trials"] if "identity" in task else task["digest"],
@@ -422,7 +416,7 @@ def f1(task, seed, cohort):
         entries = {}
         for (result, account), (_, public, _) in zip(replay(task, calls, budget), calls, strict=True):
             a = public["arm"]
-            e = receipt(result, account, dict(spec, arm=a))
+            e = LOCK | replay_receipt(dict(spec, arm=a), result, account)
             e["errors"] = audit_arm(e, account, public)
             e["metrics"] = metrics(task, seed, result)
             entries[a] = e
@@ -529,7 +523,7 @@ def f2_eval(task, seed, subset):
     calls = [(selection.select, public, False)]
     if not path.exists():
         (result, account), = replay(task, calls, ng.BUDGET)
-        entry = receipt(result, account, spec)
+        entry = LOCK | replay_receipt(spec, result, account)
         entry["max_error"] = ledger.audit(result, entry["query_ledger"], task["cases"], account.execute, public)
         entry["metrics"] = metrics(task, seed, result)
         write_json(path, entry)
@@ -629,7 +623,8 @@ def f3a(task, seed):
     if not path.exists():
         entries = {}
         for arm, (out, account), (_, _, strict) in zip(FIXED, replay(task, calls, 100), calls, strict=True):
-            entries[arm] = receipt(out, account, dict(spec, arm=arm, feedback="strict" if strict else "binary"))
+            arm_spec = dict(spec, arm=arm, feedback="strict" if strict else "binary")
+            entries[arm] = LOCK | replay_receipt(arm_spec, out, account)
         reused = saved_snapshots(task, seed, order)
         data = dict(**LOCK, identity=spec, prefix=order[:100], holdout=order[100:], arms=entries, reused=reused)
         data["metrics"], data["max_error"] = audit_fixed(task, seed, data, order, calls)
@@ -689,25 +684,21 @@ def mismatch_layers(rows):
     return layers
 
 
-def collect():
-    """Stage 2 only. Require complete, re-audited ledgers before publishing."""
-    path = OUT / "mechanism_calibration.json.gz"
-    if path.exists():
-        return report.publish(check(read_json(path)))
-    for folder, count in (("mechanism_isolation", 825), ("source_ratio_control", 1920), ("multistep_calibration", 240)):
-        if len(list((ROOT / folder).rglob("*.json.gz"))) != count:
-            raise SystemExit(f"Incomplete {folder} cohort. Report deferred.")
-    data = dict(**LOCK, arms=list(ARMS), f1={}, f3b=check(read_json(SUMMARY)), max_error=0.,
-                sources={a: [gmm.ADS[s] for s in group] for a, group in SUBSETS.items()})
+def statistics():
+    """Recompute the published contrasts from existing per-seed measurements only."""
+    data = dict(f1={}, f3b=check(read_json(SUMMARY)))
     four, fixed = [], []
     for cohort in COHORTS:
         rows = []
-        for task in cohort_tasks(cohort):
-            for seed in SEEDS:
-                data["max_error"] = max(data["max_error"], f1(task, seed, cohort))
-                saved = read_json(seed_path(task, seed, "mechanism_isolation", cohort))
-                ref = references(cohort)[task["scene"], task["ads"]][seed]
-                assert saved["reference"] == reference_metrics(task, seed, cohort)
+        for (scene, ads), by_seed in references(cohort).items():
+            task = dict(scene=scene, ads=ads)
+            for seed, ref in by_seed.items():
+                saved = check(read_json(seed_path(task, seed, "mechanism_isolation", cohort)))
+                assert saved["identity"]["seed"] == seed
+                reference = ref["methods"]["manifold_mismatch" if cohort == "mismatch" else "manifold"]
+                for key in ("aurc", "r100", "uu100", "cluster100", "nll", "nll20"):
+                    if key in reference and reference[key] != saved["reference"][key]:
+                        assert abs(reference[key] - saved["reference"][key]) < 1e-12
                 methods = {a: saved["arms"][a]["metrics"] for a in ARMS}
                 methods["manifold"] = saved["reference"]
                 if cohort == "mismatch":
@@ -715,12 +706,12 @@ def collect():
                 rows.append(dict(ref, methods=methods))
                 if cohort != "gmm":
                     continue
-                data["max_error"] = max(data["max_error"], f3a(task, seed))
-                fixed.append(dict(ref, methods=read_json(seed_path(task, seed, "multistep_calibration"))["metrics"]))
-                ratios = {"3+3": ref["methods"]["manifold"], "r13_a": archived_m4(task, seed)}
+                calibration = check(read_json(seed_path(task, seed, "multistep_calibration")))
+                fixed.append(dict(ref, methods=calibration["metrics"]))
+                ratios = {"3+3": ref["methods"]["manifold"], "r13_a": ref["methods"]["manifold_m4"]}
                 for subset in NEW:
-                    data["max_error"] = max(data["max_error"], f2_eval(task, seed, subset))
-                    ratios[subset] = read_json(seed_path(task, seed, "source_ratio_control", subset))["metrics"]
+                    result = check(read_json(seed_path(task, seed, "source_ratio_control", subset)))
+                    ratios[subset] = result["metrics"]
                 report.average_ratios(ratios)
                 four.append(dict(ref, methods=ratios))
         if cohort == "gmm":
@@ -733,7 +724,31 @@ def collect():
         else:
             data["f1"][cohort] = report.summarize_ablation(rows, ARMS)
     data.update(f2=report.summarize_ratios(four), f3a=report.summarize_calibration(fixed))
-    report.publish(data)
+    return data
+
+
+def collect():
+    """Stage 2 only. Require complete, re-audited ledgers before publishing."""
+    path = OUT / "mechanism_calibration.json.gz"
+    if path.exists():
+        return report.publish(check(read_json(path)))
+    for folder, count in (("mechanism_isolation", 825), ("source_ratio_control", 1920), ("multistep_calibration", 240)):
+        if len(list((ROOT / folder).rglob("*.json.gz"))) != count:
+            raise SystemExit(f"Incomplete {folder} cohort. Report deferred.")
+    peak = 0.0
+    for cohort in COHORTS:
+        for task in cohort_tasks(cohort):
+            for seed in SEEDS:
+                peak = max(peak, f1(task, seed, cohort))
+                saved = read_json(seed_path(task, seed, "mechanism_isolation", cohort))
+                assert saved["reference"] == reference_metrics(task, seed, cohort)
+                if cohort == "gmm":
+                    peak = max(peak, f3a(task, seed))
+                    archived_m4(task, seed)
+                    for subset in NEW:
+                        peak = max(peak, f2_eval(task, seed, subset))
+    report.publish(dict(**LOCK, arms=list(ARMS), max_error=peak, **statistics(),
+                        sources={a: [gmm.ADS[s] for s in group] for a, group in SUBSETS.items()}))
 
 
 def smoke():

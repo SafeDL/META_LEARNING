@@ -177,6 +177,13 @@ def publish(study, title, rows, stats, summary, extra):
     assert peak < 1e-12 and all(r["new_physical_calls"] == 0 for r in rows)
     digest, _ = frozen()
     assert all(r["calibration"] == digest for r in rows)
+    if (OUT / (study + ".json.gz")).exists():
+        from .expansion_report import source
+
+        registered = source(study + ".json.gz")
+        assert stats == registered["groups"], study
+        print(study, "paired outcomes verified. Original measurements preserved.")
+        return
     totals = resources(rows)
     batches = [read_json(OUT / "paid" / study / "batch.json")]
     if study == "ablations":

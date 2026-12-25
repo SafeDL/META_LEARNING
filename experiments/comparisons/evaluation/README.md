@@ -1,6 +1,6 @@
 # 双平台配对评估与公平对照辅助模块
 
-本目录衔接冻结先验模型、双平台原生执行库与外部对照回放逻辑。少反馈预测采用共同反馈顺序与固定留出集，主动发现采用共同初始化前缀与固定预算，供 [experiments/manifold_transfer/](../../manifold_transfer/) 统一调度与账本复算。[实验总览](../../README.md) · [算法总览](../../../testing_methods/README.md)
+本目录保留原配对协议的验收、计时、评分和账本核验工具。少反馈预测采用共同反馈顺序与固定留出集，主动发现采用共同初始化前缀与固定预算。论文的正式对照由 [banks.py](../../manifold_transfer/banks.py) 登记，HighwayEnv 的 GP50、Standardized Pooled GP 和 RGPE-Mean 通过 [highway_baselines.py](../../manifold_transfer/highway_baselines.py) 隔离重放。复算论文主表可直接运行 [统计检查](../../manifold_transfer/paper_statistics.py)，无需运行本目录的旧对照实验。
 
 | 模块 | 职责 |
 |---|---|

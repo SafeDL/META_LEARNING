@@ -1,14 +1,12 @@
 """Native physical bank assembly. Resume only against identical registered coordinates."""
 
 from concurrent.futures import ProcessPoolExecutor
-from time import perf_counter
-
-import numpy as np
+from functools import partial
 
 from experiments.parallel import prepare_processes
 from experiments.storage import read_json, sha256_file, write_json
 
-from .standard_benchmark_collect import drive, highway, start_worker
+from .standard_benchmark_collect import execute, start_worker
 from .symmetric_benchmark import (
     AUDIT,
     CANDIDATES,
@@ -22,33 +20,6 @@ from .symmetric_benchmark import (
     B,
     effective_registration,
 )
-
-
-def execute(job):
-    token, scene, level, profile, stage, i, row, bounds, single = job
-    mode = "single" if single else "native"
-    path = ROOT / mode / stage / scene / level / profile / f"{i:06d}.json.gz"
-    if not path.exists():
-        start = perf_counter()
-        empty = stage == "empty"
-        if scene in A:
-            record = highway(scene, profile, row, empty, bounds)
-        else:
-            record = drive(scene, profile, row, empty, single)
-        record.update(wall_s=perf_counter()-start, row=row, registration=token)
-        write_json(path, record)
-    record = read_json(path)
-    assert record["registration"] == token and record["row"] == row and record["ads"] == profile
-    assert 0 <= record["error"] < 1e-12 and record["wall_s"] > 0
-    if stage != "empty":
-        assert np.isfinite(record["rss"])
-    summary = {k: record[k] for k in ("collision", "background_contact", "offroad",
-                                      "wall_s", "seconds", "error", "rss")}
-    if stage == "evaluation":
-        from experiments.low_rate.confirmation_evaluation import quality
-        record["steps"] = len(record["trace"])-1
-        summary["quality"] = quality(record, "highway" if scene in A else "metadrive")
-    return dict(summary, sha256=sha256_file(path))
 
 
 def panel(pool, reg, audit, scene, stage, single=False, roster=None):
@@ -75,7 +46,8 @@ def panel(pool, reg, audit, scene, stage, single=False, roster=None):
                 tasks.append((audit["registration"], scene, level, name, stage, i,
                               row[:5] if single else row, plan["bounds"], single))
     records = {k: {} for k in levels}
-    for n, (spec, value) in enumerate(zip(tasks, pool.map(execute, tasks), strict=True), 1):
+    results = pool.map(partial(execute, root=ROOT), tasks)
+    for n, (spec, value) in enumerate(zip(tasks, results, strict=True), 1):
         level, name = spec[2:4]
         records[level].setdefault(name, []).append(value)
         if n % 300 == 0:

@@ -7,7 +7,7 @@ import numpy as np
 
 from experiments.low_rate.paired import holm
 from experiments.manifold_transfer.reports import report_path
-from experiments.storage import read_json, sha256_file, write_json
+from experiments.storage import freeze, read_json, sha256_file
 
 from .calibrate import FROZEN
 from .evaluate import RECENT, frozen
@@ -210,9 +210,7 @@ def validate(rows):
                     assert values[key] <= values["hits"]
 
 
-def main():
-    ev = read_json(OUT/"evaluation.json.gz")
-    rows = ev["rows"]
+def paired_statistics(rows):
     validate(rows)
     groups_by_name = groups(rows)
     stats, diagnostic = {}, {}
@@ -233,6 +231,18 @@ def main():
     raw = {g+"/"+a:stats[g][a]["aurc"]["p"] for g in ("A","B 合并")
            for a in ("strict","gp50")}
     adjusted = holm(raw)
+    return dict(groups=stats, diagnostic=diagnostic, raw=raw, holm={k:adjusted[k] for k in raw})
+
+
+def main():
+    from .expansion_report import source
+
+    ev = source("evaluation.json.gz")
+    rows = ev["rows"]
+    groups_by_name = groups(rows)
+    data = paired_statistics(rows)
+    stats, diagnostic = data["groups"], data["diagnostic"]
+    raw, adjusted = data["raw"], data["holm"]
     runs = [r["methods"]["manifold"] for r in rows]
     digest, _ = frozen()
     assert all(r["calibration"] == digest for r in rows)
@@ -288,8 +298,7 @@ def main():
         table(lines,data,RESOURCES)
         lines.append("### 共同时间窗")
         table(lines,data,TIME)
-    write_json(OUT/"paired.json.gz", dict(groups=stats, diagnostic=diagnostic, raw=raw,
-                                         holm={k:adjusted[k] for k in raw}))
+    freeze(OUT/"paired.json.gz", data)
     report_path("paired").write_text("\n".join(lines),encoding="utf-8")
 
 

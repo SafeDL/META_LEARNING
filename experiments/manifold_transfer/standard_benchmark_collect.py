@@ -1,6 +1,7 @@
 """Isolated native executions for the pre-registered blind admission panel."""
 
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from time import perf_counter
 
 import numpy as np
@@ -244,10 +245,12 @@ def roundabout(sim, row, roles):
                 rss=min(margins.values(), default=None), margins=margins, actions=actions,
                 seconds=len(actions)/10, trace=trace), pair.ego
 
-def execute(job):
+
+def execute(job, *, root):
+    """Read or collect a single native trial under the requesting panel's root."""
     token, scene, level, profile, stage, i, row, bounds, single = job
     mode = "single" if single else "native"
-    path = ROOT / mode / stage / scene / level / profile / f"{i:06d}.json.gz"
+    path = root / mode / stage / scene / level / profile / f"{i:06d}.json.gz"
     if not path.exists():
         start = perf_counter()
         empty = stage == "empty"
@@ -255,15 +258,21 @@ def execute(job):
             record = highway(scene, profile, row, empty, bounds)
         else:
             record = drive(scene, profile, row, empty, single)
-        record.update(wall_s=perf_counter()-start, row=row, registration=token)
+        record.update(wall_s=perf_counter() - start, row=row, registration=token)
         write_json(path, record)
     record = read_json(path)
     assert record["registration"] == token and record["row"] == row and record["ads"] == profile
     assert 0 <= record["error"] < 1e-12 and record["wall_s"] > 0
     if stage != "empty":
         assert np.isfinite(record["rss"])
-    return {k: record[k] for k in ("collision", "background_contact", "offroad",
-                                   "wall_s", "seconds", "error", "rss")} | {"sha256": sha256_file(path)}
+    fields = ("collision", "background_contact", "offroad", "wall_s", "seconds", "error", "rss")
+    summary = {key: record[key] for key in fields}
+    if stage == "evaluation":
+        from experiments.low_rate.confirmation_evaluation import quality
+
+        record["steps"] = len(record["trace"]) - 1
+        summary["quality"] = quality(record, "highway" if scene in A else "metadrive")
+    return dict(summary, sha256=sha256_file(path))
 
 
 def panel(pool, registration, token, scene, prior=None, single=False):
@@ -284,7 +293,8 @@ def panel(pool, registration, token, scene, prior=None, single=False):
                 tasks.append((token, scene, level, name, stage, i, row[:5] if single else row,
                               plan["bounds"], single))
     records = {}
-    for n, (spec, value) in enumerate(zip(tasks, pool.map(execute, tasks), strict=True), 1):
+    results = pool.map(partial(execute, root=ROOT), tasks)
+    for n, (spec, value) in enumerate(zip(tasks, results, strict=True), 1):
         level, name = spec[2:4]
         records.setdefault((level, name), []).append(value)
         if n % 100 == 0:

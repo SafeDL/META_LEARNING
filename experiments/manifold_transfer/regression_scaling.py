@@ -6,11 +6,8 @@ from time import perf_counter
 
 import numpy as np
 
-from experiments.low_rate.matrix import paid
 from experiments.parallel import initialize_worker
-from experiments.query import run_isolated
-from experiments.resume import paid_feedback_hash
-from experiments.storage import compact_feedback, read_json, sha256_file, write_json
+from experiments.storage import read_json, sha256_file
 from testing_methods.history_transfer.joint_likelihood import MarginScale
 from testing_methods.manifold_transfer import selection
 
@@ -18,9 +15,9 @@ from . import regression_recent as recent
 from .banks import archived
 from .evaluate import frozen
 from .folds import OUT
-from .ledger import SuiteLedger, costs
+from .ledger import costs
+from .receipts import run_fixed_suite, suite_ledger
 from .statistics import endpoints
-from .study_replay import verify
 
 CACHE = OUT / "paid/regression_scaling"
 ARMS = ("lazy_stride", "nystrom_laplace", "nystrom_rank_rss")
@@ -53,15 +50,10 @@ def run(task, arm, controlled=False):
 
     (seed,) = task["seeds"]
     cases, prefix = task["cases"], task["prefix"]
-    positions = {c.scenario_id: i for i, c in enumerate(cases)}
     channel = "strict" if arm == "nystrom_rank_rss" else "binary"
-
-    def reveal(case):
-        return paid(case, task["rows"][positions[case.scenario_id]], channel)
-
     root = CACHE / ("serial" if controlled else "parallel")
     path = root / task["scene"] / task["ads"] / task["version"] / (arm + ".json.gz")
-    ledger = SuiteLedger(cases, reveal, int(task["labels"].sum()))
+    ledger = suite_ledger(task, channel)
     digest, cfg = frozen()
     spec = dict(
         inputs=task["inputs"],
@@ -83,23 +75,8 @@ def run(task, arm, controlled=False):
     if arm != "manifold":
         selector = scaling.select
         public.update(arm=arm, scale=task["scale"])
-    if not path.exists():
-        result = run_isolated(selector, public, ledger, signal_evaluator_stop=True)
-        records = compact_feedback(ledger.records)
-        result["queries"] = compact_feedback(result["queries"])
-        write_json(
-            path,
-            dict(
-                specification=spec,
-                result=result,
-                query_ledger=records,
-                paid_feedback_hash=paid_feedback_hash(records),
-                new_physical_calls=0,
-            ),
-        )
-    data = read_json(path)
-    ledger.budget = len(data["query_ledger"])
-    result = verify(data, ledger, prefix, spec)
+    data = run_fixed_suite(path, ledger, spec, selector, public)
+    result = data["result"]
     values, err = endpoints(
         result["selected_indices"], task["labels"], None, task["previous"]
     )
@@ -237,11 +214,8 @@ def measure(task, serial=False):
             {a: recent.directory(task) / (a + ".json.gz") for a in recent.ARMS}
         )
         for a, path in paths.items():
-            if a != "joint":
-                results[a] = archived(
-                    path, task["cases"], task["labels"], task["prefix"], {}
-                )
-                row["receipts"][a] = sha256_file(path)
+            results[a] = archived(path, task["cases"], task["labels"], task["prefix"], {})
+            row["receipts"][a] = sha256_file(path)
     for arm in (*ARMS, "manifold") if serial else ARMS:
         data = run(task, arm, serial)
         row["receipts"][arm] = data["paid_feedback_hash"]

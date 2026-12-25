@@ -9,14 +9,14 @@ import numpy as np
 from experiments.low_rate.matrix import paid
 from experiments.parallel import initialize_worker
 from experiments.query import QueryLedger, run_isolated
-from experiments.resume import paid_feedback_hash
-from experiments.storage import compact_feedback, read_json, write_json
+from experiments.storage import read_json, write_json
 
 from . import study_inputs, study_replay
 from .banks import archived, controls, orders
 from .evaluate import RECENT, frozen
 from .folds import BANKS, OUT, SEEDS
 from .priors import load_priors
+from .receipts import replay_receipt
 from .robustness_reports import record
 from .study_audit import calculate
 
@@ -47,6 +47,8 @@ def tasks():
 
 
 def receipts(task, seed):
+    from . import highway_baselines
+
     folder = Path(task["scene"]) / task["ads"] / str(seed)
     if task.get("expanded"):
         for arm in task["refs"][seed]["methods"]:
@@ -55,9 +57,10 @@ def receipts(task, seed):
                     arm + ".json.gz"
                 ), False
         return
-    for arm, path, separate in controls(task, seed, "discovery"):
-        if arm != "joint":
-            yield arm, path, separate
+    yield from controls(task, seed, "discovery")
+    if task["library"] == "A":
+        for arm in highway_baselines.METHODS:
+            yield arm, highway_baselines.path_for(task, seed, arm, "discovery"), False
     for arm in (
         task["library"],
         *RECENT,
@@ -96,9 +99,9 @@ def select_batch(oracle, calls):
     )
 
 
-def replay(name, task, seed, jobs, *, read_only=False):
+def replay(name, task, seed, jobs, *, read_only=False, root=None):
     """jobs maps a method to selector, public inputs, feedback channel, perturbation and provenance."""
-    folder = OUT / "paid" / name / task["scene"] / task["ads"] / str(seed)
+    folder = (root or OUT / "paid") / name / task["scene"] / task["ads"] / str(seed)
     paths = {k: folder / (k + ".json.gz") for k in jobs}
     ids = {c.scenario_id: i for i, c in enumerate(task["cases"])}
     prefix, order = orders(task, seed)
@@ -134,18 +137,7 @@ def replay(name, task, seed, jobs, *, read_only=False):
             select_batch, dict(calls=[jobs[k][:2] for k in missing]), transport
         )
         for k, r in zip(missing, results["rows"], strict=True):
-            records = compact_feedback(ledgers[k].records)
-            r["queries"] = compact_feedback(r["queries"])
-            write_json(
-                paths[k],
-                dict(
-                    result=r,
-                    specification=specs[k],
-                    query_ledger=records,
-                    paid_feedback_hash=paid_feedback_hash(records),
-                    new_physical_calls=0,
-                ),
-            )
+            write_json(paths[k], replay_receipt(specs[k], r, ledgers[k]))
     rows = {}
     for k, path in paths.items():
         data = read_json(path)

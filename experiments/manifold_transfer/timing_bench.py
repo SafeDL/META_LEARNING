@@ -70,14 +70,9 @@ def trajectory(task, arm):
     return row, times, curve
 
 
-def write_report(rows, elapsed, idle):
+def statistics(rows):
     from statistics import mean
 
-    from experiments.storage import read_json, write_json
-
-    from .evaluate import frozen
-    from .folds import OUT
-    from .report import NAMES
     from .study_report import contrast
 
     arms = list(rows[0]["methods"])
@@ -95,12 +90,37 @@ def write_report(rows, elapsed, idle):
     for a in arms:
         for k in ("wall_s", "decision_s"):
             totals[a]["speedup_" + k] = totals[a][k] / totals["manifold"][k]
+    return totals, stats, peak
+
+
+def write_report(rows, elapsed, idle):
+    from experiments.storage import write_json
+
+    from .evaluate import frozen
+    from .folds import OUT
+    from .report import NAMES
+
+    totals, stats, peak = statistics(rows)
     path = OUT / "controlled_timing.json"
-    interrupted = read_json(path).get("interrupted", []) if path.exists() else []
+    if path.exists():
+        from .expansion_report import source
+
+        registered = source(path.name)
+        originals = {(r["scene"], r["ads"]): r for r in registered["rows"]}
+        assert len(rows) == len(originals) and {(r["scene"], r["ads"]) for r in rows} == originals.keys()
+        for row in rows:
+            original = originals[row["scene"], row["ads"]]
+            assert row["digest"] == original["digest"]
+            assert row["methods"].keys() == original["methods"].keys()
+            for arm, metrics in row["methods"].items():
+                expected = original["methods"][arm]
+                assert metrics["indices"] == expected["indices"] and metrics["curve"] == expected["curve"]
+        print("Repeated CPU timing (s), original clocks preserved", {a: v["wall_s"] for a, v in totals.items()})
+        return
     write_json(
         path,
         dict(
-            interrupted=interrupted,
+            interrupted=[],
             rows=rows,
             mean=totals,
             comparisons=stats,
@@ -131,9 +151,6 @@ def write_report(rows, elapsed, idle):
         "Huang-BO-RF、ATSLG 属于自动驾驶文献方法，HyperBO、RGPE-Mean 为通用方法移植，"
         "严格无历史与 GP50 为工程对照。GP50 使用历史标准化、双通道、原始特征和 50 步优化。",
     ]
-    for previous in interrupted:
-        lines += ["", f"单列中断批次，{previous['reason']}。命令耗时约 {previous['command_s']} 秒，"
-                  f"付费回放 {previous['paid']} 次，新增物理执行 0。未纳入受控均值。"]
     for row in [dict(scene="四项均值", ads="", methods=totals), *rows]:
         lines.extend(
             [

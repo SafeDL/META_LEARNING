@@ -8,7 +8,26 @@ import pytest
 from experiments.manifold_transfer import symmetric_benchmark as bench
 from experiments.manifold_transfer import symmetric_benchmark_admission as gate
 from experiments.manifold_transfer.standard_benchmark import margins_error
-from experiments.storage import read_json, sha256_file
+from experiments.storage import read_json, sha256_file, write_json
+
+
+def test_admission_panels_read_only_their_own_records(tmp_path):
+    from experiments.manifold_transfer.standard_benchmark_collect import execute
+
+    for stage, single, rss in (("empty", False, None), ("evaluation", True, 0.5)):
+        mode = "single" if single else "native"
+        for root, collision in (("standard", False), ("symmetric", True)):
+            path = tmp_path / root / mode / stage / "LVD/base/ads/000000.json.gz"
+            write_json(path, dict(registration=root, row=[1], ads="ads", collision=collision,
+                                  background_contact=False, offroad=False, seconds=1, wall_s=0.1,
+                                  trace=[{}], error=0, rss=rss))
+        for root, collision in (("standard", False), ("symmetric", True)):
+            job = (root, "LVD", "base", "ads", stage, 0, [1], None, single)
+            summary = execute(job, root=tmp_path / root)
+            assert summary["collision"] is collision
+            assert ("quality" in summary) == (stage == "evaluation")
+            with pytest.raises(AssertionError):
+                execute(("other", *job[1:]), root=tmp_path / root)
 
 
 @pytest.mark.parametrize("lib,h,t,total", [

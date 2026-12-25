@@ -285,6 +285,47 @@ def interval(s):
     return f"{s['estimate']:+.5g} [{lo:+.5g}, {hi:+.5g}]"
 
 
+def contrast_cells(values):
+    cells = [interval(values[k]) for k in ("aurc", "r100", "uu100", "cluster100", "nll20")]
+    s = values["aurc"]
+    return [*cells, "/".join(map(str, s["wtl"])), f"{s['worst']}（{s['worst_delta']:+.5g}）"]
+
+
+def family_tables(data, cohorts, mismatch):
+    identity = data["m1_identity"]
+    lines = ["## 族间动态门控对照", "",
+             "保留全部历史分支和两条目标分支的残差拟合与预测。各历史源在历史族内等权，"
+             "以各源碰撞概率的均值更新历史族权重。历史族、共享特征分支和原始特征分支的初始权重"
+             "与回注比例均为 1/2、1/4、1/4。每条轨迹的前 20 次查询相同。", "",
+             f"平台 B 学习层仅有一个历史源（M=1）。Ours 的逐步对照使用 {identity['original']} 条原始回执"
+             f"和 {identity['replay']} 条独立隔离重放回执，均核对封存逐步权重和任务指标。"
+             f"与 Ours 逐步比较时，"
+             f"{identity['exact_indices']}/{identity['trajectories']} 条轨迹的选例顺序完全相同，"
+             f"逐步量最大绝对差为 {identity['max_trajectory_diff']:.5g}，"
+             f"五项指标最大绝对差为 {identity['max_metric_diff']:.5g}。"
+             f"全部 {data['trajectories']} 条轨迹的 NumPy 复算最大绝对误差为 {data['max_error']:.5g}。", "",
+             "前两表按标题顺序相减，NLL@20 越低越好。各指标仅纳入有定义的配对任务。"
+             "自然驾驶全队列的 48 项任务均计入 NLL@20，其中 42 项有碰撞，可计算 AURC。"]
+    for key, heading in (("ours_minus_family", "Ours 减族间动态门控"),
+                         ("family_minus_frozen", "族间动态门控减固定初始门控")):
+        lines.extend(["", f"### {heading}", "",
+                      "|队列|AURC|R(100)|R_UU(100)|碰撞簇召回率@100|NLL@20|AURC 胜/平/负|最差任务及差值|",
+                      "|---|---|---|---|---|---|---|---|"])
+        for cohort, title in cohorts.items():
+            lines.append("|" + "|".join([title, *contrast_cells(data[key][cohort])]) + "|")
+    lines.extend(["", "### 范式错配下的负迁移", "",
+                  "各方法的 AURC 差均以严格无历史为参照。负迁移比例按 AURC 下降的任务数占比计算。", "",
+                  "|错配层|Ours 差|负迁移比例|族间动态门控差|负迁移比例|固定初始门控差|负迁移比例|",
+                  "|---|---|---|---|---|---|---|"])
+    for cohort, title in mismatch.items():
+        cells = [title]
+        for arm in ("manifold", "family_only_gate", "frozen_init_gate"):
+            s = data["vs_strict"][cohort][arm]
+            cells.extend([interval(s), f"{s['loss_rate']:.2%}（{s['wtl'][2]}/{s['tasks']}）"])
+        lines.append("|" + "|".join(cells) + "|")
+    return [*lines, ""]
+
+
 def markdown(data):
     labels = dict(zip(data["arms"], ("仅保留嵌入", "原始特征残差", "固定初始门控", "纯贝叶斯门控"), strict=True))
     mismatch = {"mismatch": "范式错配", "mismatch_a": "平台 A",
@@ -300,10 +341,7 @@ def markdown(data):
     for cohort, title in cohorts.items():
         for arm, label in labels.items():
             values = data["f1"][cohort][arm]
-            cells = [interval(values[k]) for k in ("aurc", "r100", "uu100", "cluster100", "nll20")]
-            s = values["aurc"]
-            cells.extend(["/".join(map(str, s["wtl"])), f"{s['worst']}（{s['worst_delta']:+.5g}）"])
-            lines.append("|" + "|".join([title, label, *cells]) + "|")
+            lines.append("|" + "|".join([title, label, *contrast_cells(values)]) + "|")
     lines.extend(["", "### RQ4 范式错配下的负迁移", "",
                   "AURC 差为各方法减严格无历史。负迁移比例按任务计，分子为 AURC 低于严格无历史的任务数。", "",
                   "|错配层|方法|AURC 差|负迁移比例|", "|---|---|---|---|"])
@@ -356,6 +394,8 @@ def markdown(data):
                   f"将终步从潜均值改为预测概率，{t['n']} 条轨迹中有 {t['different']} 条改变选点，"
                   f"{t['wins']} 条增加一次命中，{t['losses']} 条减少一次命中。"
                   f"AURC 差为 {interval(t['aurc'])}，终态命中差为 {interval(t['hits'])}。", ""])
+    if "family_only_gate" in data:
+        lines.extend(family_tables(data["family_only_gate"], cohorts, mismatch))
     return safe("\n".join(lines))
 
 

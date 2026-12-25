@@ -99,9 +99,14 @@ def graph_inputs(root,spec,history,train=False):
             model.train(history,destination,graph_fn=partial(confirmation_graph.graph,routes=routes),
                         graph_definition=definition)
     saved = read_json(directory/"registration.json")
-    if (cfg != {**saved, "script": cfg["script"]}
-            or not verify_sources({"experiments/low_rate/confirmation_models.py": saved["script"]})):
+    sources = {
+        "experiments/low_rate/confirmation_models.py": saved["script"],
+        "experiments/low_rate/confirmation_graph.py": saved["graph_definition"]["graph"],
+    }
+    recorded = dict(definition, graph=saved["graph_definition"]["graph"])
+    if not verify_sources(sources) or saved != dict(cfg, script=saved["script"], graph_definition=recorded):
         raise ValueError("Changed graph registration")
+    definition = recorded
     classifier,state = model.load(destination)
     if (state["history_fingerprints"]!=cfg["history"] or state["config"]!=cfg["config"]
             or state["graph_definition"]!=definition):

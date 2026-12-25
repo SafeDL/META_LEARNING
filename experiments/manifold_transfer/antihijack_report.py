@@ -8,7 +8,7 @@ import numpy as np
 
 from experiments.low_rate.paired import effect
 from experiments.manifold_transfer.reports import report_path
-from experiments.storage import read_json, write_json
+from experiments.storage import freeze, read_json
 
 from .folds import OUT
 from .route_screen import METRICS, table
@@ -213,6 +213,6 @@ def render(data):
 def publish(folds, plan, wall):
     data = aggregate(folds, plan, wall)
     markdown = render(data)
-    write_json(OUT / "antihijack.json.gz", data)
+    freeze(OUT / "antihijack.json.gz", data)
     report_path("antihijack").write_text(markdown, encoding="utf-8")
     print(data["resources"])

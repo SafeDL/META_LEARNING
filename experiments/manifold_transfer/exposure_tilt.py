@@ -12,8 +12,7 @@ from experiments.costs import measure_resources
 from experiments.initialization import initial_indices
 from experiments.parallel import initialize_worker
 from experiments.query import run_isolated
-from experiments.resume import paid_feedback_hash
-from experiments.storage import compact_feedback, read_json, sha256_file, write_json
+from experiments.storage import read_json, sha256_file, write_json
 from testing_methods.common.classification import torch_moments
 from testing_methods.manifold_transfer import selection
 
@@ -25,6 +24,7 @@ from .folds import OUT, SEEDS
 from .lazy_nystrom_scaling import NOTES
 from .ledger import audit, fixed_metrics
 from .paired_reports import ANCHOR, SLOTS, canonical
+from .receipts import replay_receipt
 from .robustness_reports import BASE, FIXED, matrix, paired, publish
 from .statistics import endpoints
 from .study_replay import Transport, batch, verify
@@ -140,10 +140,7 @@ def history_trial(fold, task, seed, w):
         pipe = Transport(task, task["budget"], [calls[b] for b in missing])
         runs = run_isolated(batch, dict(calls=[calls[b][:2] for b in missing]), pipe)
         for b, r, ledger in zip(missing, runs["rows"], pipe.ledgers, strict=True):
-            records = compact_feedback(ledger.records)
-            r["queries"] = compact_feedback(r["queries"])
-            write_json(paths[b], dict(specification=specs[b], result=r, query_ledger=records,
-                                       paid_feedback_hash=paid_feedback_hash(records), new_physical_calls=0))
+            write_json(paths[b], replay_receipt(specs[b], r, ledger))
     ads, scene = canonical(fold["held"] + "/" + fold["scene"]).split("/")
     row = dict(ads=ads, scene=scene, version=str(fold["direction"]), seed=seed, methods={},
                receipts={}, error=0., new_physical_calls=0, kernel=fold["kernel"])

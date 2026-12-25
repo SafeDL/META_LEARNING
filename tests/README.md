@@ -1,10 +1,10 @@
 # 自动化测试套件
 
-在仓库根目录的 `metadrive` 环境中，使用 `python -B -m pytest --collect-only -q` 检查全库用例集合，使用 `python -B -m pytest <路径>` 运行指定模块测试。[项目总览](../AGENTS.md) · [pytest 配置](../pyproject.toml)
+在仓库根目录激活 `metadrive` 环境。使用 `python -B -m pytest --collect-only -q` 检查用例集合，使用 `python -B -m pytest <路径>` 运行指定模块。[项目总览](../README.md) · [pytest 配置](../pyproject.toml)
 
 | 测试目录 | 覆盖范围 |
 |---|---|
-| [manifold_transfer/](manifold_transfer/) | 主方法流形先验/残差后验、双平台评估、MetaDrive 原生库与准入名单核验、最新外部基线、Lazy-Nyström 扩展、自然驾驶暴露、高维与稳健性、对称法规基准审计 |
+| [manifold_transfer/](manifold_transfer/) | 流形先验与残差后验、双平台准入、外部基线、惰性 Nyström、自然驾驶与稳健性实验。[重放测试](manifold_transfer/test_evidence_replay.py) 覆盖反馈隔离、回执复用和封存条件，[复算依赖测试](manifold_transfer/test_paper_dependencies.py) 核对对照来源与原始计时 |
 | [experiments/reporting/](experiments/reporting/) | 整块重采样配对区间、IEEE `300 dpi PNG` 导出与文本碰撞审计、[论文 13 图与双平台回放契约](experiments/reporting/test_manuscript_figures.py)与 GIF 时钟核验 |
 | [baselines/](baselines/) | Target-only / Pooled GP、RGPE、ScenarioFuzz、固定套件回归与驾驶质量测试 |
 | [history_transfer/](history_transfer/) | 历史联合似然对照、局部可信度与留出校准校验 |

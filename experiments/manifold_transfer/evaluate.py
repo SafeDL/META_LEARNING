@@ -1,4 +1,4 @@
-"""Run only the registered main comparisons after historical calibration is frozen."""
+"""Repeat the registered discovery and regression comparisons without rewriting the frozen studies."""
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 from time import perf_counter
@@ -12,11 +12,11 @@ from experiments.parallel import initialize_worker
 from experiments.query import QueryLedger, run_isolated
 from experiments.resume import paid_feedback_hash
 from experiments.source_registration import source_contract_matches
-from experiments.storage import compact_feedback, freeze, read_json, sha256_file, write_json
+from experiments.storage import compact_feedback, read_json, sha256_file, write_json
 from testing_methods.baselines import joint_selection
 from testing_methods.manifold_transfer.selection import Settings
 
-from .banks import archived, controls, highway, metadrive, orders, regression
+from .banks import archived, controls, orders, regression
 from .calibrate import FROZEN, cluster_recall, clusters
 from .folds import OUT, WORKERS
 from .ledger import costs, diagnostics, fixed_metrics, replay, windows
@@ -107,6 +107,8 @@ def oracle_aurc(total, budget, t0):
 
 
 def evaluate(task, seed, digest, cfg):
+    from . import highway_baselines
+
     reg = task["library"] == "regression"
     labels = task["labels"]
     cases = task["cases"]
@@ -121,6 +123,9 @@ def evaluate(task, seed, digest, cfg):
     trials = {}
     for key,path,separate in controls(task, seed, "discovery"):
         trials[key] = archived(path, cases, labels, prefix, files, separate=separate)
+    if task["library"] == "A":
+        for arm in highway_baselines.METHODS:
+            trials[arm] = highway_baselines.replay(task, seed, arm, "discovery")
     result, error = replay(directory/"result.json.gz", cases, task["rows"], public, identity, reg)
     trials["manifold"] = result
     if order is not None:
@@ -142,8 +147,7 @@ def evaluate(task, seed, digest, cfg):
         resources, times[key] = costs(r, task["durations"])
         methods[key] = {**values, **resources}
         curves[key] = np.cumsum(labels[idx])
-    # The internal audit receipt must not determine the common window.
-    windows(methods, {k:v for k,v in times.items() if k != "joint"}, curves)
+    windows(methods, times, curves)
     if order is not None:
         for key in ("manifold", *RECENT, *(["strict"] if task["library"] == "A" else [])):
             methods[key].update(fixed_metrics(trials[key], order, labels, initial=prefix))
@@ -151,6 +155,10 @@ def evaluate(task, seed, digest, cfg):
             prior = archived(path, cases, labels, prefix, files, separate=separate)
             assert prior["selected_indices"] == order[:len(prior["selected_indices"])]
             methods[key].update(fixed_metrics(prior, order, labels, initial=prefix))
+        if task["library"] == "A":
+            for arm in highway_baselines.METHODS:
+                prior = highway_baselines.replay(task, seed, arm, "prediction")
+                methods[arm].update(fixed_metrics(prior, order, labels, initial=prefix))
     diag = diagnostics(result, prefix)
     diag["hits"] = curves["manifold"].tolist()
     if task["ads"] == "target_beam" and task["scene"] == "cut_out_rear_gap":
@@ -160,30 +168,54 @@ def evaluate(task, seed, digest, cfg):
 
 
 def tasks():
+    from . import study_inputs
+
     yield from sorted(regression(), key=lambda t: -t["estimate"])
-    from .priors import load_priors
-    for cohort in (highway, metadrive):
-        scene = None
-        for task in cohort():
-            if scene != task["scene"]:
-                scene = task["scene"]
-                priors = load_priors(scene)
-            yield dict(task, priors=priors)
-    yield from highway(reactive=True)
+    yield from study_inputs.tasks("benchmark")
 
 
 def verify(files, banks):
+    registered = read_json(OUT / "inputs.json.gz")
+    assert registered["calibration"] == frozen()[0]
     for path, digest in files.items():
-        assert sha256_file(Path(path)) == digest, path
+        assert sha256_file(Path(path)) == digest == registered["files"][path], path
+
     def check_bank(pair):
         path, digest = pair
-        assert ExecutionBank(path).snapshot_fingerprint == digest, path
+        assert ExecutionBank(path).snapshot_fingerprint == digest == registered["banks"][path], path
 
     with ThreadPoolExecutor(WORKERS) as pool:
         list(pool.map(check_bank, banks.items()))
 
 
+def check_replay(rows, original):
+    """Compare task outcomes only. New execution clocks cannot reproduce the original time windows."""
+    from .report import METRICS, PREDICTION
+
+    def key(row):
+        return tuple(row[k] for k in ("library", "scene", "ads", "version", "seed"))
+
+    refs = {key(r): r for r in original if r["library"] in ("A", "B", "regression")}
+    assert len(rows) == len(refs) and {key(r) for r in rows} == refs.keys()
+    for row in rows:
+        ref = refs[key(row)]
+        assert all(row[k] == ref[k] for k in ("digest", "calibration", "initial", "budget"))
+        for field in ("cohort", "slot", "changed", "clusters", "saturated", "support"):
+            assert row.get(field) == ref.get(field), (key(row), field)
+        assert set(row["methods"]) == ref["methods"].keys() - {"joint"}
+        for arm, actual in row["methods"].items():
+            expected = ref["methods"][arm]
+            for field in (*METRICS, *PREDICTION, "total", "new", "outside", "aurc_max"):
+                assert (field in actual) == (field in expected), (key(row), arm, field)
+                if actual.get(field) != expected.get(field):
+                    assert actual[field] is not None and expected[field] is not None, (key(row), arm, field)
+                    np.testing.assert_allclose(actual[field], expected[field], atol=1e-12, rtol=0,
+                                               err_msg=str((key(row), arm, field)))
+
+
 def main():
+    from .expansion_report import source
+
     initialize_worker()
     digest, cfg = frozen()
     start = perf_counter()
@@ -209,14 +241,12 @@ def main():
     rows.sort(key=lambda r: (r["library"], r["scene"], r["ads"], r["version"], r["seed"]))
     for row in rows:
         files.update(row.pop("files"))
-    assert len(rows) == 378
-    assert len({(r["library"], r["scene"], r["ads"], r["version"], r["seed"]) for r in rows}) == 378
+    assert len(rows) == 358
     assert max(r["error"] for r in rows) < 1e-12
     verify(files, banks)
     assert frozen()[0] == digest
-    freeze(OUT/"inputs.json.gz", dict(files=files, banks=banks, calibration=digest))
-    write_json(OUT/"evaluation.json.gz", dict(rows=rows, wall_s=perf_counter()-start, workers=WORKERS,
-                                             native_calls=0, max_error=max(r["error"] for r in rows)))
+    check_replay(rows, source("evaluation.json.gz")["rows"])
+    print("Verified", len(rows), "paired runs, new native calls 0, replay seconds", perf_counter() - start)
 
 
 if __name__ == "__main__":

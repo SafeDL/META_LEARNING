@@ -168,7 +168,14 @@ def publish(name, title, lines, rows, groups, **details):
     raw = json.dumps(data, allow_nan=False, ensure_ascii=False)
     for token in FORBIDDEN:
         assert token not in md and token not in raw, token
-    write_json(OUT / (name + ".json.gz"), data)
+    path = OUT / (name + ".json.gz")
+    if name == "naturalistic_exposure" and path.exists():
+        # These receipts also independently identify the original discovery runs.
+        original = read_json(path)
+        assert original["calibration"] == ANCHOR and original["groups"] == groups
+        print(name, "paired outcomes verified. Original receipt references preserved.")
+        return
+    write_json(path, data)
     report_path(name).write_text(md, encoding="utf8")
     assert read_json(OUT / (name + ".json.gz")) == data
     print(name, len(rows), peak, flush=True)

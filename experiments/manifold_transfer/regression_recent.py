@@ -8,21 +8,18 @@ import numpy as np
 import torch
 
 from experiments.costs import measure_resources
-from experiments.low_rate.matrix import paid
 from experiments.parallel import initialize_worker
-from experiments.query import run_isolated
-from experiments.resume import paid_feedback_hash
 from experiments.rss import measurement_contract, trajectory_margin
-from experiments.storage import compact_feedback, read_json, sha256_file, write_json
+from experiments.storage import read_json, sha256_file, write_json
 from testing_methods.baselines import recent
 from testing_methods.common.response import archive_fingerprints
 
 from .banks import archived, regression
 from .evaluate import frozen
 from .folds import OUT, WORKERS
-from .ledger import SuiteLedger, costs, windows
+from .ledger import costs, windows
+from .receipts import run_fixed_suite, suite_ledger
 from .statistics import endpoints
-from .study_replay import verify
 
 CACHE = OUT / "paid/regression_recent"
 ARMS = ("hyperbo", "huang_bo_rf")
@@ -200,34 +197,11 @@ def run(task, method):
         prior=task["offline"]["sha256"] if method == "hyperbo" else None,
         recent=sha256_file(Path(recent.__file__)),
     )
-    positions = {c.scenario_id: i for i, c in enumerate(cases)}
-
-    def reveal(c):
-        return paid(c, task["rows"][positions[c.scenario_id]], "strict")
-
-    ledger = SuiteLedger(cases, reveal, int(task["labels"].sum()))
-    if not path.exists():
-        public = dict(x=task["x"], initial=prefix, budget=len(cases), seed=seed, method=method)
-        if method == "hyperbo":
-            public["prior"] = torch.load(
-                folder / "hyperbo.pt", weights_only=True, map_location="cpu"
-            )
-        result = run_isolated(select, public, ledger, signal_evaluator_stop=True)
-        records = compact_feedback(ledger.records)
-        result["queries"] = compact_feedback(result["queries"])
-        write_json(
-            path,
-            dict(
-                specification=spec,
-                result=result,
-                query_ledger=records,
-                paid_feedback_hash=paid_feedback_hash(records),
-                new_physical_calls=0,
-            ),
-        )
-    data = read_json(path)
-    ledger.budget = len(data["query_ledger"])
-    result = verify(data, ledger, prefix, spec)
+    ledger = suite_ledger(task, "strict")
+    public = dict(x=task["x"], initial=prefix, budget=len(cases), seed=seed, method=method)
+    if method == "hyperbo" and not path.exists():
+        public["prior"] = torch.load(folder / "hyperbo.pt", weights_only=True, map_location="cpu")
+    result = run_fixed_suite(path, ledger, spec, select, public)["result"]
     assert all(np.isfinite(q["score"]) for q in result["queries"][len(prefix) :])
     return result
 
@@ -240,8 +214,7 @@ def measure(task, results, digest):
     files, methods, times, curves = {}, {}, {}, {}
     paths = dict(task["receipts"], manifold=folder / "result.json.gz")
     for arm, path in paths.items():
-        if arm != "joint":
-            results[arm] = archived(path, task["cases"], labels, prefix, files)
+        results[arm] = archived(path, task["cases"], labels, prefix, files)
     errors = [task["error"]]
     for arm, result in results.items():
         idx = result["selected_indices"]

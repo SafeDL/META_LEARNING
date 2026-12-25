@@ -6,6 +6,7 @@ import numpy as np
 import psutil
 
 from experiments.parallel import initialize_worker
+from experiments.source_registration import verify_sources
 from experiments.storage import freeze, read_json, sha256_file
 from testing_methods.common.response import archive_fingerprints
 from .ramp_models import DEST, MODELS, archives, checked_split, public, ROLES
@@ -21,7 +22,7 @@ def graph_model():
     definition = spec["graph_definition"]
     if (sha256_file(FUZZ/"risk.pt")!=read_json(FUZZ/"receipt.json")["model"]
             or sha256_file(FUZZ/"routes.json.gz")!=definition["routes"]
-            or sha256_file(Path(__file__).with_name("ramp_graph.py"))!=definition["graph"]
+            or not verify_sources({"experiments/low_rate/ramp_graph.py": definition["graph"]})
             or sha256_file(Path(model.__file__))!=spec["model"]):
         raise ValueError("Graph contract drift")
     classifier,ckpt = model.load(FUZZ/"risk.pt")

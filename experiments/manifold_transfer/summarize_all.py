@@ -6,20 +6,22 @@ from statistics import mean
 import numpy as np
 
 from experiments.manifold_transfer.reports import report_path
-from experiments.storage import read_json, sha256_file, write_json
+from experiments.storage import freeze, read_json, sha256_file
 
 from . import expansion_report as tables
 from . import platform_b_expand as physical
 from . import report, study_report
-from .banks import controls
 from .evaluate import frozen
-from .folds import BANKS, OUT
-from .ledger import costs
+from .folds import OUT
 from .study_replay import ABLATIONS, COLD
 
 WINDOWS = tables.WINDOWS
 RISK = ("strict", "gp50")
 NAMES = tables.NAMES
+SOURCES = {
+    **tables.SOURCES,
+    "platform_b_expansion.json.gz": "7865f04f87b37753fe94055d43fcbe411c13694566b9aa7a2752cadf7298bae3",
+}
 
 
 def clean_tables(data):
@@ -33,23 +35,29 @@ def load():
     assert frozen()[0] == physical.FROZEN
     studies = {k.split(".")[0]:tables.source(k) for k in tables.SOURCES}
     path = OUT/"platform_b_expansion.json.gz"
+    assert sha256_file(path) == SOURCES[path.name]
     ext = read_json(path)
     assert ext["calibration"] == physical.FROZEN and ext["sources"] == tables.SOURCES
     assert ext["new_physical_calls"] == 0 and 0 <= ext["max_error"] < 1e-12
     assert ext["admission_sha256"] == sha256_file(physical.OUT/"admission_audit.json")
     assert len(ext["receipts"]) == len(ext["native"])*5*27
-    for filename, digest in ext["receipts"].items():
-        assert sha256_file(physical.OUT/filename) == digest
     assert [len(studies[k]["rows"]) for k in ("evaluation", "ablations", "cold_start", "mismatch",
                                              "controlled_timing")] == [378, 358, 340, 340, 4]
+    # Recalculate paired effects from per-seed metrics before normalizing internal labels.
+    paired = report.paired_statistics(studies["evaluation"]["rows"])
+    assert paired == studies["paired"]
+    studies["paired"] = paired
+    for k in ("cold_start", "mismatch", "ablations"):
+        groups = study_report.summarize(k, studies[k]["rows"])
+        assert groups == studies[k]["groups"], k
+        studies[k]["groups"] = groups
     for k in ("evaluation", "cold_start", "mismatch", "ablations"):
         studies[k]["rows"] = list(tables.paper(studies[k]["rows"]))
     for k in ("discovery", "cold_start", "mismatch"):
         ext["rows"][k] = list(tables.paper(ext["rows"][k]))
-    original = studies["evaluation"]["rows"]
-    groups = tables.cohorts(original, ext["rows"]["discovery"])
-    assert tables.sign_tests(groups, studies["paired"]) == ext["tests"]
-    assert len(groups["B8"]) == 130
+    for key, value in tables.statistics(studies, ext["rows"]).items():
+        assert value == ext[key], key
+        ext[key] = value
     return studies, ext
 
 
@@ -95,11 +103,13 @@ def paired_layers(studies, ext):
 
 
 def timing(study):
+    from .ledger import windows
+    from .timing_bench import statistics
+
     assert (study["workers"], study["threads"], study["device"]) == (1, 1, "cpu")
     assert all(m["new_physical_calls"] == 0 for r in study["rows"] for m in r["methods"].values())
     assert all(set(r["methods"]) == {*COLD, "gp50"} for r in study["rows"])
     # Reconstruct all five common windows from the serial per-query clocks.
-    from .ledger import windows
     for row in study["rows"]:
         methods = {k:{} for k in row["methods"]}
         ts = {k:np.asarray(m["times"]) for k,m in row["methods"].items()}
@@ -107,6 +117,7 @@ def timing(study):
         windows(methods, ts, curves)
         for k, expected in methods.items():
             assert all(row["methods"][k][n] == v for n,v in expected.items())
+    assert statistics(study["rows"]) == (study["mean"], study["comparisons"], study["max_error"])
     return {k:v for k,v in study.items() if k != "rows"}
 
 
@@ -145,35 +156,13 @@ def resource_stats(rows):
     return data
 
 
-def archived_predictions(original):
-    manifest = read_json(OUT/"inputs.json.gz")
-    assert manifest["calibration"] == physical.FROZEN
-    durations = {}
-    for r in original:
-        if r["library"] not in ("A", "B"):
-            continue
-        task = dict(r)
-        if r["library"] == "B":
-            task["root"] = next(b for b in BANKS if b.name == r["scene"])
-            path = task["root"]/"target/trials.json.gz"
-        else:
-            path = OUT/"measurements"/(r["digest"]+".json.gz")
-        if path not in durations:
-            assert sha256_file(path) == manifest["files"][str(path)]
-            records = read_json(path)
-            if r["library"] == "A":
-                records = {r["ads"]:records}
-            durations[path] = {a:np.asarray([m["seconds"] for m in rows]) for a,rows in records.items()}
-        seconds = durations[path][r["ads"]]
-        for name, path, _ in controls(task, r["seed"], "prediction"):
-            if name == "joint":
-                continue
-            assert sha256_file(path) == manifest["files"][str(path)]
-            result = read_json(path)["result"]
-            idx = result["selected_indices"]
-            assert idx[:20] == r["initial"]
-            metrics, _ = costs(result, seconds)
-            yield r["library"], tables.REMAP.get(name, name), dict(metrics, paid=len(idx))
+def fixed_costs():
+    """Original fixed-order timing measurements. Independent receipt checks live in receipt_audit."""
+    path = OUT / "fixed_prediction_costs.json"
+    assert sha256_file(path) == "d26773a1127ff527dc094742fead5e139237a3969d81f4d8721a3d4f17628760"
+    data = read_json(path)
+    assert data["calibration"] == physical.FROZEN and data["sources"] == SOURCES
+    return data["stages"]
 
 
 def offline_resources(study):
@@ -207,8 +196,9 @@ def resources(studies, ext):
     for r in original:
         for name, metric in r["methods"].items():
             groups["原主评估 "+r["library"]][name].append(metric)
-    for lib, name, metrics in archived_predictions(original):
-        groups["原固定预测 "+lib][name].append(metrics)
+    tables_by_stage = {stage: resource_stats(rows) for stage, rows in groups.items()}
+    tables_by_stage.update(fixed_costs())
+    groups.clear()
     for key in ("ablations", "cold_start", "mismatch"):
         for r in studies[key]["rows"]:
             for name in r["paid_feedback_hash"]:
@@ -240,7 +230,7 @@ def resources(studies, ext):
               simulation_s=sum(r["simulation_s"] for r in rows), bytes=sum(r["bytes"] for r in rows),
               peak_worker_bytes=max(r["peak_worker_bytes"] for r in rows),
               max_error=max(r["max_error"] for r in rows)) for k,rows in parts.items()}
-    tables_by_stage = {k:resource_stats(v) for k,v in groups.items()}
+    tables_by_stage.update({stage: resource_stats(rows) for stage, rows in groups.items()})
     assert sum(r["runs"] for k,v in tables_by_stage.items() if k.startswith("扩充 ")
                for r in v.values()) == len(ext["receipts"])
     return dict(native=native, stages=tables_by_stage, batches=batches, offline=offline_resources(studies["mismatch"]),
@@ -453,22 +443,30 @@ def markdown(data):
     return text
 
 
-def main():
-    physical.runtime()
+def build():
     studies, ext = load()
     data = paired_layers(studies, ext)
     data.update(calibration=physical.FROZEN,
-                sources=dict(tables.SOURCES, **{"platform_b_expansion.json.gz":sha256_file(OUT/"platform_b_expansion.json.gz")}),
+                sources=SOURCES,
                 tests=ext["tests"], mechanisms=mechanisms(studies["mechanism_diagnostics"]),
                 controlled=timing(studies["controlled_timing"]), resources=resources(studies, ext),
                 max_error=max(ext["max_error"], *(v.get("max_error",0) for v in studies.values())),
                 new_physical_calls=0)
     clean_tables(data)
+    return data
+
+
+def main():
+    data = build()
     text = markdown(data)
     assert frozen()[0] == physical.FROZEN
-    write_json(OUT/"benchmark_summary.json", data)
-    report_path("benchmark_summary").write_text(text, encoding="utf-8")
-    print("Verified", data["max_error"], len(text), flush=True)
+    freeze(OUT/"benchmark_summary.json", data)
+    path = report_path("benchmark_summary")
+    if path.exists():
+        assert path.read_text(encoding="utf-8") == text, path
+    else:
+        path.write_text(text, encoding="utf-8")
+    print("Recomputed paired statistics. Fixed prediction costs use the original aggregate.", flush=True)
 
 
 if __name__ == "__main__":

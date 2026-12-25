@@ -8,7 +8,7 @@ from scipy.stats import rankdata
 
 from experiments.manifold_transfer.reports import report_path
 from experiments.parallel import initialize_worker
-from experiments.storage import read_json, write_json
+from experiments.storage import freeze, read_json
 
 from .calibrate import ARMS, HISTORY, OUT, SEEDS
 from .statistics import LOWER
@@ -199,7 +199,7 @@ def main():
                  f"逐笔账本和指标复算最大绝对误差 {error:.3g}。单条墙钟含揭示等待，进程并发时间不累加。")
     groups, ranks = summaries(folds)
     data = dict(folds=folds, groups=groups, ranks=ranks, resources=resources, protocol=saved["protocol"])
-    write_json(OUT/"contest.json.gz", data)
+    freeze(OUT/"contest.json.gz", data)
     render(data)
     with (OUT/"contest_pairs.csv").open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.writer(stream)

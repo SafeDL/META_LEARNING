@@ -16,16 +16,17 @@ from experiments.manifold_transfer.reports import report_path
 from experiments.parallel import initialize_worker
 from experiments.query import run_isolated
 from experiments.resume import paid_feedback_hash
-from experiments.storage import compact_feedback, read_json, sha256_file, write_json
+from experiments.storage import read_json, sha256_file, write_json
 from testing_methods.common.classification import torch_moments
 from testing_methods.manifold_transfer import scaling, selection
 
 from . import upgrade_contest as history
 from .evaluate import frozen
 from .folds import OUT, SEEDS
-from .ledger import SuiteLedger, audit, fixed_metrics
+from .ledger import audit, fixed_metrics
 from .lock import CONFIG
 from .paired_reports import ANCHOR, canonical
+from .receipts import replay_receipt, run_fixed_suite, suite_ledger
 from .statistics import endpoints
 from .study_replay import Transport, batch, verify
 
@@ -121,13 +122,6 @@ def check(result, records, ledger, args):
     return audit(dict(result, queries=corrected), records, ledger.candidates, ledger.execute, args)
 
 
-def receipt(spec, result, ledger):
-    records = compact_feedback(ledger.records)
-    result["queries"] = compact_feedback(result["queries"])
-    return dict(specification=spec, result=result, query_ledger=records,
-                paid_feedback_hash=paid_feedback_hash(records), new_physical_calls=0)
-
-
 def trial(fold, task):
     path = CACHE / "proxy" / fold["id"] / "replay.json.gz"
     calls, specs = [], []
@@ -141,7 +135,8 @@ def trial(fold, task):
     transport = Transport(task, task["budget"], calls)
     if not path.exists():
         result = run_isolated(batch, dict(calls=[c[:2] for c in calls]), transport)
-        write_json(path, [receipt(*item) for item in zip(specs, result["rows"], transport.ledgers, strict=True)])
+        items = zip(specs, result["rows"], transport.ledgers, strict=True)
+        write_json(path, [replay_receipt(*item) for item in items])
     rows = []
     for spec, data, ledger, (_, args, _) in zip(specs, read_json(path), transport.ledgers, calls, strict=True):
         initial, seed = spec["initial"], spec["seed"]
@@ -300,25 +295,17 @@ def drive():
 
 
 def revision(task, seed, gamma):
-    from experiments.low_rate.matrix import paid
-
     cases = task["cases"]
-    ids = {c.scenario_id: i for i, c in enumerate(cases)}
     initial = task.get("initial", initial_indices(len(cases), 20, seed))
     args = dict(x=task["x"], base=task["base"], sources=task["sources"], initial=initial,
                 budget=len(cases), cfg=CONFIG, gamma=gamma, proxy=False)
-    ledger = SuiteLedger(cases, lambda c: paid(c, task["rows"][ids[c.scenario_id]], "binary"),
-                         int(task["labels"].sum()))
+    ledger = suite_ledger(task, "binary")
     folder = Path(task["scene"]) / task["ads"] / task["version"]
     path = CACHE / task["platform"] / folder / str(seed) / "result.json.gz"
     spec = dict(digest=task["digest"], seed=seed, initial=initial, gamma=gamma, calibration=ANCHOR,
                 kernel=task["kernel"], sources=task["sources"]["names"])
-    if not path.exists():
-        r = run_isolated(select, args, ledger, signal_evaluator_stop=True)
-        write_json(path, receipt(spec, r, ledger))
-    data = read_json(path)
-    ledger.budget = len(data["query_ledger"])
-    result = verify(data, ledger, initial, spec)
+    data = run_fixed_suite(path, ledger, spec, select, args)
+    result = data["result"]
     err = check(result, data["query_ledger"], ledger, args)
     print("verified", folder, seed, ledger.budget, err, flush=True)
     return task, seed, initial, path, err

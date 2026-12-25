@@ -260,7 +260,7 @@ def test_sealed_report(release):
     assert release["arms"] == list(run.ARMS)
     assert set(release["f1"]) == {"all", "positive", "sparse", "low", "mismatch", "mismatch_a",
                                   "mismatch_b_learning", "mismatch_b_planning"}
-    assert md.count("|平台 B 非学习|") == md.count("|平台 B 学习|") == 9
+    assert md.count("|平台 B 非学习|") == md.count("|平台 B 学习|") == 12
     assert md.count("|all（9 组）|") == 5
     assert set(release["f3a"]) == set(run.FIXED + run.REUSED)
     for method, steps in release["f3a"].items():

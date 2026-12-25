@@ -29,7 +29,7 @@ from experiments.low_rate import selection as controls
 from experiments.parallel import initialize_worker
 from experiments.query import run_isolated
 from experiments.resume import paid_feedback_hash
-from experiments.storage import compact_feedback, read_json, sha256_file, write_json
+from experiments.storage import read_json, sha256_file, write_json
 from testing_methods.baselines.response_baselines import standardized_gp
 from testing_methods.baselines.scenario_fuzz import model as graph
 from testing_methods.history_transfer.joint_likelihood import MarginScale
@@ -43,6 +43,7 @@ from .calibrate import cluster_recall, clusters
 from .evaluate import frozen, oracle_aurc
 from .expansion_replay import Ledgers
 from .folds import SEEDS
+from .receipts import replay_receipt
 from .statistics import endpoints
 
 ANCHOR = "05755dd67dbec6cf14c5da093aed877fb79da63dc682ed6b4da9f2f27057001a"
@@ -239,10 +240,7 @@ def launch(task, seed, group):
     result = run_isolated(isolated, dict(calls=calls), transport)
     saved = []
     for (_, spec, call), row, account in zip(jobs.values(), result["rows"], transport.ledgers, strict=True):
-        records = compact_feedback(account.records)
-        row["queries"] = compact_feedback(row["queries"])
-        data = dict(specification=spec, result=row, query_ledger=records,
-                    paid_feedback_hash=paid_feedback_hash(records), new_physical_calls=0)
+        data = replay_receipt(spec, row, account)
         data["error"] = verify(data, account, spec, call[1])
         saved.append(data)
     write_json(path, dict(started=start, ended=time(), ledgers=saved))
@@ -477,6 +475,7 @@ def exposure(scores):
 def wide_domain(test):
     """The T-junction has no corresponding naturalistic topology. Match the other 21 cells."""
     from experiments.low_rate.ramp_models import checked_split
+
     from .expansion_report import source
     from .folds import BANKS
     from .paired_reports import receipt

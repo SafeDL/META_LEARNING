@@ -28,7 +28,9 @@ from .priors import load_priors
 
 def references():
     digest, _ = frozen()
-    ev = read_json(OUT / "evaluation.json.gz")
+    from .expansion_report import source
+
+    ev = source("evaluation.json.gz")
     refs = {}
     for row in ev["rows"]:
         assert row["calibration"] == digest
@@ -44,6 +46,7 @@ def original(scene, history, cases, collision=False):
         path = Path("results/lifelong_transfer/joint_likelihood/models") / scene / kind / "target_kernel.pt"
         base, meta = load(path)
         assert meta["history_fingerprints"] == archive_fingerprints(history)
+        assert meta["scenario"] == scene and meta["lambda_r"] == (0.0 if collision else 0.1)
         scale = None if collision else MarginScale(**meta["margin_scale"])
         assert collision == (meta["margin_scale"] is None)
         sources = build_sources(base, history, cases, scale)
@@ -138,6 +141,14 @@ def tasks(study, *, only=None):
                         models[key].update(
                             priors=load_priors(scene), fitted_history=rgpe.fit_history(history)
                         )
+                        if a and study == "benchmark":
+                            models[key]["pooled"] = (
+                                np.concatenate([archive.x for archive in history]),
+                                np.concatenate([archive.collision for archive in history]),
+                                models[key]["scale"].transform(
+                                    np.concatenate([archive.continuous_margin for archive in history])
+                                ),
+                            )
             model = models[key]
             # Support and clusters are evaluator-only and fixed across full/reduced models.
             task = discovery(
@@ -155,4 +166,9 @@ def tasks(study, *, only=None):
             groups = clusters(task["x"], task["labels"], task["support"]["radius"])
             assert task["support"] == ref["support"] and len(groups) == ref["clusters"]
             assert task["labels"].sum() == ref["methods"]["manifold"]["total"]
+            if study == "benchmark":
+                if a:
+                    task["bank_path"] = str(bank.root)
+                else:
+                    task.update(root=root, slot=ref["slot"], cohort=ref["cohort"])
             yield dict(task, **{k: v for k, v in model.items() if k not in task}, groups=groups, refs=records)

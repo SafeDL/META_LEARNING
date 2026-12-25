@@ -3,25 +3,25 @@
 from __future__ import annotations
 
 from experiments.plotting.manuscript import AUDITS_DIR, FIGURES_DIR
-from experiments.plotting.manuscript.framework import draw_framework_overview
-from experiments.plotting.manuscript.highway_replays import draw_highway_collision_scenes
-from experiments.plotting.manuscript.naturalistic_overview import (
-    draw_naturalistic_datasets_and_results,
-)
-from experiments.plotting.manuscript.rich_profiles import (
-    draw_distribution_and_radar_profiles,
+from experiments.plotting.manuscript.ablations_mismatch import (
+    draw_ablations_and_contest,
+    draw_dilution_and_mismatch,
 )
 from experiments.plotting.manuscript.discovery_regression import (
     draw_cross_platform_regression,
     draw_discovery_and_efficiency,
 )
-from experiments.plotting.manuscript.ablations_mismatch import (
-    draw_ablations_and_contest,
-    draw_dilution_and_mismatch,
+from experiments.plotting.manuscript.framework import draw_framework_overview
+from experiments.plotting.manuscript.highway_replays import draw_highway_collision_scenes
+from experiments.plotting.manuscript.naturalistic_overview import (
+    draw_naturalistic_datasets_and_results,
 )
 from experiments.plotting.manuscript.naturalistic_robustness import (
     draw_naturalistic_exposure,
     draw_robustness_and_highdim,
+)
+from experiments.plotting.manuscript.rich_profiles import (
+    draw_distribution_and_radar_profiles,
 )
 from experiments.plotting.manuscript.transfer_surfaces import (
     draw_parameter_space_transfer_grid,

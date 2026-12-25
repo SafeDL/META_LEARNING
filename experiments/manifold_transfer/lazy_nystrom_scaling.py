@@ -4,11 +4,8 @@ from pathlib import Path
 
 import numpy as np
 
-from experiments.low_rate.matrix import paid
 from experiments.parallel import initialize_worker
-from experiments.query import run_isolated
-from experiments.resume import paid_feedback_hash
-from experiments.storage import compact_feedback, read_json, sha256_file, write_json
+from experiments.storage import read_json, sha256_file
 from testing_methods.manifold_transfer import scaling, selection
 
 from . import regression_recent as recent
@@ -16,10 +13,10 @@ from . import regression_scaling as prior
 from .banks import archived
 from .evaluate import frozen
 from .folds import OUT
-from .ledger import SuiteLedger, costs
+from .ledger import costs
+from .receipts import run_fixed_suite, suite_ledger
 from .robustness_reports import matrix, publish, record
 from .statistics import endpoints, prediction
-from .study_replay import verify
 
 ARM = "lazy_nystrom"
 CACHE = OUT / "paid/lazy_nystrom_scaling"
@@ -36,11 +33,13 @@ TIMING = ("共同窗取各臂累计适配、选例和执行时间的最早终点
 
 
 def public_inputs(task, arm, seed, initial):
-    if arm in FITS:
+    if arm in FITS or arm == "nystrom_rank_rss":
         args = dict(x=task["x"], base=task["base"], sources=task["sources"], initial=initial,
                     budget=len(task["cases"]), cfg=frozen()[1])
         if arm == "manifold":
             return selection.select, args
+        if arm == "nystrom_rank_rss":
+            args["scale"] = task["scale"]
         return scaling.select, dict(args, arm=arm)
     if arm in recent.ARMS:
         args = dict(x=task["x"], initial=initial, budget=len(task["cases"]), seed=seed, method=arm)
@@ -53,26 +52,12 @@ def public_inputs(task, arm, seed, initial):
 
 
 def execute(task, arm, seed, initial, path):
-    cases = task["cases"]
-    positions = {c.scenario_id: i for i, c in enumerate(cases)}
-    channel = "strict" if arm in (*recent.ARMS, "spectre") else "binary"
-
-    def reveal(case):
-        return paid(case, task["rows"][positions[case.scenario_id]], channel)
-
-    ledger = SuiteLedger(cases, reveal, int(task["labels"].sum()))
+    channel = "strict" if arm in (*recent.ARMS, "spectre", "nystrom_rank_rss") else "binary"
+    ledger = suite_ledger(task, channel)
     selector, args = public_inputs(task, arm, seed, initial)
     spec = dict(inputs=task["inputs"], seed=seed, initial=initial, method=arm,
                 calibration=frozen()[0], code=sha256_file(Path(scaling.__file__)))
-    if not path.exists():
-        result = run_isolated(selector, args, ledger, signal_evaluator_stop=True)
-        records = compact_feedback(ledger.records)
-        result["queries"] = compact_feedback(result["queries"])
-        write_json(path, dict(specification=spec, result=result, query_ledger=records,
-                              paid_feedback_hash=paid_feedback_hash(records), new_physical_calls=0))
-    data = read_json(path)
-    ledger.budget = len(data["query_ledger"])
-    result = verify(data, ledger, initial, spec)
+    result = run_fixed_suite(path, ledger, spec, selector, args)["result"]
     print(task["ads"], task["scene"], task["version"], seed, arm, ledger.budget,
           result["resources"]["wall_s"], flush=True)
     return result
@@ -130,7 +115,7 @@ def collect(task, refs, serial=False):
     cache = prior.CACHE / ("serial" if serial else "parallel") / folder
     paths = {a: cache / (a + ".json.gz") for a in FITS[:-1]}
     if not serial:
-        paths.update({k: v for k, v in task["receipts"].items() if k != "joint"})
+        paths.update(task["receipts"])
         paths["manifold"] = OUT / "paid/regression" / folder / "81001/result.json.gz"
         paths.update({a: recent.directory(task) / (a + ".json.gz") for a in recent.ARMS})
     paths[ARM] = new_path(task, serial)

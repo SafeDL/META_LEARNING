@@ -15,8 +15,7 @@ from experiments.initialization import initial_indices
 from experiments.low_rate.scoring import support
 from experiments.parallel import initialize_worker
 from experiments.query import run_isolated
-from experiments.resume import paid_feedback_hash
-from experiments.storage import compact_feedback, read_json, sha256_file, write_json
+from experiments.storage import read_json, sha256_file, write_json
 from testing_methods.common.classification import NODES, WEIGHTS, torch_moments
 from testing_methods.common.response import archive_fingerprints
 from testing_methods.history_transfer.joint_learning import load
@@ -30,6 +29,7 @@ from .folds import FORMAL_SCENARIOS, OUT, SEEDS, WORKERS, jobs
 from .ledger import audit, costs, fixed_metrics
 from .lock import CONFIG
 from .paired_reports import ANCHOR, DISCOVERY, publish
+from .receipts import replay_receipt
 from .reports import report_path
 from .statistics import endpoints
 from .study_audit import error, intervention
@@ -220,18 +220,7 @@ def trial(fold, task, seed, names, offset):
         transport = Transport(task, task["budget"], [calls[a] for a in missing])
         output = run_isolated(batch, dict(calls=[calls[a][:2] for a in missing]), transport)
         for a, r, ledger in zip(missing, output["rows"], transport.ledgers, strict=True):
-            records = compact_feedback(ledger.records)
-            r["queries"] = compact_feedback(r["queries"])
-            write_json(
-                files[a],
-                dict(
-                    specification=specs[a],
-                    result=r,
-                    query_ledger=records,
-                    paid_feedback_hash=paid_feedback_hash(records),
-                    new_physical_calls=0,
-                ),
-            )
+            write_json(files[a], replay_receipt(specs[a], r, ledger))
     ledgers = Transport(task, task["budget"], calls.values()).ledgers
     methods, hashes = {}, {}
     y = task["labels"]
@@ -401,7 +390,7 @@ def nugget_error():
     return error((residual - adjusted)[~np.eye(7, dtype=bool)])
 
 
-def report(rows, folds, record, batch_info):
+def statistics(rows, folds, record):
     pairs = [(name, DEFAULT) for name in (*SINGLES[1:], *record["combinations"])]
     pairs += [(a, "prob_ucb") for a in (*search.SEARCHES, *record["combinations"])]
     for name in record["combinations"]:
@@ -430,6 +419,11 @@ def report(rows, folds, record, batch_info):
                 interactions, "combined", "single", METRICS
             )
         groups[label] = stats
+    return groups
+
+
+def report(rows, folds, record, batch_info):
+    groups = statistics(rows, folds, record)
     runs = [v for r in rows for v in r["methods"].values()]
     assert len(runs) == 5760
     residual = nugget_error()

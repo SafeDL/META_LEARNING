@@ -4,7 +4,7 @@ from itertools import product
 
 from experiments.low_rate.paired import holm
 from experiments.manifold_transfer.reports import report_path
-from experiments.storage import read_json, sha256_file, write_json
+from experiments.storage import freeze, read_json, sha256_file
 
 from . import expansion_replay as replay
 from . import platform_b_expand as physical
@@ -205,21 +205,27 @@ def markdown(data):
     return "\n".join(lines)+"\n"
 
 
+def statistics(studies, rows):
+    groups = cohorts(studies["evaluation"]["rows"], rows["discovery"])
+    cold = cohorts(studies["cold_start"]["rows"], rows["cold_start"])
+    mismatch = cohorts(studies["mismatch"]["rows"], rows["mismatch"])
+    return dict(tests=sign_tests(groups, studies["paired"]),
+                main={k:paired_table(v) for k,v in groups.items()},
+                cold={k:paired_table(v, study_report.COLD_KEYS) for k,v in cold.items()},
+                rq4={k:mismatch_table(v) for k,v in by_paradigm(mismatch)})
+
+
 def main():
     physical.runtime()
     data = replay.verified()
-    original = source("paired.json.gz")
-    groups = cohorts(list(paper(source("evaluation.json.gz")["rows"])), data["rows"]["discovery"])
-    tests = sign_tests(groups, original)
-    cold = cohorts(list(paper(source("cold_start.json.gz")["rows"])), data["rows"]["cold_start"])
-    mismatch = cohorts(list(paper(source("mismatch.json.gz")["rows"])), data["rows"]["mismatch"])
-    data.update(tests=tests, main={k:paired_table(v) for k,v in groups.items()},
-                cold={k:paired_table(v, study_report.COLD_KEYS) for k,v in cold.items()},
-                rq4={k:mismatch_table(v) for k,v in by_paradigm(mismatch)}, sources=SOURCES)
+    studies = {name: {"rows": list(paper(source(name + ".json.gz")["rows"]))}
+               for name in ("evaluation", "cold_start", "mismatch")}
+    studies["paired"] = source("paired.json.gz")
+    data.update(statistics(studies, data["rows"]), sources=SOURCES)
     text = markdown(data)
     assert "坐标" not in text and "joint" not in text.lower()
     json.dumps(data, allow_nan=False)
-    write_json(OUT/"platform_b_expansion.json.gz", data)
+    freeze(OUT/"platform_b_expansion.json.gz", data)
     report_path("platform_b_expansion").write_text(text, encoding="utf-8")
 
 

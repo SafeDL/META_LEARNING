@@ -8,8 +8,7 @@ import numpy as np
 from experiments.low_rate import confirmation_bank, ramp_models
 from experiments.parallel import initialize_worker
 from experiments.query import run_isolated
-from experiments.resume import paid_feedback_hash
-from experiments.storage import compact_feedback, read_json, write_json
+from experiments.storage import read_json, write_json
 
 from . import study_inputs
 from . import study_replay as replay
@@ -18,6 +17,7 @@ from .calibrate import clusters
 from .evaluate import frozen
 from .folds import BANKS, OUT, SEEDS, WORKERS, histories
 from .ledger import audit
+from .receipts import replay_receipt
 from .study_audit import calculate, intervention
 from .subset_training import MODELS
 
@@ -78,18 +78,7 @@ def paid_batch(task, seed, directory, calls, specs):
         public = dict(calls=[calls[a][:2] for a in missing])
         result = run_isolated(replay.batch, public, transport)
         for a, row, ledger in zip(missing, result["rows"], transport.ledgers, strict=True):
-            records = compact_feedback(ledger.records)
-            row["queries"] = compact_feedback(row["queries"])
-            write_json(
-                paths[a],
-                dict(
-                    specification=specs[a],
-                    result=row,
-                    query_ledger=records,
-                    paid_feedback_hash=paid_feedback_hash(records),
-                    new_physical_calls=0,
-                ),
-            )
+            write_json(paths[a], replay_receipt(specs[a], row, ledger))
     ledgers = replay.Transport(task, task["budget"], calls.values()).ledgers
     prefix, order = orders(task, seed)
     methods, hashes, weights, errors = {}, {}, {}, []
