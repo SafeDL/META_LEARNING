@@ -20,7 +20,7 @@ python -B -m experiments.manifold_transfer.paper_statistics
 
 ## 缺失回执的隔离重放
 
-**全量队列已暂停。** 补证范围见[当前实验计划](../docs/current_experiments.md)。在仓库根目录运行以下只读命令，查看各阶段进程、最近一次日志的通过与失败数，或已封存索引的回执数。未封存的试运行记录需直接核对文件。
+**全量队列已暂停。** 论文定向补充实验已完成并归档至[实验记录](../docs/EXPERIMENTS.md)。在仓库根目录运行以下只读命令，查看各阶段进程、最近一次日志的通过与失败数，或已封存索引的回执数。未封存的试运行记录需直接核对文件。
 
 ```powershell
 python -B -m experiments.manifold_transfer.evidence_queue
@@ -46,7 +46,7 @@ python -B -m experiments.manifold_transfer.evidence_queue
 |---|---|
 | RQ1 限定预算能发现多少碰撞 | [历史留出](manifold_transfer/folds.py) · [读库](manifold_transfer/banks.py) · [查询账本](manifold_transfer/ledger.py) · [冷启动](manifold_transfer/cold_start.py) · [等时比较](manifold_transfer/timing_bench.py) |
 | RQ2 策略更新后如何回归 | [HighwayEnv](manifold_transfer/regression_recent.py) · [MetaDrive](manifold_transfer/metadrive_replay.py) · [新增碰撞](manifold_transfer/regression_novelty.py) · [长预算](manifold_transfer/regression_scaling.py) · [Lazy-Nyström](manifold_transfer/lazy_nystrom_scaling.py) |
-| RQ3 表征、分源先验、门控和采集准则各有何作用 | [消融](manifold_transfer/ablation.py) · [机制分离与多步校准](manifold_transfer/mechanism_calibration.py) · [采集比较](manifold_transfer/upgrade_contest.py) |
+| RQ3 表征、分源先验、门控和采集准则各有何作用 | [消融](manifold_transfer/ablation.py) · [机制分离与多步校准](manifold_transfer/mechanism_calibration.py) · [族间动态门控](manifold_transfer/family_only_gate.py) · [采集比较](manifold_transfer/upgrade_contest.py) |
 | RQ4 历史失配或干扰源增多时如何退化 | [范式错配](manifold_transfer/mismatch.py) · [门控分层](manifold_transfer/paired_reports.py) · [源库稀释](manifold_transfer/dilution_stress.py) |
 | RQ5 自然驾驶分布下能否保持发现效率 | [自然驾驶 GMM](manifold_transfer/naturalistic_gmm_eval.py) · [被动暴露](manifold_transfer/naturalistic_exposure.py) · [倾斜采集](manifold_transfer/exposure_tilt.py) |
 | 宽域基准补充实验 | [噪声稳健性](manifold_transfer/noise_robustness.py) · [高维测试](manifold_transfer/high_dim_stress.py) |

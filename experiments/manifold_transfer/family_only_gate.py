@@ -237,7 +237,16 @@ def statistics():
     positive = [r for r in gmm if r["methods"]["manifold"]["total"] > 0]
     sparse = [r for r in positive if r["methods"]["manifold"]["total"] < mc.ng.BUDGET]
     assert (len(positive), len(sparse)) == (210, 100)
-    mismatch = mc.mismatch_layers(cohorts["mismatch"])
+    raw_mismatch = mc.mismatch_layers(cohorts["mismatch"])
+    multi = [r for r in cohorts["mismatch"] if not (r["library"] == "B" and r["removed"] == "learning")]
+    assert len(multi) == 56 * 5
+    mismatch = {
+        "mismatch": raw_mismatch["mismatch"],
+        "mismatch_multi": multi,
+        "mismatch_a": raw_mismatch["mismatch_a"],
+        "mismatch_b_planning": raw_mismatch["mismatch_b_planning"],
+        "mismatch_b_learning": raw_mismatch["mismatch_b_learning"],
+    }
     layers = dict(low=cohorts["low"], **mismatch, all=gmm, positive=positive, sparse=sparse)
 
     def contrasts(left, right):
@@ -260,6 +269,7 @@ def statistics():
     assert all(0 <= i[k] < 1e-12 for i in identities for k in ("max_metric_diff", "max_trajectory_diff"))
     return dict(**mc.LOCK, trajectories=sum(COUNTS.values()), bootstrap=dict(draws=10000, seed=202, unit="ADS"),
                 ours_minus_family=contrasts("manifold", ARM), family_minus_frozen=contrasts(ARM, FROZEN),
+                ours_minus_frozen=contrasts("manifold", FROZEN),
                 vs_strict=vs_strict, m1_identity=identity, max_error=peak)
 
 
@@ -387,7 +397,8 @@ def run(workers):
 def collect():
     inventory()
     previous = mc.check(read_json(RELEASE))
-    assert previous["arms"] == list(mc.ARMS)
+    base = {k: v for k, v in previous.items() if k != ARM}
+    assert base["arms"] == list(mc.ARMS)
     peak = 0.
     for n, args in enumerate(jobs(), 1):
         error, _ = trajectory(*args, read_only=True)
@@ -396,13 +407,13 @@ def collect():
             print("Re-audited", n, "max error", peak, flush=True)
     family = statistics()
     assert family["max_error"] == peak and mc.ng.check_lock() == CONFIG
-    updated = dict(previous, family_only_gate=family)
+    updated = dict(base, family_only_gate=family)
     check_json(updated)
     text = report.markdown(updated)
-    assert read_json(RELEASE) == previous
-    assert all(updated[k] == v for k, v in previous.items())
-    assert set(updated) == set(previous) | {ARM}
-    if ARM not in previous:
+    assert {k: v for k, v in read_json(RELEASE).items() if k != ARM} == base
+    assert all(updated[k] == v for k, v in base.items())
+    assert set(updated) == set(base) | {ARM}
+    if previous != updated:
         write_json(RELEASE, updated)
     assert read_json(RELEASE) == updated
     md = report_path("mechanism_calibration")

@@ -293,9 +293,13 @@ def contrast_cells(values):
 
 def family_tables(data, cohorts, mismatch):
     identity = data["m1_identity"]
+    family_mismatch = {"mismatch": "范式错配", "mismatch_multi": "多源错配", "mismatch_a": "平台 A",
+                       "mismatch_b_planning": "平台 B 非学习", "mismatch_b_learning": "平台 B 学习"}
+    family_cohorts = {"low": "宽域低碰撞率", **family_mismatch, "all": "自然驾驶全队列",
+                      "positive": "自然驾驶主队列", "sparse": "真稀疏层"}
     lines = ["## 族间动态门控对照", "",
-             "保留全部历史分支和两条目标分支的残差拟合与预测。各历史源在历史族内等权，"
-             "以各源碰撞概率的均值更新历史族权重。历史族、共享特征分支和原始特征分支的初始权重"
+             "与固定初始门控、完整方法构成三级嵌套门控对照。保留全部历史分支和两条目标分支的残差拟合与预测。"
+             "各历史源在历史族内等权，以各源碰撞概率的均值更新历史族权重。历史族、共享特征分支和原始特征分支的初始权重"
              "与回注比例均为 1/2、1/4、1/4。每条轨迹的前 20 次查询相同。", "",
              f"平台 B 学习层仅有一个历史源（M=1）。Ours 的逐步对照使用 {identity['original']} 条原始回执"
              f"和 {identity['replay']} 条独立隔离重放回执，均核对封存逐步权重和任务指标。"
@@ -305,19 +309,20 @@ def family_tables(data, cohorts, mismatch):
              f"五项指标最大绝对差为 {identity['max_metric_diff']:.5g}。"
              f"全部 {data['trajectories']} 条轨迹的 NumPy 复算最大绝对误差为 {data['max_error']:.5g}。", "",
              "前两表按标题顺序相减，NLL@20 越低越好。各指标仅纳入有定义的配对任务。"
+             "多源错配为剔除单源平台 B 学习层后的 56 项 / 15 块。"
              "自然驾驶全队列的 48 项任务均计入 NLL@20，其中 42 项有碰撞，可计算 AURC。"]
     for key, heading in (("ours_minus_family", "Ours 减族间动态门控"),
                          ("family_minus_frozen", "族间动态门控减固定初始门控")):
         lines.extend(["", f"### {heading}", "",
                       "|队列|AURC|R(100)|R_UU(100)|碰撞簇召回率@100|NLL@20|AURC 胜/平/负|最差任务及差值|",
                       "|---|---|---|---|---|---|---|---|"])
-        for cohort, title in cohorts.items():
+        for cohort, title in family_cohorts.items():
             lines.append("|" + "|".join([title, *contrast_cells(data[key][cohort])]) + "|")
     lines.extend(["", "### 范式错配下的负迁移", "",
                   "各方法的 AURC 差均以严格无历史为参照。负迁移比例按 AURC 下降的任务数占比计算。", "",
                   "|错配层|Ours 差|负迁移比例|族间动态门控差|负迁移比例|固定初始门控差|负迁移比例|",
                   "|---|---|---|---|---|---|---|"])
-    for cohort, title in mismatch.items():
+    for cohort, title in family_mismatch.items():
         cells = [title]
         for arm in ("manifold", "family_only_gate", "frozen_init_gate"):
             s = data["vs_strict"][cohort][arm]

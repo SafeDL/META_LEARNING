@@ -185,16 +185,20 @@ def test_sealed_ledgers_and_paired_bootstrap(published):
                     methods["strict"] = ref["methods"]["strict"]
                     layer = "mismatch_a" if ref["library"] == "A" else "mismatch_b_" + ref["removed"]
                     layers[layer][key] = methods
+                    if not (ref["library"] == "B" and ref["removed"] == "learning"):
+                        layers["mismatch_multi"][key] = methods
                 if cohort == "gmm" and ref["total_collisions"]:
                     layers["positive"][key] = methods
                     if ref["total_collisions"] < 180:
                         layers["sparse"][key] = methods
     assert peak == published["max_error"]
     assert layers.keys() == published["ours_minus_family"].keys() == published["family_minus_frozen"].keys()
-    assert len(layers) == 8 and len(published["vs_strict"]) == 4
+    assert layers.keys() == published["ours_minus_frozen"].keys()
+    assert len(layers) == 9 and len(published["vs_strict"]) == 5
     for layer, cells in layers.items():
         for name, left, right in (("ours_minus_family", "manifold", gate.ARM),
-                                  ("family_minus_frozen", gate.ARM, "frozen_init_gate")):
+                                  ("family_minus_frozen", gate.ARM, "frozen_init_gate"),
+                                  ("ours_minus_frozen", "manifold", "frozen_init_gate")):
             for k in ("aurc", "r100", "uu100", "cluster100", "nll20"):
                 check_effect(published[name][layer][k], cells, left, right, k)
         if layer.startswith("mismatch"):
@@ -211,4 +215,5 @@ def test_sealed_report():
     section = text.split("## 族间动态门控对照")[1]
     assert "Ours 减族间动态门控" in section and "族间动态门控减固定初始门控" in section
     assert section.count("最差任务及差值") == 2 and "范式错配下的负迁移" in section
+    assert section.count("|多源错配|") == 3
     assert section.count("|平台 B 学习|") == section.count("|平台 B 非学习|") == 3
