@@ -2,29 +2,19 @@
 
 from __future__ import annotations
 
-import gzip
-import json
 from functools import lru_cache
-from pathlib import Path
 from typing import Any
 
 import numpy as np
 
-from experiments.protocol import ROOT
-
-RESULTS_DIR = ROOT / "results" / "manifold_transfer"
+from experiments.plotting.manuscript import RESULTS_DIR
+from experiments.storage import read_json
 
 
 @lru_cache(maxsize=32)
 def load_result(filename: str) -> dict[str, Any]:
-    """Load a verified JSON or JSON.GZ report from results/manifold_transfer."""
-    path: Path = RESULTS_DIR / filename
-    if not path.exists():
-        raise FileNotFoundError(f"Missing result artifact: {path}")
-    if path.suffix == ".gz":
-        raw = gzip.decompress(path.read_bytes()).decode("utf-8")
-        return json.loads(raw)
-    return json.loads(path.read_text(encoding="utf-8"))
+    """Cache reports shared by multiple manuscript figures."""
+    return read_json(RESULTS_DIR / filename)
 
 
 def extract_paired(

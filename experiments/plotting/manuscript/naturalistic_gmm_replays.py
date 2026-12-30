@@ -14,14 +14,18 @@ from experiments.manifold_transfer import naturalistic_gmm as gmm
 from experiments.manifold_transfer.naturalistic_gmm_bank import trajectory_digest
 from experiments.manifold_transfer.naturalistic_gmm_scenes import MAPS, flip_rate
 from experiments.plotting.animation import save_gif
-from experiments.plotting.manuscript import AUDITS_DIR
-from experiments.plotting.manuscript.data import RESULTS_DIR, load_result
+from experiments.plotting.manuscript import AUDITS_DIR, RESULTS_DIR
+from experiments.plotting.manuscript.data import load_result
 from experiments.plotting.manuscript.metadrive_replays import (
     GIF_DIR,
     _build_replay_from_native,
     _capture_map_batch,
     _plot_view,
     _scale_bar,
+)
+from experiments.plotting.manuscript.naturalistic_sim import (
+    ARMS,
+    render_naturalistic_simulator_figure,
 )
 from experiments.plotting.manuscript.theme import (
     INK,
@@ -43,7 +47,6 @@ from experiments.storage import read_json, sha256_file, write_json
 
 GMM_DIR = RESULTS_DIR / "naturalistic_gmm"
 SEED, PREFIX, BUDGET = 11, 20, 180
-ARMS = ("manifold", "hyperbo", "huang_bo_rf", "random")
 
 # Visually selected from distinct post-prefix hits with one ego collision, no
 # background contact, 1.5–8 s duration and no steering reversals. Last field
@@ -209,10 +212,6 @@ def _render_gif(replay, frames: dict[int, np.ndarray], path: Path):
 
 
 def main():
-    from experiments.plotting.manuscript.naturalistic_sim import (
-        render_naturalistic_simulator_figure,
-    )
-
     apply_ieee_style()
     report = load_result("naturalistic_gmm_benchmark.json.gz")
     replays = {scene: _load_case(scene, report) for scene in gmm.SCENES}

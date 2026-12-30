@@ -21,7 +21,7 @@
 1. **四类正式场景**：跟车制动 `car_following_braking_onset`（单车道，前车从 0 s 恒减速至停车，时长 14 s）、受限切入 `cut_in_onset`（三车道，时长 10 s）、切出露障碍 `cut_out_rear_gap`（双车道，时长 10 s）和侧向侵入 `side_encroachment`（双车道，时长 10 s）。参数域定义与整数不放回采样见 [scenarios.py](../../experiments/scenarios.py) 与 [formal_scenarios.py](../../experiments/formal_scenarios.py)。
 2. **原生动力学与时钟**：物理更新固定 20 Hz、控制决策固定 5 Hz。所有车辆通过原生 `Vehicle.step()` 推进；自车指令由被测控制器给出，背景车辆由意图控制器输出受相同运动学限幅约束的加速度与转向。
 3. **碰撞标签与可见性边界**：碰撞标签直接取原生 `ego.crashed`，碰撞对象取自原生冲击回调记录；几何间距、TTC 和 RSS 裕度作为独立轨迹测量派生，不修改原生碰撞判定。控制器仅接收当前时刻不可变的 `VisibleWorld`。
-正式结果中的原生碰撞与轨迹见[HighwayEnv 四场景碰撞图](../../figures/manuscript/highway_collision_scenes.png)。原生响应保存在本地 `results/k_shot_adaptation/physical/`。
+正式结果中的原生碰撞与轨迹见[图 4(a) 四场景碰撞轨迹](../../figures/manuscript/closed_loop_evaluation_tasks.png)。原生响应保存在本地 `results/k_shot_adaptation/physical/`。
 
 ---
 

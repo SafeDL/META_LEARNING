@@ -21,7 +21,7 @@
 
 ## 哪些材料随 Git 保存
 
-- 26 份报告、[冻结配置](manifold_transfer/calibration_frozen.json)及摘要、[图件数据与审校](manifold_transfer/figures/)、[来源凭据](provenance/README.md)和 [SAC 验收记录](lifelong_transfer/qualification/continuous_sac/acceptance.json)及其四份原始 GIF。
+- 26 份报告、[冻结配置](manifold_transfer/calibration_frozen.json)及摘要、[绘图数据、审校记录与回放索引](manifold_transfer/figure_data/)、[来源凭据](provenance/README.md)和 [SAC 验收记录](lifelong_transfer/qualification/continuous_sac/acceptance.json)及其四份原始 GIF。
 - [受控计时](manifold_transfer/controlled_timing.json) 保存逐查询计时和命中曲线。[固定顺序预测开销](manifold_transfer/fixed_prediction_costs.json) 从原始主汇总逐字段提取平台 A、B 的两张资源表，并登记原文件和八份来源的 SHA-256。该表只能复现原始开销汇总，不能还原每次计时。
 - [平台 B 盲筛](manifold_transfer/platform_b_expansion/admission_audit.json)、[回归准入](manifold_transfer/metadrive_regression/admission_audit.json)、[初次筛查](manifold_transfer/standard_benchmark/admission_audit.json)、[对称筛查](manifold_transfer/symmetric_benchmark/admission_audit.json)与 [自然驾驶建库摘要](manifold_transfer/naturalistic_gmm/bank_summary.json)。停止裁决与负结果保留。
 - [论文静图与场景回放](../figures/README.md) 放在仓库顶层，和数据分开管理。

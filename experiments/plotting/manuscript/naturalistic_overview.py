@@ -9,24 +9,21 @@ import pandas as pd
 from matplotlib.lines import Line2D
 from PIL import Image
 
+from experiments.plotting.manuscript import AUDITS_DIR
 from experiments.plotting.manuscript.data import load_result
 from experiments.plotting.manuscript.theme import (
     HERO_CRIMSON,
     HERO_NAVY,
     INK,
-    LIGHT_CTRL,
-    METHOD_STYLE,
-    OCHRE_ADS,
-    PLUM_BO,
     SLATE_CTRL,
     TEAL_ADS,
     apply_ieee_style,
     panel_header,
     save_manuscript_figure,
-    style_value_axis,
 )
 from experiments.plotting.style import WIDTH, plt
 from experiments.protocol import ROOT
+from experiments.storage import read_json
 
 NAT_DIR = ROOT / "natural_dataset"
 
@@ -91,7 +88,7 @@ def _crop_and_draw_aerial(
                     xytext=(px[k_prev], py[k_prev]),
                     arrowprops={
                         "arrowstyle": "-|>,head_length=0.42,head_width=0.25",
-                        "mutation_scale": 7.5 if role != "bg" else 5.5,
+                        "mutation_scale": 9.2 if role != "bg" else 5.5,
                         "color": color,
                         "lw": lw,
                         "shrinkA": 0,
@@ -102,7 +99,7 @@ def _crop_and_draw_aerial(
                 )
         if role in ("ego", "partner") and len(idx_in) >= 2:
             k_mid = int(idx_in[len(idx_in) // 2])
-            ax.scatter([px[k_mid]], [py[k_mid]], s=16, color=color, edgecolor="white", lw=0.6, zorder=6)
+            ax.scatter([px[k_mid]], [py[k_mid]], s=21, color=color, edgecolor="white", lw=0.6, zorder=6)
 
     ax.set_xlim(x0, x1)
     ax.set_ylim(y1, y0)
@@ -124,10 +121,10 @@ def _crop_and_draw_aerial(
         f"{int(scale_m)} m",
         va="center",
         ha="left",
-        fontsize=6.4,
+        fontsize=7.65,
         fontweight="bold",
         color=INK,
-        bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.45, "alpha": 0.88},
+        bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.3, "alpha": 0.88},
         zorder=9,
     )
     ax.text(
@@ -137,7 +134,7 @@ def _crop_and_draw_aerial(
         transform=ax.transAxes,
         ha="right",
         va="top",
-        fontsize=6.2,
+        fontsize=7.65,
         color=INK,
         bbox={"boxstyle": "round,pad=0.20", "facecolor": "white", "edgecolor": "#CBD5E1", "lw": 0.45, "alpha": 0.90},
         zorder=9,
@@ -267,112 +264,97 @@ def _extract_levelx_sample(
     return bg, tracks_px, crop, px_per_m
 
 
+def _draw_distribution(ax, values, col):
+    """All occupied cells plus 50/90% highest density regions on a shared bin grid."""
+    from scipy.ndimage import gaussian_filter
+
+    counts = np.array(values["counts"][col])
+    assert counts.sum() == values["sizes"][col]
+    x, y = [(np.array(values[k][:-1])+values[k][1:])/2 for k in ("x", "y")]
+    density = gaussian_filter(counts.astype(float), sigma=1.65, mode="constant")
+    den = np.sort(density.ravel())[::-1]
+    levels = den[np.searchsorted(np.cumsum(den), den.sum()*np.array([.9, .5]))]
+    i, j = np.nonzero(counts)
+    ax.scatter(x[j], y[i], s=1.8, color="#ACBCCB", lw=0, rasterized=True)
+    ax.contourf(x, y, density, levels=[*levels, density.max()+1],
+                colors=["#AEDED3", "#348B85"], alpha=.85)
+    ax.contour(x, y, density, levels=levels, colors=[TEAL_ADS, HERO_NAVY], linewidths=.62)
+    ax.tick_params(labelsize=7.6, pad=1.5)
+    ax.text(.98, 1.035, f"n = {int(counts.sum()):,}", transform=ax.transAxes,
+            ha="right", va="bottom", fontsize=7.65, color=INK)
+
+
 def draw_naturalistic_datasets_and_results():
-    """6-panel IEEE figure: 4 aerial drone datasets (a–d) + density audit (e) + active test gains (f)."""
-    apply_ieee_style()
+    """Fig. 11. Recording sources, distribution shift and independent Test coverage."""
+    apply_ieee_style(printed_width_mm=169)
     report = load_result("naturalistic_gmm_benchmark.json.gz")
-
-    fig = plt.figure(figsize=(WIDTH, 6.35))
-    gs = fig.add_gridspec(
-        3,
-        2,
-        left=0.082,
-        right=0.985,
-        top=0.904,
-        bottom=0.138,
-        height_ratios=[0.85, 1.05, 1.39],
-        hspace=0.38,
-        wspace=0.22,
-    )
-    ax_a = fig.add_subplot(gs[0, 0])
-    ax_b = fig.add_subplot(gs[0, 1])
-    ax_c = fig.add_subplot(gs[1, 0])
-    ax_d = fig.add_subplot(gs[1, 1])
-    ax_e = fig.add_subplot(gs[2, 0])
-    ax_f = fig.add_subplot(gs[2, 1])
-
-    # a: highD aerial cut-in / braking
-    ar_top = _box_aspect(fig, ax_a)
-    ar_mid = _box_aspect(fig, ax_c)
-    bg_hd, tr_hd, crop_hd, ppm_hd = _extract_highd_sample(ar_top)
-    panel_header(ax_a, 0, "highD · SSSS: LVD & Cut-In (60 rec.)")
-    _crop_and_draw_aerial(ax_a, bg_hd, tr_hd, crop_hd, 20.0, ppm_hd, "RWTH 01 → MetaDrive 3D")
-
-    # b: exiD aerial ramp merge & weaving (horizontal highway with merge gore, loc 6 / rec 78)
-    bg_ex, tr_ex, crop_ex, ppm_ex = _extract_levelx_sample("exiD", "78", 1.0, 410.0, ar_top, center_hint=(2950.0, 1890.0))
-    panel_header(ax_b, 1, "exiD · SrS: Merging (93 rec.)")
-    _crop_and_draw_aerial(ax_b, bg_ex, tr_ex, crop_ex, 30.0, ppm_ex, "RWTH 78 → MetaDrive 3D")
-
-    # c: inD aerial unsignalized intersection (horizontal 4-way intersection, loc 2 / rec 18)
-    bg_in, tr_in, crop_in, ppm_in = _extract_levelx_sample("inD", "18", 12.0, 210.0, ar_mid, center_hint=(520.0, 325.0))
-    panel_header(ax_c, 2, "inD · SX: SCP & LTAP-OD (33 rec.)")
-    _crop_and_draw_aerial(ax_c, bg_in, tr_in, crop_in, 15.0, ppm_in, "RWTH 18 → MetaDrive 3D")
-
-    # d: rounD aerial roundabout (full multi-lane roundabout, loc 0 / rec 02)
-    bg_rd, tr_rd, crop_rd, ppm_rd = _extract_levelx_sample("rounD", "02", 10.0, 360.0, ar_mid, center_hint=(790.0, 465.0))
-    panel_header(ax_d, 3, "rounD · O: Roundabout (24 rec.)")
-    _crop_and_draw_aerial(ax_d, bg_rd, tr_rd, crop_rd, 20.0, ppm_rd, "RWTH 02 → MetaDrive 3D")
-
-    scenes = list(report["scenes"])
-    labels = [report["scenes"][s].replace(" ", "\n").replace("Roundabout", "Round.") for s in scenes]
-    reality = report["reality"]
-    discovery = report["groups"]["discovery"]
-    coverage = {
-        label: [100 * reality["scenes"][s][key]["box95"] for s in scenes]
-        for key, label in (("candidates", "GMM pool"), ("manifold", "Ours hits"), ("uniform", "Uniform box"))
-    }
-    methods = ("manifold", "hyperbo", "huang_bo_rf", "pooled", "random")
-    aurc = {METHOD_STYLE[m]["label"]: [discovery[s]["means"][m]["aurc"] for s in scenes] for m in methods}
-    panel_header(ax_e, 4, "Held-out Test realism: GMM vs. Uniform box")
-    panel_header(ax_f, 5, "Per-scenario closed-loop AURC across all 4 datasets")
-    for ax, series, colors in (
-        (ax_e, coverage, [HERO_NAVY, HERO_CRIMSON, OCHRE_ADS]),
-        (ax_f, aurc, [HERO_CRIMSON, METHOD_STYLE["hyperbo"]["color"], TEAL_ADS, PLUM_BO, LIGHT_CTRL]),
-    ):
-        x = np.arange(len(scenes))
-        width = 0.82 / len(series)
-        for i, ((name, values), color) in enumerate(zip(series.items(), colors, strict=True)):
-            ax.bar(x + (i - (len(series) - 1) / 2) * width, values, width * 0.91, label=name, color=color, zorder=3)
-        style_value_axis(ax, zero_line=False)
-        ax.set_xlim(-0.55, len(scenes) - 0.45)
-        ax.set_xticks(x, labels, fontsize=6.65)
-        ax.legend(loc="upper center", ncol=len(series), frameon=False, fontsize=6.45,
-                  columnspacing=0.80, handlelength=1.05, handletextpad=0.35, borderaxespad=0.2)
-    ax_e.set(ylim=(0, 122), yticks=np.arange(0, 101, 20), ylabel="95% box coverage (%)")
-    ax_f.set(ylim=(0, 0.73), yticks=np.arange(0, 0.61, 0.1), ylabel="AURC (↑)")
-
-    pooled = {label: [100 * reality["pooled"][key][metric] for metric in ("box95", "box99")]
-              for key, label in (("manifold", "Ours hits"), ("uniform", "Uniform box"))}
-    wide = reality["paired"]["box95"]
-    n_best = sum(ours > max(others) for ours, *others in zip(*aurc.values(), strict=True))
-    ours95, ours99 = pooled["Ours hits"]
-    unif95, unif99 = pooled["Uniform box"]
-    for ax, headline, detail in (
-        (ax_e, f"Pooled 95% / 99%     Ours {ours95:.1f}% / {ours99:.1f}%    ·    Uniform {unif95:.1f}% / {unif99:.1f}%",
-         f"95% coverage vs. wide sampling    {wide['estimate'] * 100:+.1f} pp  ({wide['tasks']} matched tasks)"),
-        (ax_f, f"Ours ranks first in {n_best} of {len(scenes)} scenarios",
-         f"Mean over {len(report['seeds'])} seeds per task, then equal weight per ADS with collisions"),
-    ):
-        cx = (ax.get_position().x0 + ax.get_position().x1) / 2
-        fig.text(cx, 0.058, headline, ha="center", va="center", fontsize=6.85, fontweight="bold", color=INK)
-        fig.text(cx, 0.031, detail, ha="center", va="center", fontsize=6.65, color=SLATE_CTRL)
-
-    handles = [
-        Line2D([], [], color=HERO_CRIMSON, lw=1.6, label="Subject vehicle"),
-        Line2D([], [], color=HERO_NAVY, lw=1.6, label="Interacting vehicle"),
-        Line2D([], [], color=SLATE_CTRL, lw=1.0, label="Surrounding traffic"),
+    grids = read_json(AUDITS_DIR / "naturalistic_counts.json")
+    fig = plt.figure(figsize=(WIDTH, 7.45))
+    margins = dict(left=.09, right=.972)
+    photos = fig.add_gridspec(2, 2, **margins, top=.941, bottom=.689, wspace=.065, hspace=.37)
+    aerial = [fig.add_subplot(g) for g in photos]
+    panel_header(aerial[0], 0, "Traffic interactions in drone recordings", dy=15.5)
+    handles = [Line2D([], [], color=c, lw=1.5, label=s) for c, s in
+               ((HERO_CRIMSON, "Subject"), (HERO_NAVY, "Interacting"), (SLATE_CTRL, "Other"))]
+    fig.legend(handles=handles, loc="center right", bbox_to_anchor=(.975, .978),
+               frameon=False, ncol=3, columnspacing=1, fontsize=8.05)
+    recordings = [
+        ("highD", "01", "Braking and cut-in", 20, None),
+        ("exiD", "78", "Ramp merging", 30, (1., 410., (2950., 1890.))),
+        ("inD", "18", "Crossing and left turn", 15, (12., 210., (520., 325.))),
+        ("rounD", "02", "Roundabout", 20, (10., 360., (790., 465.))),
     ]
-    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=3,
-               frameon=False, fontsize=7.25, columnspacing=2.0)
-    source = {
-        "figure": "naturalistic_datasets_and_results", "platform": "MetaDrive 3D",
-        "aerial_recordings": {"highD": "01", "exiD": "78", "inD": "18", "rounD": "02"},
-        "topology": {"highD": "SSSS", "exiD": "SrS", "inD": "SX", "rounD": "O"},
-        "scenes": [report["scenes"][s] for s in scenes],
-        "panel_e": {"test_box95_pct": coverage, "pooled_box95_box99_pct": pooled,
-                    "wide_matched_tasks": wide["tasks"], "wide_difference_pp": 100 * wide["estimate"]},
-        "panel_f": {"aurc": aurc, "seeds": report["seeds"],
-                    "tasks_with_collisions": [discovery[s]["positive"] for s in scenes]},
-    }
-    return save_manuscript_figure(fig, (ax_a, ax_b, ax_c, ax_d, ax_e, ax_f),
-                                  "naturalistic_datasets_and_results", source)
+    for ax, (domain, rec, title, scale, args) in zip(aerial, recordings):
+        ar = _box_aspect(fig, ax)
+        if args is None:
+            sample = _extract_highd_sample(ar)
+        else:
+            sample = _extract_levelx_sample(domain, rec, *args[:2], ar, center_hint=args[2])
+        bg, tracks, crop, ppm = sample
+        ax.text(0, 1.075, f"{domain}    ·    {title}", transform=ax.transAxes, fontsize=8.4)
+        _crop_and_draw_aerial(ax, bg, tracks, crop, scale, ppm, f"Rec. {rec}")
+    middle = fig.add_gridspec(2, 3, **margins, top=.609, bottom=.297, wspace=.24, hspace=.66)
+    axes = [fig.add_subplot(g) for g in middle]
+    panel_header(axes[0], 1, "Scenario distributions", dy=20)
+    fig.legend(handles=[Line2D([], [], ls="", marker=m, ms=5.5, color=c, label=label)
+                        for m, c, label in (("o", "#ACBCCB", "Occupied bins"),
+                                            ("s", "#348B85", "50% mass"), ("s", "#AEDED3", "90% mass"))],
+               loc="center right", bbox_to_anchor=(.98, .655), ncol=3, frameon=False,
+               handlelength=.85, handletextpad=.4, columnspacing=1.3, fontsize=8.1)
+    for i, key in enumerate(("highD_CutIn", "exiD_Merging")):
+        for col, title in enumerate(("Recorded", "Wide sampling", "Screened GMM")):
+            ax = axes[3*i+col]
+            _draw_distribution(ax, grids[key], col)
+            ax.text(0, 1.045, title, transform=ax.transAxes, va="bottom", fontsize=8.05, weight="bold")
+            if i == 0:
+                ax.set(xlim=(0, 121), ylim=(-14, 16), xticks=[0, 30, 60, 90, 120], yticks=[-10, 0, 10])
+                ax.set_xlabel("Initial gap (m)", fontsize=8.15, labelpad=1)
+            else:
+                ax.set(xlim=(0, 90), ylim=(-6.5, 6.5), xticks=[0, 30, 60, 90], yticks=[-6, -3, 0, 3, 6])
+                ax.set_xlabel("Distance to merge (m)", fontsize=8.15, labelpad=1)
+        axes[3*i].set_ylabel(["Cut-in\nClosing speed (m/s)", "Merging\nArrival offset (s)"][i], fontsize=8.1)
+    lower = fig.add_gridspec(1, 2, **margins, top=.193, bottom=.055, wspace=.21)
+    charts = [fig.add_subplot(g) for g in lower]
+    panel_header(charts[0], 2, "Coverage on held-out recordings    ·    21 paired tasks", dy=9)
+    paired = {}
+    for ax, box in zip(charts, ("box95", "box99")):
+        pair = report["reality"]["paired"][box]
+        assert pair["tasks"] == 21 and pair["pairs"] == 105
+        paired[box] = {k: pair[k] for k in ("tasks", "reference", "ours", "interval", "estimate")}
+        y = [pair[k]*100 for k in ("reference", "ours")]
+        ax.set(xlim=(-.37, 1.37), ylim=(49, 110), yticks=[50, 75, 100])
+        ax.set_xticks([0, 1], ["Wide sampling", "Screened GMM"])
+        ax.set_ylabel("Hits in box (%)", fontsize=8.25)
+        ax.plot([0, 1], y, lw=1.25, color="#8195A6")
+        for j, c in enumerate((HERO_NAVY, TEAL_ADS)):
+            ax.scatter(j, y[j], s=23, color=c, zorder=3)
+            ax.text(j+(-.07 if j else .07), y[j]+(4 if j else -1), f"{y[j]:.2f}%",
+                    ha="right" if j else "left", va="bottom" if j else "top", weight="bold", color=c)
+        ax.text(.035, .82, f"{box[-2:]}% marginal box", transform=ax.transAxes, fontsize=8.05)
+        ax.text(.96, .12, f"{pair['estimate']*100:+.2f} pp", transform=ax.transAxes,
+                color=TEAL_ADS, ha="right", fontsize=8.35, weight="bold")
+    data = dict(figure="naturalistic_datasets_and_results", source="naturalistic_counts.json",
+                recordings={r[0]: r[1] for r in recordings}, paired=paired,
+                contour_mass=[.50, .90], gaussian_sigma_bins=1.65,
+                sizes={name: g["sizes"] for name, g in grids.items()})
+    return save_manuscript_figure(fig, (*aerial, *axes, *charts), data["figure"], data)

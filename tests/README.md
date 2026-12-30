@@ -5,7 +5,7 @@
 | 测试目录 | 覆盖范围 |
 |---|---|
 | [manifold_transfer/](manifold_transfer/) | 流形先验与残差后验、双平台准入、外部基线、惰性 Nyström、自然驾驶与稳健性实验。[重放测试](manifold_transfer/test_evidence_replay.py) 覆盖反馈隔离、回执复用和封存条件，[复算依赖测试](manifold_transfer/test_paper_dependencies.py) 核对对照来源与原始计时 |
-| [experiments/reporting/](experiments/reporting/) | 整块重采样配对区间、IEEE `300 dpi PNG` 导出与文本碰撞审计、[论文 13 图与双平台回放契约](experiments/reporting/test_manuscript_figures.py)与 GIF 时钟核验 |
+| [experiments/reporting/](experiments/reporting/) | 整块重采样配对区间、[逐步碰撞召回与等时命中核验](experiments/reporting/test_discovery_curves.py)、IEEE `300 dpi PNG` 导出与文本碰撞审计、[正文图、补图与双平台回放契约](experiments/reporting/test_manuscript_figures.py)与 GIF 时钟核验 |
 | [baselines/](baselines/) | Target-only / Pooled GP、RGPE、ScenarioFuzz、固定套件回归与驾驶质量测试 |
 | [history_transfer/](history_transfer/) | 历史联合似然对照、局部可信度与留出校准校验 |
 | [controllers/](controllers/) | 统一决策接口、规划/搜索/学习控制器契约与 [MetaDrive 公开策略接口](controllers/test_metadrive_published.py) |

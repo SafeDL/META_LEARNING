@@ -26,6 +26,7 @@ from experiments.plotting.replays.artwork import (
 )
 from experiments.plotting.style import WIDTH, plt
 
+ARMS = ("manifold", "hyperbo", "huang_bo_rf", "random")
 PREFIX_FILL = "#E9EFF5"
 
 
@@ -60,14 +61,14 @@ def _recall_panel(ax, replay, prefix):
     ax.axvspan(1, prefix, facecolor=PREFIX_FILL, zorder=0)
     ax.axvline(prefix, color=SLATE_CTRL, lw=0.6, ls=":", zorder=1)
     lines = []
-    for arm in ("manifold", "hyperbo", "huang_bo_rf", "random"):
+    for arm in ARMS:
         style = METHOD_STYLE[arm]
         label = style["label"]
         values = replay.curves[label]
         ks = np.arange(1, len(values) + 1)
         line, = ax.step(ks, values, where="post", label=label, ls=style["ls"],
                         lw=1.45 if arm == "manifold" else 1.15,
-                        color=SLATE_CTRL if arm == "random" else style["color"], zorder=style["zorder"] + 1)
+                        color=style["color"], zorder=style["zorder"] + 1)
         lines.append(line)
     k = replay.source["paid_query"]
     ax.scatter([k], [replay.curves["Ours"][k - 1]], marker="*", s=55,
@@ -118,5 +119,6 @@ def render_naturalistic_simulator_figure(rows, prefix):
     }
     return save_manuscript_figure(
         fig, list(grid.flat), "naturalistic_simulator_executions", source, handles,
+        supplement=True,
         ncol=6, legend_y=.011, legend_fontsize=7.0, columnspacing=1.15, handlelength=2.15,
     )

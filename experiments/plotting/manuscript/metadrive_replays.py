@@ -4,7 +4,7 @@ Groups replays by static map topology (SrS, SX, SSrS, O) so Panda3D opens at mos
 MetaDriveEnv per topology, rendering:
   1) All 26 effective Platform B (scene x ADS) scientific GIFs in scenario subfolders;
   2) Five showcase references to unique clips (MD-S1..MD-S4 + rounD multi-lane roundabout);
-  3) Publication collision atlas figures/manuscript/metadrive_collision_scenes.png.
+  3) The four paired collision views used by manuscript Fig. 4.
 
 The separate naturalistic_gmm_replays entry point owns the four-domain execution plate.
 
@@ -22,27 +22,22 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
-from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
-from matplotlib.path import Path as MplPath
 from PIL import Image
 
+from experiments.plotting import PNG_DPI
 from experiments.plotting.animation import save_gif
-from experiments.plotting.manuscript import AUDITS_DIR
+from experiments.plotting.manuscript import AUDITS_DIR, RESULTS_DIR
 from experiments.plotting.manuscript.theme import (
     INK,
     apply_ieee_style,
     check_forbidden_text,
-    panel_header,
-    save_manuscript_figure,
 )
 from experiments.plotting.replays.artwork import (
     EGO,
-    IMPACT,
     OTHER,
     TRAFFIC,
     add_vehicles,
-    corner_segments,
     paint_map,
     update_vehicles,
 )
@@ -60,8 +55,8 @@ from experiments.protocol import ROOT
 from experiments.storage import read_json, write_json
 
 GIF_DIR = ROOT / "figures" / "scene_replays" / "metadrive"
-RESULTS_DIR = ROOT / "results" / "manifold_transfer"
 SEED = 11
+CONTACT_VIEWS = AUDITS_DIR / "metadrive_contact_views.npz"
 
 ADS_DISPLAY = {
     "cbf_qp": "CBF-QP",
@@ -98,7 +93,6 @@ SCENE_CONFIG = {
         "slot": "MD-S2",
         "slug": "unsignalized_intersection",
         "title": "MD-S2 · Unsignalized intersection",
-        "atlas_title": "MD-S2 · Intersection",
         "map_spec": "SX",
         "view_offset": (-3.0, 0.0),
         "view_width": 68.0,
@@ -136,8 +130,12 @@ JOB_CHASE_DIST = {
 }
 
 
-def _wrap_angle(angle: np.ndarray) -> np.ndarray:
-    return (angle + np.pi) % (2.0 * np.pi) - np.pi
+def _steering_metrics(yaws: np.ndarray) -> tuple[float, float]:
+    """Use the same pre-impact yaw changes for case selection and the replay catalog."""
+    dyaw = (np.diff(yaws) + np.pi) % (2.0 * np.pi) - np.pi
+    flips = float(np.mean(dyaw[:-1] * dyaw[1:] < -1e-5)) if len(dyaw) > 2 else 0.0
+    rms = float(np.sqrt(np.mean(np.diff(dyaw) ** 2))) if len(dyaw) > 1 else 0.0
+    return flips, rms
 
 
 def _native_dir_for(scene: str, ads_key: str) -> Path:
@@ -194,10 +192,7 @@ def _build_replay_from_native(
     if "first_collision_s" in native and abs(times[tick] - float(native["first_collision_s"])) > 1e-6:
         raise ValueError(f"Clock mismatch in {scene}: {times[tick]} != {native['first_collision_s']}")
 
-    yaws = actors["ego"][:tick, 2]
-    dyaw = _wrap_angle(np.diff(yaws))
-    flip_rate = float(np.mean(dyaw[:-1] * dyaw[1:] < -1e-5)) if len(dyaw) > 2 else 0.0
-    rms_ddyaw = float(np.sqrt(np.mean(np.diff(dyaw) ** 2))) if len(dyaw) > 1 else 0.0
+    flip_rate, rms_ddyaw = _steering_metrics(actors["ego"][:tick, 2])
 
     meta = {
         "slot": slot,
@@ -273,9 +268,7 @@ def _select_task_case(scene: str, ads_key: str) -> tuple[SimpleNamespace, dict]:
                 if tick < min_tick:
                     continue
                 yaws = np.asarray([fr["ego"][4] for fr in nat["trace"][:tick]], dtype=float)
-                dy = _wrap_angle(np.diff(yaws))
-                flips = float(np.mean(dy[:-1] * dy[1:] < -1e-5)) if len(dy) > 2 else 0.0
-                ddyaw = float(np.sqrt(np.mean(np.diff(dy) ** 2))) if len(dy) > 1 else 0.0
+                flips, ddyaw = _steering_metrics(yaws)
                 rank = (round(flips, 3), round(ddyaw, 4), -float(nat_weights[idx]), int(q["query"]))
                 if best_rank is None or rank < best_rank:
                     best_rank = rank
@@ -595,38 +588,21 @@ def _render_gif(
     return out_path
 
 
-def _render_atlas(
-    showcase_order: list[tuple[str, str]],
-    replays_by_key: dict[tuple[str, str], SimpleNamespace],
-    collision_rgb_by_key: dict[tuple[str, str], np.ndarray],
-) -> None:
-    """Export the 2x4 publication collision atlas matching INVARIANTS Rule 9 as 300 dpi PNG."""
+def view_key(case):
+    return f"{case['gif'].removesuffix('.gif')}_{case['case_index']}"
+
+
+def _save_contact_views(replays_by_key, collision_rgb_by_key):
+    """Keep only the eight native viewports on the original 300 dpi pixel grid."""
     apply_ieee_style()
     fig, grid = plt.subplots(
-        2,
-        4,
-        figsize=(WIDTH, 3.45),
-        gridspec_kw={"left": 0.02, "right": 0.98, "bottom": 0.120, "top": 0.825, "hspace": 0.48, "wspace": 0.085},
+        2, 4, figsize=(WIDTH, 3.45), dpi=PNG_DPI,
+        gridspec_kw={"left": .02, "right": .98, "bottom": .120, "top": .825, "hspace": .48, "wspace": .085},
     )
-    for col, ax in enumerate(grid[0]):
-        pos = ax.get_position()
-        fig.text(
-            pos.x0,
-            0.962,
-            "MetaDrive 3D chase camera" if col % 2 == 0 else "Bird's-eye view",
-            fontsize=8.0,
-            fontweight="bold",
-            va="top",
-            color=INK,
-        )
-
-    metas = []
-    for case_idx, key in enumerate(showcase_order):
-        scene, _ = key
-        cfg = SCENE_CONFIG[scene]
+    for i, key in enumerate(CANONICAL_SHOWCASE):
+        cfg = SCENE_CONFIG[key[0]]
         replay = replays_by_key[key]
-        metas.append(replay.source)
-        left, right = grid[case_idx // 2, (case_idx % 2) * 2 :][:2]
+        left, right = grid[i // 2, 2 * (i % 2):2 * (i % 2) + 2]
         img = collision_rgb_by_key[key]
         w, h = REPLAY_FRAME_SIZE
         rect = left.get_position()
@@ -649,44 +625,20 @@ def _render_atlas(
         update_vehicles(replay, replay.collision, add_vehicles(right, replay))
         _scale_bar(right, width)
 
-        panel_header(left, 2 * case_idx, cfg.get("atlas_title", cfg["title"]), dy=4.8)
-        panel_header(right, 2 * case_idx + 1, "", dy=4.8)
-        right.annotate(
-            f"{replay.source['ads']} · {replay.source['collision_time_s']:.1f} s · K = {replay.source['paid_query']}",
-            xy=(1.0, 1.0),
-            xycoords="axes fraction",
-            xytext=(0.0, 4.8),
-            textcoords="offset points",
-            ha="right",
-            va="bottom",
-            fontsize=6.6,
-            color=INK,
-            annotation_clip=False,
+    fig.canvas.draw()
+    rgba = np.asarray(fig.canvas.buffer_rgba())
+    views = {}
+    for i, key in enumerate(CANONICAL_SHOWCASE):
+        # Pixel boundaries of the chase camera and its matching metric plan.
+        y = (181, 617)[i // 2]
+        origins = ((43, 572), (1101, 1629))[i % 2]
+        views[view_key(replays_by_key[key].source)] = np.stack(
+            [rgba[y:y + 295, x:x + 488] for x in origins]
         )
-
-    corners = corner_segments((-1, -1), (1, 1), 0.68)
-    event = MplPath(np.reshape(corners, (-1, 2)), [MplPath.MOVETO, MplPath.LINETO, MplPath.LINETO] * 4)
-    handles = [
-        Line2D([], [], lw=0, marker="s", markersize=5.2, color=EGO, label="Ego ADS"),
-        Line2D([], [], lw=0, marker="s", markersize=5.2, color=TRAFFIC, label="Colliding vehicle"),
-        Line2D([], [], lw=0, marker="s", markersize=5.2, color=OTHER, label="Background traffic"),
-        Line2D([], [], lw=1.0, color=EGO, alpha=0.75, label="Recorded trail"),
-        Line2D([], [], lw=0, marker=event, mfc="none", mew=0.85, markersize=7.0, color=IMPACT, label="Native collision"),
-    ]
-
-    source_data = {"figure": "metadrive_collision_scenes", "cases": metas}
-    png_path, _ = save_manuscript_figure(
-        fig,
-        list(grid.flat),
-        "metadrive_collision_scenes",
-        source_data,
-        handles,
-        ncol=5,
-        legend_y=0.012,
-        legend_fontsize=7.0,
-        columnspacing=1.05,
-    )
-    print(f"[OK] atlas: {png_path}", flush=True)
+    plt.close(fig)
+    AUDITS_DIR.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(CONTACT_VIEWS, **views)
+    print(f"[OK] {CONTACT_VIEWS}", flush=True)
 
 
 def main() -> None:
@@ -748,20 +700,14 @@ def main() -> None:
                 flush=True,
             )
 
-    showcase_order = [
-        ("ramp_arrival_strata", "coptidice"),
-        ("two_vehicle_unsignalized_intersection", "cbf_qp"),
-        ("two_vehicle_t_junction_merge", "cbf_qp"),
-        ("two_vehicle_unprotected_left_turn", "frenet_lattice"),
-    ]
-    _render_atlas(showcase_order, replays_by_key, collision_rgb_by_key)
+    _save_contact_views(replays_by_key, collision_rgb_by_key)
 
     catalog = {
         "platform": "MetaDrive",
         "seed": SEED,
         "total_task_gifs": len(catalog_entries),
         "showcase_gifs": [
-            *(replays_by_key[key].source["gif"] for key in showcase_order),
+            *(replays_by_key[key].source["gif"] for key in CANONICAL_SHOWCASE),
             round_meta["gif"],
         ],
         "tasks": catalog_entries,

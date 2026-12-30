@@ -13,8 +13,10 @@
 | [tests/](tests/README.md) | 数值正确性、查询隔离、账本核验、配对统计与论文图件契约测试 |
 | [results/](results/README.md) | 封存登记、双平台原生真值库、模型权重、付费查询账本、自然驾驶密度与图件审校记录（清理前核对 [清洁规范](docs/CLEAN.md)） |
 | [figures/](figures/README.md) | 论文正式 `300 dpi PNG` 静态图件与双平台零步进轨迹回放 GIF |
+| [scripts/](scripts/) · [docs/colab_workflow.md](docs/colab_workflow.md) | Windows 远程 Colab 冒烟验证、`rclone` 数据总线授权与非破坏性同步脚本及工作流规范 |
 
 ## 2. 环境与常用检查
 
 - 在仓库根目录使用 Python 3.10 及以上版本，常规测试与定量绘图使用 `conda activate metadrive` 环境（`python -B -m pytest ...`）。
 - `MetaDrive` 3D 回放与原生画面渲染使用锁定的 `cache\metadrive_agents\runtime\Scripts\python.exe`（`MetaDrive 0.4.3 + Panda3D 1.10.13`）。
+- 远程 Colab 与 Drive 数据总线（见 [Colab 工作流](docs/colab_workflow.md)）：本机采用 Windows 原生 `rclone` + 浏览器/VS Code `Google.colab` 扩展（暂不安装 WSL2 或 `google-colab-cli`）。本项目专属根目录为 `gdrive:meta-learning-av-testing`，实验命名前缀为 `rmt-win-`；严禁读写 `gdrive:av-causal-risk`，严禁将 `rclone.conf` 或 `Client Secret` 写入仓库或日志。

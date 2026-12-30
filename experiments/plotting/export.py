@@ -1,7 +1,6 @@
 """Draw, check, and publish manuscript figures as 300 dpi PNGs."""
 
 from itertools import combinations
-from string import ascii_lowercase
 
 from matplotlib.text import Text
 from matplotlib.transforms import Bbox
@@ -9,19 +8,7 @@ from PIL import Image
 
 from experiments.plotting import PNG_DPI
 from experiments.plotting.style import plt
-from experiments.protocol import ROOT
 from experiments.storage import write_json
-
-FIGURES = ROOT / "figures/manuscript"
-AUDITS = ROOT / "results/unified_ablation/manuscript_evidence/figure_audits"
-
-
-def panel_label(ax, index, label=None, *, y=1.045):
-    ax.text(0, y, ascii_lowercase[index], transform=ax.transAxes,
-            ha="left", va="bottom", fontweight="bold", fontsize=8.5)
-    if label:
-        ax.annotate(label, (0, y), xycoords="axes fraction", xytext=(10, 0),
-                    textcoords="offset points", va="bottom", fontsize=7.5)
 
 
 def check_alignment(axes, pixels_per_point):
@@ -96,13 +83,8 @@ def check_text(fig, renderer, pixels_per_point):
             "text_labels": len(bounds), "minimum_font_pt": min(sizes, default=None)}
 
 
-def finish(fig, axes, name, handles=(), *, ncol=None, figures=None, audits=None):
-    if handles:
-        fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.015),
-                   ncol=ncol or len(handles), frameon=False, handlelength=2.25,
-                   columnspacing=1.35, borderaxespad=0)
-    figures = FIGURES if figures is None else figures
-    audits = AUDITS if audits is None else audits
+def finish(fig, axes, name, *, figures, audits):
+    """Validate the rendered panels and return the PNG path and saved audit."""
     figures.mkdir(parents=True, exist_ok=True)
     path = figures / f"{name}.png"
     temporary = path.with_suffix(".tmp")
@@ -122,9 +104,14 @@ def finish(fig, axes, name, handles=(), *, ncol=None, figures=None, audits=None)
                 raise ValueError(f"Wrong PNG resolution for {name}")
             raster = {"dpi": PNG_DPI, "size_px": list(image.size)}
         temporary.replace(path)
-        write_json(audits / f"{name}.json", {"alignment": alignment, "collision_audit": collision,
-                                           "raster": raster, "export_contract": f"{PNG_DPI} dpi PNG"})
-        return path
+        audit = {
+            "alignment": alignment,
+            "collision_audit": collision,
+            "raster": raster,
+            "export_contract": f"{PNG_DPI} dpi PNG",
+        }
+        write_json(audits / f"{name}.json", audit)
+        return path, audit
     finally:
         temporary.unlink(missing_ok=True)
         plt.close(fig)

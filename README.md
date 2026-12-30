@@ -36,7 +36,7 @@ python -B -m experiments.manifold_transfer.paper_statistics
 
 ## 论文图件
 
-在 `metadrive` 环境导出 11 张不依赖 Panda3D 的 `300 dpi PNG` 主图，同步输出源数据与排版审校 JSON。
+在 `metadrive` 环境导出[正文图与补图](figures/README.md)，同步输出源数据与排版审校 JSON。常规出图使用封存的原生视图，无需启动 Panda3D。
 
 ```powershell
 python -B -m experiments.plotting.manuscript

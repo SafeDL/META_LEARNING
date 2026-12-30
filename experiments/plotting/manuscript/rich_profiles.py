@@ -22,13 +22,13 @@ from experiments.plotting.manuscript.theme import (
 from experiments.plotting.style import WIDTH, plt
 
 
-def _task_means(rows: list[dict], methods: tuple[str, ...], metric: str, *, libraries: tuple[str, ...] | None = None) -> dict[str, list[float]]:
+def _task_means(
+    rows: list[dict], methods: tuple[str, ...], metric: str
+) -> dict[str, list[float]]:
     out: dict[str, list[float]] = {}
     for m in methods:
         buckets: dict[tuple, list[float]] = {}
         for r in rows:
-            if libraries is not None and r.get("library") not in libraries:
-                continue
             if m not in r["methods"] or metric not in r["methods"][m]:
                 continue
             key = (r.get("library", ""), r["ads"], r["scene"], r.get("version", ""))
@@ -46,7 +46,7 @@ def _draw_violin_box_scatter(
     ylabel: str,
     ylim: tuple[float, float],
     clip_upper: float | None = None,
-    seed: int = 11,
+    seed: int,
 ) -> dict[str, int]:
     """Draw vertical semi-transparent KDE violins + IQR boxes + jittered task dots."""
     rng = np.random.default_rng(seed)
@@ -72,10 +72,8 @@ def _draw_violin_box_scatter(
 
     for i, (arr, col, lbl) in enumerate(zip(plot_samples, colors, labels, strict=True)):
         q25, med, q75 = np.percentile(arr, [25, 50, 75])
-        # Jittered raw task points
         jx = pos[i] + rng.uniform(-0.14, 0.14, size=len(arr))
         ax.scatter(jx, arr, s=7.5, color=col, alpha=0.52, edgecolor="none", zorder=3)
-        # Inner IQR box + crisp white median line
         ax.bar(pos[i], q75 - q25, bottom=q25, width=0.18, color=col, edgecolor=INK, linewidth=0.55, alpha=0.88, zorder=4)
         ax.plot([pos[i] - 0.11, pos[i] + 0.11], [med, med], color="white", lw=1.35, zorder=5)
         if clip_upper is not None:
@@ -164,26 +162,30 @@ def draw_distribution_and_radar_profiles():
         projection="polar",
     )
 
-    radar_methods = ("manifold", "hyperbo", "huang_bo_rf", "atslg", "strict")
+    # Legend line widths and marker sizes in plotting order.
+    radar_methods = {
+        "manifold": (1.7, 3.5),
+        "hyperbo": (1.3, 3.0),
+        "huang_bo_rf": (1.3, 3.2),
+        "atslg": (1.3, 3.2),
+        "strict": (1.15, 4.0),
+    }
     dim_names = ("Main\nAURC", "Cold Start\n(t₀=5)", "Calib.\n(−NLL)", "Equal-Time\nHits", "Nat.\nW-AURC", "21D\nAURC")
-    raw_radar: dict[str, list[float]] = {m: [] for m in radar_methods}
-
+    raw_radar = {}
+    exposure = ne["groups"]["被动暴露 · 全部 74 项"]
+    high_dim = hd["groups"]["21D 内部配对"]
     for m in radar_methods:
-        # 1. Main A+B8 AURC
-        v1 = float(summary["rq1"]["A+B8"]["hyperbo"]["aurc"]["ours"] if m == "manifold" else summary["rq1"]["A+B8"][m]["aurc"]["reference"])
-        # 2. Cold-start A+B8 AURC
-        v2 = float(summary["cold_start"]["A+B8"]["hyperbo"]["aurc"]["ours"] if m == "manifold" else summary["cold_start"]["A+B8"][m]["aurc"]["reference"])
-        # 3. Calibration (-NLL on A+B8)
-        v3 = -float(summary["rq1"]["A+B8"]["hyperbo"]["nll"]["ours"] if m == "manifold" else summary["rq1"]["A+B8"][m]["nll"]["reference"])
-        # 4. Controlled equal-time measured hits
-        v4 = float(timing["mean"][m]["hits_measured"])
-        # 5. Passive naturalistic W-AURC (74 tasks)
-        g_ne = ne["groups"]["被动暴露 · 全部 74 项"]
-        v5 = float(g_ne["manifold vs hyperbo"]["w_aurc"]["ours"] if m == "manifold" else g_ne[f"manifold vs {m}"]["w_aurc"]["reference"])
-        # 6. 21D active AURC (B8)
-        g_hd = hd["groups"]["21D 内部配对"]
-        v6 = float(g_hd["21D.manifold vs 21D.hyperbo"]["aurc"]["ours"] if m == "manifold" else g_hd[f"21D.manifold vs 21D.{m}"]["aurc"]["reference"])
-        raw_radar[m] = [v1, v2, v3, v4, v5, v6]
+        # The paired reports store our values alongside each comparator.
+        comparator, side = ("hyperbo", "ours") if m == "manifold" else (m, "reference")
+        main = summary["rq1"]["A+B8"][comparator]
+        raw_radar[m] = [
+            float(main["aurc"][side]),
+            float(summary["cold_start"]["A+B8"][comparator]["aurc"][side]),
+            -float(main["nll"][side]),
+            float(timing["mean"][m]["hits_measured"]),
+            float(exposure[f"manifold vs {comparator}"]["w_aurc"][side]),
+            float(high_dim[f"21D.manifold vs 21D.{comparator}"]["aurc"][side]),
+        ]
 
     raw_mat = np.asarray([raw_radar[m] for m in radar_methods], dtype=float)
     mins = raw_mat.min(axis=0)
@@ -206,9 +208,12 @@ def draw_distribution_and_radar_profiles():
     ax_c.spines["polar"].set_linewidth(0.6)
 
     for idx_m, m in enumerate(radar_methods):
-        st = METHOD_STYLE[m]
         vals = np.concatenate([norm_mat[idx_m], [norm_mat[idx_m, 0]]])
-        ax_c.plot(angles_closed, vals, color=st["color"], ls=st["ls"], lw=1.7 if m == "manifold" else 1.15, marker=st["marker"], ms=3.0 if m == "manifold" else 2.4, zorder=st["zorder"])
+        ax_c.plot(
+            angles_closed, vals, **METHOD_STYLE[m],
+            lw=1.7 if m == "manifold" else 1.15,
+            ms=3.0 if m == "manifold" else 2.4,
+        )
         if m == "manifold":
             ax_c.fill(angles_closed, vals, color=HERO_CRIMSON, alpha=0.14, zorder=2)
 
@@ -216,7 +221,7 @@ def draw_distribution_and_radar_profiles():
     panel_header(ax_d, 3, "Per-scene 6D → 21D gradient contraction spectrum")
     sc_keys = ("MD-S1.21D", "MD-S2.21D", "MD-S3.21D", "MD-S4.21D")
     sc_lbls = ("MD-S1\nRamp", "MD-S2\nInter.", "MD-S3\nWeaving", "MD-S4\nL-Turn")
-    sig_means, noi_means, contrs = [], [], []
+    contrs = []
     rng_d = np.random.default_rng(37)
     x_d = np.arange(len(sc_keys), dtype=float)
     bw = 0.34
@@ -227,8 +232,6 @@ def draw_distribution_and_radar_profiles():
         sig, noi = per_dim[:6], per_dim[6:]
         sm, nm = float(sig.mean()), float(noi.mean())
         c_pct = 100.0 * float(g["contraction"])
-        sig_means.append(sm)
-        noi_means.append(nm)
         contrs.append(c_pct)
 
         ax_d.bar(x_d[i] - bw / 2, sm, width=bw * 0.88, color=HERO_CRIMSON, alpha=0.78, zorder=3)
@@ -257,13 +260,12 @@ def draw_distribution_and_radar_profiles():
     )
 
     handles = [
-        Line2D([], [], color=HERO_CRIMSON, lw=1.7, marker="o", ms=3.5, label="Ours"),
-        Line2D([], [], color=METHOD_STYLE["hyperbo"]["color"], ls=":", lw=1.3, marker="D", ms=3.0, label="HyperBO"),
-        Line2D([], [], color=METHOD_STYLE["huang_bo_rf"]["color"], ls="--", lw=1.3, marker="^", ms=3.2, label="Huang-BO-RF"),
-        Line2D([], [], color=METHOD_STYLE["atslg"]["color"], ls="-.", lw=1.3, marker="v", ms=3.2, label="ATSLG"),
-        Line2D([], [], color=METHOD_STYLE["strict"]["color"], ls=(0, (1.5, 1.5)), lw=1.15, marker="+", ms=4.0, label="Strict"),
-        Patch(facecolor=HERO_NAVY, alpha=0.45, edgecolor=INK, lw=0.5, label="Violin KDE + IQR box (a, b)"),
+        Line2D([], [], lw=width, ms=size, **METHOD_STYLE[method])
+        for method, (width, size) in radar_methods.items()
     ]
+    handles.append(
+        Patch(facecolor=HERO_NAVY, alpha=0.45, edgecolor=INK, lw=0.5, label="Violin KDE + IQR box (a, b)")
+    )
     source_data = {
         "figure": "distribution_and_radar_profiles",
         "panel_a_nll_medians": {m: round(float(np.median(nll_map[m])), 5) for m in nll_methods},

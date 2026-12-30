@@ -11,12 +11,12 @@ from matplotlib.transforms import Affine2D
 from PIL import Image
 
 from experiments.plotting.animation import save_gif
-from experiments.plotting.manuscript.theme import apply_ieee_style, save_manuscript_figure
-from experiments.plotting.style import WIDTH, plt
+from experiments.plotting.manuscript import RESULTS_DIR
+from experiments.plotting.manuscript.theme import apply_ieee_style
+from experiments.plotting.style import plt
 from experiments.protocol import ROOT
 from experiments.storage import read_json
 
-RESULTS_DIR = ROOT / "results/manifold_transfer"
 GIF_DIR = ROOT / "figures/scene_replays/highway"
 SPAN = 68.0
 INK = "#152F48"
@@ -207,31 +207,6 @@ def _legend():
     ]
 
 
-def draw_highway_collision_scenes():
-    """Export the first native collision in each run at a common metric scale."""
-    apply_ieee_style()
-    rows = [_load_highway_replay(spec) for spec in HIGHWAY_CASES]
-    heights = [r.y_bounds[1] - r.y_bounds[0] + .7 for r, _ in rows]
-    fig, axes = plt.subplots(4, 1, figsize=(WIDTH, 5.72), height_ratios=heights)
-    fig.subplots_adjust(left=.022, right=.978, top=.947, bottom=.088, hspace=.52)
-    for i, (ax, (replay, meta)) in enumerate(zip(axes, rows, strict=True)):
-        _road(ax, replay, replay.collision, replay.actors["ego"][replay.collision, 0], SPAN)
-        ax.annotate(f"{'abcd'[i]}    {meta['scene']}", (0, 1), xycoords="axes fraction",
-                    xytext=(0, 3), textcoords="offset points", va="bottom",
-                    color=INK, fontsize=9, fontweight="bold")
-        info = (f"{meta['ads']}    /    Ours K = {meta['paid_query']}    /    "
-                f"{meta['collision_time_s']:.2f} s    /    {meta['ego_speed_mps']:.1f} m/s")
-        ax.annotate(info, (1, 1), xycoords="axes fraction", xytext=(0, 3),
-                    textcoords="offset points", ha="right", va="bottom", color=INK, fontsize=7.7)
-    _bar(fig, .022, .035, .956 * 10 / SPAN, "10 m")
-    fig.legend(handles=_legend(), ncol=5, loc="center right", bbox_to_anchor=(.99, .035),
-               frameon=False, fontsize=7.6, columnspacing=1.1, handlelength=1.3, handletextpad=.4)
-    name = "highway_collision_scenes"
-    return save_manuscript_figure(
-        fig, axes, name, dict(figure=name, span_m=SPAN, trail_s=1, cases=[m for _, m in rows])
-    )
-
-
 def _animation_frame(replay, index, overview):
     """Compare an ego-centred view with a fixed view of the full recorded road."""
     meta = replay.source
@@ -292,5 +267,4 @@ def render_replays():
 
 
 if __name__ == "__main__":
-    draw_highway_collision_scenes()
     render_replays()
