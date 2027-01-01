@@ -9,10 +9,10 @@
 | [highway/catalog.py](highway/catalog.py) | 登记 8 个历史来源与 8 个同范式目标 ADS 的系统身份、控制范式、超参数与训练种子 |
 | [highway/factory.py](highway/factory.py)、[highway/contracts.py](highway/contracts.py) | 构造已登记控制器实例，生成绑定源码、权重与时钟的运行时身份契约 |
 | [highway/control.py](highway/control.py)、[highway/decision_interface.py](highway/decision_interface.py) | 定义纵向加速度与前轮转向限幅指令 `Control`，封装匿名可见世界接口 `DecisionInterface` |
-| [highway/rule.py](highway/rule.py)、[highway/optimization.py](highway/optimization.py)、[highway/planning.py](highway/planning.py)、[highway/search.py](highway/search.py) | 实现规则控制（`IDM/MOBIL`、`FVDM`）、优化规划（`Linear MPC`、`Nonlinear trajectory`）、离散搜索（`UCT`、`Beam`）及 20 Hz 匀速外推轨迹评估 |
+| [highway/rule.py](highway/rule.py)、[highway/optimization.py](highway/optimization.py)、[highway/planning.py](highway/planning.py)、[highway/search.py](highway/search.py) | 实现规则控制（`IDM-MOBIL`、`FVDM-Lane`）、优化规划（`Linear-MPC`、`Nonlinear-MPC`）、离散搜索（`UCT`、`Beam-Search`）及 20 Hz 匀速外推轨迹评估 |
 | [highway/learning.py](highway/learning.py)、[highway/train.py](highway/train.py) | 离散元动作映射（`DiscreteDriver`）及 `PPO`、`DQN` 策略加载与本地训练 |
-| [highway/public_agents.py](highway/public_agents.py)、[highway/adapted_agents.py](highway/adapted_agents.py)、[highway/public_shield.py](highway/public_shield.py) | 加载外部公开跨架构策略 `OnlineMC PPO`（含 Maude 形式化安全屏蔽）、`Social Attention DDQN` 与 `Highway Decision Transformer` |
-| [highway/continuous_sac.py](highway/continuous_sac.py) | 连续动作空间（纵向加速度 + 前轮转角）`Continuous SAC` 策略封装 |
+| [highway/public_agents.py](highway/public_agents.py)、[highway/adapted_agents.py](highway/adapted_agents.py)、[highway/public_shield.py](highway/public_shield.py) | 加载外部公开跨架构策略 `MC-PPO`（含 Maude 形式化安全屏蔽）、`Social-DDQN` 与 `Decision-Transformer` |
+| [highway/continuous_sac.py](highway/continuous_sac.py) | 连续动作空间（纵向加速度 + 前轮转角）`SAC` 策略封装 |
 | [highway/checkpoints/](highway/checkpoints/) | 保存同范式学习型策略权重（[checkpoints/collision/](highway/checkpoints/collision/)）与跨架构策略冻结权重（[checkpoints/public/](highway/checkpoints/public/)） |
 | [metadrive/published.py](metadrive/published.py)、[metadrive/macro_dqn.py](metadrive/macro_dqn.py)、[metadrive/planner_transfer.py](metadrive/planner_transfer.py) | 加载锁定的 MetaDrive 公开权重，适配 8 套平台 B 目标 ADS（`CBF-QP`、`Frenet-Lattice`、`IDM-MD`、`COptiDICE`、`Macro-DQN`、`CCPPO`、`CL-PPO`、`PPO-MD`）与 4 套历史源。[平台 B 场景与回放](../figures/scene_replays/README.md) |
 
@@ -32,9 +32,9 @@
 
 ## 二、跨架构异质控制器（4 跨范式目标）
 
-统一 12-ADS 基准包含 4 个跨范式目标：`OnlineMC PPO`、`Social Attention DDQN`、`Highway Decision Transformer` 与前瞻盲测准入的 `Continuous SAC`。[公开策略验收入口](../experiments/collection/public_ads/qualify.py) · [Continuous SAC 验收](../results/lifelong_transfer/qualification/continuous_sac/acceptance.json)
+统一 12-ADS 基准包含 4 个跨范式目标：`MC-PPO`、`Social-DDQN`、`Decision-Transformer` 与前瞻盲测准入的 `SAC`。[公开策略验收入口](../experiments/collection/public_ads/qualify.py) · [SAC 验收](../results/lifelong_transfer/qualification/continuous_sac/acceptance.json)
 
-### 1. 公开来源离散动作策略（`OnlineMC PPO`、`Social Attention DDQN`、`Decision Transformer`）
+### 1. 公开来源离散动作策略（`MC-PPO`、`Social-DDQN`、`Decision-Transformer`）
 
 由 `controllers.highway.public_agents.create(sut_id)` 每幕独立实例化，采集前通过 `experiments.collection.public_ads.qualify.verify_admitted(sut_id)` 核验。固定上游资产由准备命令写入 `cache/highway_agents/`，Python 依赖安装在实验环境中。
 
@@ -49,7 +49,7 @@ python -B -m experiments.collection.public_ads.qualify --verify online_mc_ppo so
 
 `experiments.collection.public_ads.prepare` 恢复并校验固定上游版本；`experiments.collection.public_ads.train <ADS_ID>` 以种子 `1301` 复现本地训练（拒绝覆盖 [checkpoints/public/](highway/checkpoints/public/) 中已登记权重）；`experiments.collection.public_ads.qualify <ADS_ID>` 核验五项正式驾驶课程并导出四个开发点回放。
 
-### 2. 连续动作策略（`Continuous SAC`）
+### 2. 连续动作策略（`SAC`）
 
 由 `controllers.highway.continuous_sac.create()` 加载冻结权重 `highway/checkpoints/public/continuous_sac/policy.pt`。策略在 `Box(-1, 1, shape=(2,))` 连续动作空间输出确定性均值动作，经仿射映射转化为纵向加速度 $a \in [-8.0, +3.0]\text{ m/s}^2$ 与速度约束前轮转角，并经 `DecisionInterface` 限幅。训练与准入核验入口为：
 

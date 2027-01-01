@@ -1,4 +1,4 @@
-"""Figure 10. Matched policy changes and regression outcomes."""
+"""Figure 7. Matched policy changes and regression outcomes."""
 
 import numpy as np
 from matplotlib.patches import Patch

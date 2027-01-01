@@ -1,6 +1,6 @@
 # 论文结果与复算资料
 
-先读 [双平台主结果](reports/discovery/benchmark_summary.md) 和 [机制与校准实验](reports/mechanisms/mechanism_calibration.md)。论文报告集中在 **[reports/](reports/)**，按研究问题分组。每份报告的同名机器可读结果保存在本地 `manifold_transfer/`，主汇总与等时测速为 JSON，其余为压缩 JSON。
+先读 [双平台主结果](reports/discovery/benchmark_summary.md) 和 [机制与校准实验](reports/mechanisms/mechanism_calibration.md)。论文报告集中在 **[reports/](reports/)**，按研究问题分组。26 份报告的机器可读结果保存在本地 `manifold_transfer/`，主汇总与等时测速为 JSON，其余为压缩 JSON。补表 S13–S18 的输入与回执另列在下文。
 
 | 研究问题 | 报告 |
 |---|---|
@@ -19,6 +19,27 @@
 | 历史联合反馈与目标碰撞反馈的非对称适配 | [门控干预](reports/mechanisms/mechanism_calibration.md) 对照固定初始权重、纯贝叶斯更新与族间动态门控。[失配分层](reports/robustness/mismatch_gating.md) 比较目标碰撞反馈与在线裕度门控 | 同时查看[源库稀释](reports/robustness/dilution_stress.md)、负迁移和最差任务，按队列区分显著差异与区间跨零的结果 |
 | 选例实验检验探索奖励中排除历史先验方差的影响 | [采集消融](reports/mechanisms/ablations.md) 对照完整方差、潜均值贪心和概率上置信界，结合[平台 B 消融](reports/mechanisms/platform_b_ablations.md) 核对 | 用[终步干预与多步校准](reports/mechanisms/mechanism_calibration.md) 区分选例效果和概率预测质量，用[主结果](reports/discovery/benchmark_summary.md) 核对预算内收益 |
 
+## 补充材料的取数范围
+
+补表 S1–S12 结合正文各研究问题的协议、模型与逐任务结果复核。S13–S18 使用本地 `manifold_transfer/p0_upgrade/` 下的独立结果。下表路径相对于该目录。带编号的名称沿用冻结登记。复算时保留原始文件，另选空目录接收新输出。
+
+| 补表 | 本地证据 | 取数边界 |
+|---|---|---|
+| S13 | `p0_1_matched_controls/summary.json.gz` | 980 个任务与种子组合。B0–B5 是自建对照。错配中 339 份重放与原始摘要分列。 |
+| S14 | `p0_2_gate_and_coupling/` 下的 `summary.json.gz`、`recovery.json` | 四级门控、训练耦合与来源复制。保留中断时间下限、已恢复行、原始账本和逐次计时。 |
+| S15 | `p0_3_offline_supervision/summary.json.gz` | 目标任务 980 个组合、历史留一 480 个折与种子组合。历史选型和既有池回溯分列。 |
+| S16 | `p0_4_full_covariance/` 下的 `summary.json.gz`、`t1.json`、`rq5_backfill_summary.json.gz` | 全协方差、逐点近似误差界、自然驾驶补充。保留 `paid/` 与 `run_smoke.json`，汇总单列了其中的 600 次查询。 |
+| S17 | `phase2a_contest/phase2a_decision.json`、`stage_r_u1v2/summary.json.gz` | 96 折中 91 个主折、95 个有效折。协同改进方案通过 12/13 项门槛，错配 AURC 增量 0.258 pp 低于 0.50 pp。两种位置奖励方案均未晋升。维持 A00，既有池回溯仅作补充。 |
+| S18 | `p2_1_naturalistic/summary.json.gz`、`p2_2_regression/summary.json.gz`、`p2_3_timing/summary.json.gz` | 自然驾驶条件分布、回归近似与全量锁线程计时。计时覆盖 2,776 条轨迹、1,072,648 次在线查询，与原先小样本单槽和并发计时分列。 |
+
+**分片原件。** `phase2a_contest/receipts/` 存放历史留一裁决的 24 个分片。`retrospective_receipts/` 存放回溯、自然驾驶和回归共 23 个分片，对应 980、126 和 1,891 个调度单元。每组保留 `progress.json` 和 `shards/` 下成对的压缩回执、完成标记。调度单元数不能直接当作独立任务数。每个标记记录硬件、时间、输入与代码快照摘要。两次运行的原始代码包未在本机找到，分片身份按已封存的裁决或汇总核对，不能以当前代码包代替原包。
+
+**输入范围。** 2026 年 12 月 31 日的本机冒烟只检验接口与分片设计，完整运行以回传回执为准。回溯共登记 11,926 项读取依赖，历史和目标输入清单分别含 32,249 和 356,765 个文件。`cache/colab_bundle/` 下的 `rmt-win-base-history`、`rmt-win-base-targets` 与两份分片任务清单是本地核验依赖。单线程调度估算、冒烟运行与正式实测计时分开。`phase2b_smoke/verified/` 下的回溯、自然驾驶、回归三例分别查询 720、180、48 次。三份 `audit.json` 记录本机实测 33.82、9.19、3.14 秒，新增物理调用均为零。`rmt-win-phase2b/manifest.json` 中的 23 片调度估算合计约 365 分钟，不得用于论文耗时比较。
+
+**回归口径。** 平台 A 的 5 种子重复独立于原登记种子 81001。平台 B 共 90 条长序列，5 条达标用量超过 200 次，4 条在达标前用过低秩预测，3 条的 Q90 改变。首次调用低秩预测为第 202 次决策，刷新次数不能替代实际使用次数。
+
+**回溯摘要差异。** 在 980 条匹配记录中，SAC 跟车制动错配任务的种子 11 有两份不同的付费摘要。总表以 `91b43ae0ae16ef71` 开头，本地对照和逐笔回执以 `2fad07cae831d9fe` 开头。目标库和主要指标一致，摘要差异原因未确认。两值分别保存在回溯行的 `sealed_hash` 与 `local_receipt_hash`，不得合并或覆盖。
+
 ## 哪些材料随 Git 保存
 
 - 26 份报告、[冻结配置](manifold_transfer/calibration_frozen.json)及摘要、[绘图数据、审校记录与回放索引](manifold_transfer/figure_data/)、[来源凭据](provenance/README.md)和 [SAC 验收记录](lifelong_transfer/qualification/continuous_sac/acceptance.json)及其四份原始 GIF。
@@ -32,12 +53,12 @@
 
 ### 复算范围
 
-在仓库根目录执行 `python -B -m experiments.manifold_transfer.paper_statistics`，可核对下表中的统计结果（从任务级记录重算各研究整块配对统计，并对 `F3b` 封存敏感性汇总与两轮盲筛停止摘要执行一致性核验）。双平台主基准包含 74 项任务、370 个任务与种子的组合，按 20 个 ADS 整块等权统计。独立重放时另行记录查询顺序、耗时与来源摘要。命令及环境见 [实验入口](../experiments/README.md)。
+在仓库根目录执行 `python -B -m experiments.manifold_transfer.paper_statistics`，可核对下表中的统计结果（从任务级记录重算各研究整块配对统计，并对 `F3b` 封存敏感性汇总与两轮盲筛停止摘要执行一致性核验）。该命令不覆盖补表 S13–S18 的新增对照和计时。双平台主基准包含 74 项任务、370 个任务与种子的组合，按 20 个 ADS 整块等权统计。独立重放时另行记录查询顺序、耗时与来源摘要。命令及环境见 [实验入口](../experiments/README.md)。
 
 | 研究问题 | 可以复算或核对的内容 | 逐笔复核与重放范围 |
 |---|---|---|
 | RQ1 失效发现与效率 | 主表、基线、冷启动、整块检验、等时窗 | 本文方法的 370 份主动发现账本完整。核对 71,400 次查询，用累计命中和任务碰撞总数复算出合并 AURC 0.43482。外部对照和冷启动另有缺口 |
-| RQ2 换权回归 | 双平台各 18 项真实换权任务、新增碰撞、长预算与低秩加速 | HighwayEnv 的选例序列与相邻版本真值可核对 Q90、AUC@500 和 new@100。MetaDrive 的原生记录、权重和任务指标保留，缺原始选例回执 |
+| RQ2 换权回归 | 双平台各 18 项真实换权任务、新增碰撞、长预算与低秩加速 | HighwayEnv 可用诊断序列与相邻版本真值核对 Q90、AUC@500 和 new@100。MetaDrive 保留原生记录、权重和任务指标。两平台原始回执均有缺口，详见下文 |
 | RQ3 机制与消融 | 表征和先验分离、门控、采集准则、多步校准 | 机制实验可核对 7,485 份完整查询账本（`F1` 3,300 + `F2` 1,920 + `F3a` 1,440 + `family_only_gate` 825；另有 `F3b` 210 条终步单步决策重建记录存于封存汇总，以及原 20 臂中 17 臂 4,080 条轨迹的分位盒复算）。原消融保留任务级记录和反馈摘要，部分选择器回执未保留 |
 | RQ4 失配与负迁移 | 范式留出、分层门控、极端稀释和受损任务 | 保留子集模型与任务级结果。部分失配参照只能核对封存指标，需要原始回执才能复核完整顺序 |
 | RQ5 自然驾驶分布 | 联合 GMM、历史源配比、被动暴露与倾斜采集 | 联合 GMM 可核对 8,640 份账本，主动暴露对照保留 215 份回执。另一个法规场景基准两轮盲筛均停止，正式任务数为零，未保留完整逐场景面板 |
@@ -49,7 +70,7 @@
 
 - 原始 `manifold_transfer/inputs.json.gz` 登记 8,996 个文件。本地 5,534 个文件与登记摘要一致，缺少 3,462 个。其中 **2,400 个涉及正式基线**，包括 GP50、Standardized Pooled GP 的结果与账本各 960 个文件，RGPE-Mean 的结果 480 个文件。另有 960 个内部联合对照文件、2 个旧回归文件、100 个补充反应式交通文件及单列的 4 个反应式交通执行库缺失。后者均不参与 74 项主基准选例。
 - **RQ1 按主动发现轨迹核对。** `naturalistic_exposure.json.gz` 另存主实验的 4,790 条轨迹摘要，包含本文方法和各平台适用对照。本地匹配 2,810 份原件，其中本文方法 370/370。缺少的 1,980 份对照原件中，720 份是上面三项基线各 240 份，另有 Huang-BO-RF、HyperBO、ATSLG 各 340 份和 HighwayEnv 严格无历史 240 份。三项基线的发现指标、共同前缀及原始回执摘要仍可交叉核对，两项 GP 另有 960 对结果与账本摘要可与独立成本记录核对。
-- **RQ2 按换权回归轨迹核对。** `lazy_nystrom_scaling.json.gz` 与 `metadrive_regression.json.gz` 各登记 10 种方法或推断变体。HighwayEnv 匹配 72/180 份原件，来自四项回归对照。本文方法的 18 份原始回执缺失，`mechanism_diagnostics.json` 另存完整的 14,165 次选例顺序、累计命中、新增命中与权重。MetaDrive 匹配 0/900 份原件，其中本文方法 90 份。76 份执行库索引、80,000 条原生记录和 135 条空路记录已核对。两平台受控串行计时另缺 12 和 30 份原件。`regression_scaling` 的 66 份回执只覆盖该项长预算干预，有些轨迹也用于低秩对比。
+- **RQ2 按换权回归轨迹核对。** `lazy_nystrom_scaling.json.gz` 与 `metadrive_regression.json.gz` 各登记 10 种方法或推断变体。HighwayEnv 匹配 72/180 份原件，来自四项回归对照。本文方法的 18 份原始回执缺失，`mechanism_diagnostics.json` 另存完整的 14,165 次选例顺序、累计命中、新增命中与权重。MetaDrive 匹配 0/900 份原件，其中本文方法 90 份。76 份执行库索引、80,000 条原生记录和 135 条空路记录已核对。两平台受控串行计时另缺 12 和 30 份原件。`regression_scaling` 登记的 66 份长预算干预回执在 `paid/regression_scaling/` 实存 0 份（54 条任务轨迹、12 条串行计时）。四项回归对照的 72 份原件属于复用来源，不填补这 66 份缺口。
 
 ### 已暂停的全量重放范围
 

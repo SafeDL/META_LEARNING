@@ -1,4 +1,4 @@
-"""Rich distribution & multi-metric profile figure: violins, 6-axis radar, and 21D spectrum."""
+"""Standalone distribution and radar diagnostic, outside the manuscript batch."""
 
 from __future__ import annotations
 
@@ -286,3 +286,7 @@ def draw_distribution_and_radar_profiles():
         legend_fontsize=6.9,
         columnspacing=1.10,
     )
+
+
+if __name__ == "__main__":
+    print(draw_distribution_and_radar_profiles()[0])

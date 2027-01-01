@@ -1,18 +1,16 @@
 """Evaluator-owned banks and paper controls for discovery and version regression."""
 import numpy as np
 
-from experiments.executions import ExecutionBank
 from experiments.initialization import initial_indices
 from experiments.low_rate.scoring import support
 from experiments.prediction_metrics import split_candidates
 from experiments.protocol import ROOT
 from experiments.resume import paid_feedback_hash
-from experiments.rss import trajectory_margin
 from experiments.scenarios import features
 from experiments.storage import read_json, sha256_file
 from testing_methods.history_transfer.joint_likelihood import MarginScale, build_sources
 
-from .folds import OUT, SEEDS
+from .folds import SEEDS
 
 HIGHWAY_PAID = ROOT / "results/lifelong_transfer/joint_likelihood/paid"
 A_PREDICTION = ("target_only_fair_joint", "pooled_history")
@@ -77,25 +75,6 @@ def discovery(library, scene, target, cases, domain, rows, model, sources, histo
                 durations=np.array([r["seconds"] for r in rows]), outside=masks["1.0"], support=info,
                 domain=domain, x=x, base=model, sources=sources, budget=180 if library == "B" else 200,
                 version="", seeds=SEEDS, previous=None, **extra)
-
-
-def highway_rows(root):
-    bank = ExecutionBank(root)
-    fingerprint = bank.snapshot_fingerprint
-    path = OUT/"measurements"/(fingerprint+".json.gz")
-    if path.exists():
-        return fingerprint, read_json(path)
-    rows = []
-    for case in bank.candidates:
-        execution = bank(case)
-        f, trace = execution.feedback, execution.trajectory
-        assert f.scenario_id == case.scenario_id and f.collision == bool(trace[-1]["collision"])
-        row = dict(collision=f.collision, wall_s=f.execution_s, seconds=trace[-1]["time_s"])
-        row["rss"] = trajectory_margin(trace)["minimum_margin"]
-        rows.append(row)
-    from experiments.storage import freeze
-    freeze(path, rows)
-    return fingerprint, rows
 
 
 def regression():

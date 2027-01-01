@@ -385,7 +385,7 @@ def draw_parameter_space_transfer_grid():
     a, b, c, d, e, f = axes.flat
     titles = ["Historical collisions", "Before target testing", "After 20 random tests",
               "Active tests 21–50", "Active tests 51–100",
-              f'Target truth  ·  {info["cut_in_case"]["pool_hits"]} / {info["cut_in_case"]["pool_size"]:,}']
+              f'Truth  ·  base rate {info["cut_in_case"]["pool_hits"]/info["cut_in_case"]["pool_size"]:.2%} ({info["cut_in_case"]["pool_hits"]}/{info["cut_in_case"]["pool_size"]:,})']
     for i, ax in enumerate(axes.flat):
         ax.set_label(chr(97 + i))
         panel_header(ax, i, titles[i], dy=15.4)

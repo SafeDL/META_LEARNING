@@ -1,4 +1,4 @@
-"""Figs. 7 and 8. Transfer components, fixed-prefix ranking and source adaptation."""
+"""Figs. 8 and 10. Transfer components, fixed-prefix ranking and source adaptation."""
 
 from __future__ import annotations
 
@@ -82,7 +82,7 @@ def transfer_components():
 
 
 def draw_ablations_and_contest():
-    """Fig. 7. Offline margins, ranking after 20 tests and conditional gains."""
+    """Fig. 8. Offline margins, ranking after 20 tests and conditional gains."""
     data = transfer_components()
     apply_ieee_style(printed_width_mm=152)
     fig = plt.figure(figsize=(WIDTH, 4.8))
@@ -137,7 +137,7 @@ def draw_ablations_and_contest():
     c.axvspan(3.51, 4.5, color="#F8F0EE", zorder=0)
     x = np.arange(5)
     for arm, label, color, marker, dx in (
-        ("raw_residual_with_source_prior", "Shared representation", HERO_NAVY, "o", -.15),
+        ("raw_residual_with_source_prior", "Shared manifold residual", HERO_NAVY, "o", -.15),
         ("embed_only_no_source_prior", "Source-specific priors", HERO_CRIMSON, "D", .15),
     ):
         entries = [v[arm] for v in data["effects_pp"].values()]
@@ -153,7 +153,7 @@ def draw_ablations_and_contest():
                        fontsize=8.8, color=color, weight="bold" if i == 4 else "normal")
     c.set(xlim=(-.5, 4.5), ylim=(-5, 7.5), yticks=[-4, -2, 0, 2, 4, 6], ylabel="ΔAURC (pp) ↑")
     c.set_xticks(x, ["Wide domain\nsparse (43)", "All mismatches\n(74)", "Naturalistic\npositive (42)",
-                     "Naturalistic\nsparse (20)", "Single-source\nmismatch (18)"])
+                     "Naturalistic\nsparse (20)", "Single-source\nmismatch\n(18; 5 blk)"])
     c.legend(loc="center left", bbox_to_anchor=(.015, -.39), frameon=False, ncol=2, columnspacing=1.6,
              handletextpad=.35, handlelength=1.2)
     c.text(.985, -.39, "95% paired ADS-block intervals", transform=c.transAxes,
@@ -217,7 +217,7 @@ def gate_data():
 
 
 def draw_dilution_and_mismatch():
-    """Fig. 8. Paired weight dynamics, losses to strict GP and contaminated retraining."""
+    """Fig. 10. Paired weight dynamics, losses to strict GP and contaminated retraining."""
     apply_ieee_style(printed_width_mm=152)
     data = gate_data()
     fig, axes = plt.subplots(2, 2, figsize=(WIDTH, 5.15))

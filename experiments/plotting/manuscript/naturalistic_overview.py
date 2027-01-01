@@ -264,7 +264,7 @@ def _extract_levelx_sample(
     return bg, tracks_px, crop, px_per_m
 
 
-def _draw_distribution(ax, values, col):
+def _draw_distribution(ax, values, col, unit=""):
     """All occupied cells plus 50/90% highest density regions on a shared bin grid."""
     from scipy.ndimage import gaussian_filter
 
@@ -280,7 +280,7 @@ def _draw_distribution(ax, values, col):
                 colors=["#AEDED3", "#348B85"], alpha=.85)
     ax.contour(x, y, density, levels=levels, colors=[TEAL_ADS, HERO_NAVY], linewidths=.62)
     ax.tick_params(labelsize=7.6, pad=1.5)
-    ax.text(.98, 1.035, f"n = {int(counts.sum()):,}", transform=ax.transAxes,
+    ax.text(.98, 1.035, f"n = {int(counts.sum()):,}{unit}", transform=ax.transAxes,
             ha="right", va="bottom", fontsize=7.65, color=INK)
 
 
@@ -324,7 +324,7 @@ def draw_naturalistic_datasets_and_results():
     for i, key in enumerate(("highD_CutIn", "exiD_Merging")):
         for col, title in enumerate(("Recorded", "Wide sampling", "Screened GMM")):
             ax = axes[3*i+col]
-            _draw_distribution(ax, grids[key], col)
+            _draw_distribution(ax, grids[key], col, "" if col else (" events", " frame-pairs")[i])
             ax.text(0, 1.045, title, transform=ax.transAxes, va="bottom", fontsize=8.05, weight="bold")
             if i == 0:
                 ax.set(xlim=(0, 121), ylim=(-14, 16), xticks=[0, 30, 60, 90, 120], yticks=[-10, 0, 10])

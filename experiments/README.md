@@ -18,6 +18,31 @@ python -B -m experiments.manifold_transfer.paper_statistics
 
 [回执模块](manifold_transfer/receipts.py) 负责整理选择器输出、付费反馈、账本摘要与新增物理执行次数。[HighwayEnv 三项基线](manifold_transfer/highway_baselines.py) 的独立回执保存在 `results/manifold_transfer/paid/highway_baselines/`。固定套件回归由评估端决定何时停止，复用已有回执时仍逐笔核验。
 
+## 补充实验与裁决
+
+| 用途 | 实现 |
+|---|---|
+| S13–S14 匹配对照、门控与训练耦合 | [同权限与同容量对照](manifold_transfer/p0_matched_controls.py) · [嵌套门控与耦合](manifold_transfer/p0_gate_and_coupling.py) |
+| S15–S16 离线监督和协方差 | [单因素干预与历史响应面](manifold_transfer/p0_offline_supervision.py) · [完整协方差与误差界](manifold_transfer/p0_full_covariance.py) |
+| S17 历史留一裁决与既有池回溯 | [历史竞赛](manifold_transfer/phase2a_contest.py) · [回溯](manifold_transfer/stage_r_u1v2.py) |
+| S18 自然驾驶、回归和实测开销 | [自然驾驶](manifold_transfer/p2_1_naturalistic.py) · [回归拆解](manifold_transfer/p2_2_regression.py) · [锁线程计时](manifold_transfer/p2_3_timing.py) |
+
+[分片汇总入口](manifold_transfer/phase2b_colab.py)先核对[输入与模型](manifold_transfer/phase2b_inputs.py)，再按[配对统计规则](manifold_transfer/phase2b_summary.py)处理历史竞赛后的回溯、自然驾驶和回归。离线复算依赖 `cache/colab_bundle/` 中的任务清单及两套输入摘要。冒烟测试用 `smoke --out-dir` 指向临时目录，切勿将试跑结果写进正式汇总目录。
+
+### 只读核对历史裁决与回溯汇总
+
+在仓库根目录用下列 PowerShell 命令将新输出写入独立临时目录。历史留一进程只允许读取登记历史输入，先把该批历史回执单独复制到临时目录。回溯使用封存记录中的分片实现摘要，聚合器与分片执行器分别登记。
+
+```powershell
+$base = 'results/manifold_transfer/p0_upgrade'
+$work = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString('N')))
+Copy-Item -LiteralPath "$base/phase2a_contest/receipts" -Destination "$work/history" -Recurse
+python -B -m experiments.manifold_transfer.phase2a_contest aggregate --shards-dir "$work/history" --out-dir "$work/decision"
+python -B -m experiments.manifold_transfer.phase2b_colab aggregate --shards-dir "$base/retrospective_receipts" --out-root "$work/replay" --code-sha256 cebc0cf8a1df95ab74250a5ecd23a27fa595b9463b35e34638a95bd4d2610d83 --expected-impl-sha256 ccdfbcd0d8a52afec05a9865fed8539c40eebbd34627d59b68fa71244641a535
+```
+
+裁决比对 `phase2a_decision.json` 的内容和原始摘要。回溯按相同子目录比对三份解压后的 `summary.json.gz`，包括来源、分母、逐项误差和整块统计。两次聚合均无需启动仿真。
+
 ## 缺失回执的隔离重放
 
 **全量队列已暂停。** 论文定向补充实验已完成并归档至[实验记录](../docs/EXPERIMENTS.md)。在仓库根目录运行以下只读命令，查看各阶段进程、最近一次日志的通过与失败数，或已封存索引的回执数。未封存的试运行记录需直接核对文件。

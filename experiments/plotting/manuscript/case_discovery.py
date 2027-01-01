@@ -119,7 +119,7 @@ def draw_case_discovery():
                       label=LABELS[a]) for a in ARMS]
     handles.extend([Patch(facecolor=PREFIX, label="Shared prefix"),
                     Line2D([], [], ls="none", marker="*", color=GOLD, mec=INK, mew=.58,
-                           ms=8.5, label="Fig. 4 case")])
+                           ms=8.5, label="Case test (as Fig. 6)")])
     fig.text(.5, .022, "Hit counts at 100 tests compare Ours with HyperBO, in that order.",
              fontsize=7.9, ha="center", color=GRAY)
     return save_manuscript_figure(fig, list(grid.flat), NAME, data, handles, supplement=True,

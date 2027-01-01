@@ -71,7 +71,7 @@ def draw_acquisition_tradeoff():
     ax, bx = fig.add_subplot(gs[1, :2]), fig.add_subplot(gs[1, 2:])
     x, y = projected(case["ego_speed_mps"], case["closing_speed_mps"])
     truth = np.asarray(case["collision"])
-    panel_header(top[0], 0, "Cut-in    ·    Decision-Transformer    ·    First 100 tests", dy=24)
+    panel_header(top[0], 0, "Cut-in    ·    Decision-Transformer    ·    6D encoded (12 clusters)    ·    First 100 tests", dy=24)
     for j, (a, arm) in enumerate(zip(top, ARMS)):
         name = ARMS[arm]
         idx = np.asarray(case["queries"][arm][:100])
@@ -115,7 +115,7 @@ def draw_acquisition_tradeoff():
                                                                HERO_CRIMSON, OCHRE_ADS]):
         ax.scatter(u, v*100, color=c, marker=marker, s=27, edgecolors="white", lw=.5, zorder=4)
         ax.annotate(name, (u, v*100), xytext=(lx, ly), va="center", fontsize=8.3, color=c,
-                    weight="bold", arrowprops=dict(arrowstyle="-", lw=.55, color=c, shrinkB=3))
+                    weight="bold", arrowprops=dict(arrowstyle="-", lw=.5, ls=(0, (1.2, 1.6)), color="#7B8794", shrinkA=2, shrinkB=3))
     panel_header(bx, 2, "Acquisition terms    ·    Same run as a")
     steps = np.arange(21, 201)
     bx.plot(steps, data["center"], color=HERO_NAVY, lw=1.1, label="Latent mean")

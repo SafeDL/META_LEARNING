@@ -10,20 +10,20 @@ from experiments.plotting.manuscript import AUDITS_DIR, FIGURES_DIR, SUPPLEMENT_
 from experiments.plotting.manuscript.theme import _find_forbidden_hits
 from experiments.protocol import ROOT
 
-AUDITED_FIGURES = (
+MANUSCRIPT_FIGURES = (
     "framework_overview",
+    "closed_loop_evaluation_tasks",
     "discovery_and_efficiency",
+    "parameter_space_transfer_grid",
     "cross_platform_regression",
     "ablations_and_contest",
-    "dilution_and_mismatch",
     "acquisition_tradeoff",
+    "dilution_and_mismatch",
+    "naturalistic_datasets_and_results",
     "naturalistic_exposure",
     "robustness_and_highdim",
-    "parameter_space_transfer_grid",
-    "naturalistic_datasets_and_results",
-    "distribution_and_radar_profiles",
-    "closed_loop_evaluation_tasks",
 )
+AUDITED_FIGURES = MANUSCRIPT_FIGURES + ("distribution_and_radar_profiles",)
 SUPPLEMENTS = ("case_discovery", "feedback_transfer", "naturalistic_simulator_executions")
 EXPECTED_MANUSCRIPT_PNGS = {f"{n}.png" for n in AUDITED_FIGURES}
 EXPECTED_SHOWCASE_GIFS = {
@@ -41,7 +41,14 @@ EXPECTED_TASK_GIF_COUNTS = {
 }
 
 
-def test_v13_method_artwork_is_lossless_and_distinct():
+def test_manuscript_batch_order():
+    from experiments.plotting.manuscript.__main__ import BUILDERS
+
+    # The two author diagrams and the native 3D plate have separate sources.
+    assert tuple(name for name, _ in BUILDERS) == MANUSCRIPT_FIGURES + SUPPLEMENTS[:2]
+
+
+def test_method_artwork_is_lossless_and_distinct():
     """Preserve the two author-supplied diagrams without a Word dependency in CI."""
     from experiments.storage import sha256_file
 

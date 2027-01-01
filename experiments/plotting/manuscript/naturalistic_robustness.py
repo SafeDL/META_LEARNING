@@ -66,7 +66,7 @@ def draw_naturalistic_exposure():
     styles = {
         "manifold": ("Ours", HERO_CRIMSON, "-", "o"),
         "no_offline_rss": ("No offline RSS", "#B36222", "--", "v"),
-        "hyperbo": ("HyperBO", HERO_NAVY, "--", "s"),
+        "hyperbo": ("HyperBO§", HERO_NAVY, "--", "s"),
         "gp50": ("GP50", PLUM_BO, "-.", "^"),
         "pooled": ("Pooled GP", TEAL_ADS, ":", "D"),
         "strict": ("Strict target-only GP", SLATE_CTRL, "-", "P"),
@@ -86,12 +86,15 @@ def draw_naturalistic_exposure():
     b.axvspan(0, 5, color="#DFE5EB")
     b.text(13, 46, f"{data['cold']['zero']} of {data['cold']['n']} runs had no hits\nin the first 5 tests",
            color=INK, fontsize=8.15, va="center", linespacing=1.35)
+    hits_end = {k: v[-1] for k, v in data["cold"]["hits"].items()}
+    b.text(13, 30, f"Final hits at test 180\nOurs {hits_end['manifold']:.2f}\nHyperBO {hits_end['hyperbo']:.2f}",
+           color=INK, fontsize=8.15, va="center", linespacing=1.35)
     for arm, y in data["cold"]["hits"].items():
         name, color, ls, marker = styles[arm]
         b.plot(range(181), y, lw=1.52, color=color, ls=ls, marker=marker, ms=3.3,
                markevery=[20, 50, 100, 180], clip_on=False)
         above = arm == "manifold"
-        b.text(178, y[-1]+(1.6 if above else -10.3), f"{name}  {y[-1]:.2f}", color=color,
+        b.text(178, y[-1]+(1.6 if above else -10.3), f"{name.rstrip(chr(167))}  {y[-1]:.2f}", color=color,
                ha="right", va="bottom" if above else "top", fontsize=8.5, weight="bold")
     b.set(xlim=(0, 180), xticks=[0, 20, 50, 100, 150, 180], ylim=(0, 56),
           ylabel="Mean cumulative hits ↑", xlabel="Target tests")
@@ -101,6 +104,7 @@ def draw_naturalistic_exposure():
                      ncol=7, frameon=False, handlelength=1.58, handletextpad=.38,
                      columnspacing=1.05, fontsize=7.8)
     fig.canvas.draw()
+    fig.text(.049, .018, "§ Non-native Bernoulli probability proxy (transplanted HyperBO).", fontsize=7.4, color=INK)
     fig.text(.049, .566, "Method", va="center", fontsize=7.8, weight="bold")
     fig.text(.049, .532, "NLL at 100", va="center", fontsize=7.8, weight="bold")
     for label, (arm, values) in zip(key.get_texts(), data["nll"].items()):
@@ -112,7 +116,7 @@ def draw_naturalistic_exposure():
     x = np.arange(len(names))
     for j, (arm, y) in enumerate(data["aurc"].items()):
         name, color, ls, marker = styles[arm]
-        c.scatter(x+.173*(j-1.5), y, marker=marker, s=24, color=color, label=name, linewidths=.4,
+        c.scatter(x+.173*(j-1.5), y, marker=marker, s=24, color=color, label=name.rstrip(chr(167)), linewidths=.4,
                   edgecolors="white")
     c.set_xticks(x, names, fontsize=7.45)
     c.set(xlim=(-.55, 5.55), ylim=(.08, .635), yticks=[.1, .2, .3, .4, .5, .6], ylabel="Mean AURC ↑")

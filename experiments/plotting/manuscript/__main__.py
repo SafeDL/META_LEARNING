@@ -23,9 +23,6 @@ from experiments.plotting.manuscript.naturalistic_robustness import (
     draw_naturalistic_exposure,
     draw_robustness_and_highdim,
 )
-from experiments.plotting.manuscript.rich_profiles import (
-    draw_distribution_and_radar_profiles,
-)
 from experiments.plotting.manuscript.transfer_surfaces import (
     draw_parameter_space_transfer_grid,
 )
@@ -35,14 +32,13 @@ BUILDERS = (
     ("closed_loop_evaluation_tasks", draw_closed_loop_evaluation_tasks),
     ("discovery_and_efficiency", draw_discovery_and_efficiency),
     ("parameter_space_transfer_grid", draw_parameter_space_transfer_grid),
-    ("ablations_and_contest", draw_ablations_and_contest),
-    ("dilution_and_mismatch", draw_dilution_and_mismatch),
-    ("acquisition_tradeoff", draw_acquisition_tradeoff),
     ("cross_platform_regression", draw_cross_platform_regression),
+    ("ablations_and_contest", draw_ablations_and_contest),
+    ("acquisition_tradeoff", draw_acquisition_tradeoff),
+    ("dilution_and_mismatch", draw_dilution_and_mismatch),
     ("naturalistic_datasets_and_results", draw_naturalistic_datasets_and_results),
     ("naturalistic_exposure", draw_naturalistic_exposure),
     ("robustness_and_highdim", draw_robustness_and_highdim),
-    ("distribution_and_radar_profiles", draw_distribution_and_radar_profiles),
     ("case_discovery", draw_case_discovery),
     ("feedback_transfer", draw_feedback_transfer),
 )

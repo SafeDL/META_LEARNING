@@ -2,12 +2,12 @@
 
 | 目录 | 读者用途 | 内容 |
 |---|---|---|
-| [manuscript/](manuscript/) | 中文修订稿 v13 正文 | 脚本绘制的图 1、4–14，统一导出为 300 dpi PNG |
-| [methods/](methods/) | 第四章方法图原件 | 从 v13 原样提取的图 2、3，保留 600 dpi PNG 和原有宽高比 |
+| [manuscript/](manuscript/) | 正文定量图与框架图 | 图 1、4–13 的脚本导出版本，另存一张分布诊断图，均为 300 dpi PNG |
+| [methods/](methods/) | 方法图原件 | 图 2、3 与当前正文嵌入图逐字节一致，保留 600 dpi PNG 和原有宽高比 |
 | [supplementary/](supplementary/) | 案例与机制复核 | [S1 八例发现曲线](supplementary/case_discovery.png)、[S2 反馈前后配对分析](supplementary/feedback_transfer.png)、[S3 四域自然驾驶执行](supplementary/naturalistic_simulator_executions.png) |
 | [scene_replays/](scene_replays/README.md) | 查看某个测试用例如何发生碰撞 | [HighwayEnv](scene_replays/highway/) 4 段与 [MetaDrive](scene_replays/metadrive/) 33 段原生记录回放 |
 
-下表按正文图号排列。正文和补图的编号独立。方法图以稿件中的图注和内容为准，早期设计稿的文件名与 v13 的图号不一致。
+下表按中文修订稿 v14 的实际图号排列。正文共 13 张图，补图 S1–S3 单列。图 1 的稿内版为 2160 × 1078，脚本导出版为 2160 × 1395。校稿以正文嵌入版为准，勿直接覆盖。
 
 | 正文图 | 主要证据 |
 |---|---|
@@ -17,14 +17,15 @@
 | [4　双平台环境与任务](manuscript/closed_loop_evaluation_tasks.png) | 八类交通交互与 74 项任务的碰撞稀疏程度 |
 | [5　有限预算碰撞发现](manuscript/discovery_and_efficiency.png) | 累计召回、关键预算命中数、等时收益 |
 | [6　历史风险迁移](manuscript/parameter_space_transfer_grid.png) | 切入场景中四个阶段的真实预测与查询落点 |
-| [7　共享表征与分源先验](manuscript/ablations_and_contest.png) | RSS、排序与五组条件消融 |
-| [8　动态门控与负迁移](manuscript/dilution_and_mismatch.png) | 正常与错配历史下的分支权重和负迁移任务数 |
+| [7　版本回归](manuscript/cross_platform_regression.png) | 残留、修复和新增碰撞，达到 90% 召回所需的查询次数 |
+| [8　共享表征与分源先验](manuscript/ablations_and_contest.png) | RSS、排序与五组条件消融 |
 | [9　主动选例](manuscript/acquisition_tradeoff.png) | 查询分布、探索奖励和碰撞簇覆盖 |
-| [10　版本回归](manuscript/cross_platform_regression.png) | 残留、修复和新增碰撞，达到 90% 召回所需的查询次数 |
+| [10　动态门控与负迁移](manuscript/dilution_and_mismatch.png) | 正常与错配历史下的分支权重和负迁移任务数 |
 | [11　自然驾驶分布](manuscript/naturalistic_datasets_and_results.png) | 四域航拍、参数分布及独立录像验证 |
 | [12　少样本验证](manuscript/naturalistic_exposure.png) | 自然驾驶分布下的留出预测与冷启动发现 |
 | [13　噪声与高维](manuscript/robustness_and_highdim.png) | 反馈扰动、输入梯度和冗余特征 |
-| [14　综合轮廓](manuscript/distribution_and_radar_profiles.png) | 原图保留。图 14(a) 在估计密度和四分位数前将 59 个值截断到 0.86。[七种方法的原始任务均值](../results/manifold_transfer/figure_data/feedback_evidence.json)见 `nll_at_20_by_task` |
+
+[综合轮廓](manuscript/distribution_and_radar_profiles.png) 单独用于诊断，不在正文图序内。子图 (a) 在估计密度和四分位数前将 59 个值截断到 0.86。[七种方法的原始任务均值](../results/manifold_transfer/figure_data/feedback_evidence.json)见 `nll_at_20_by_task`。
 
 ## 正文图的读法
 

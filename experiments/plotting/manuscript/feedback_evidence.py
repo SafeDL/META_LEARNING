@@ -121,7 +121,7 @@ def export_feedback():
         print(display, len(cohort), flush=True)
     if len(rows) != 370 or len({(r["scene"], r["ads"], r["seed"]) for r in rows}) != 370:
         raise ValueError("Incomplete feedback study")
-    # Preserve the untruncated task means behind Fig. 14(a) alongside the same holdouts.
+    # Keep the untruncated task means for the separate distribution diagnostic.
     if len(nll) != 74 or any(len(values) != len(SEEDS) for values in nll.values()):
         raise ValueError("Missing matched NLL values")
     raw_nll = [dict(scene=scene, ads=ads, nll=dict(zip(NLL_ARMS, np.mean(values, axis=0), strict=True)))
