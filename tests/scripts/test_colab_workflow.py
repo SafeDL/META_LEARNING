@@ -3,6 +3,7 @@ import gzip
 import hashlib
 import io
 import json
+import shutil
 import tarfile
 from pathlib import Path
 
@@ -86,7 +87,6 @@ out = pathlib.Path(os.environ['COLAB_OUT_DIR'])
     query_ledger=[],max_error=1e-14, binary_only=True, index=sys.argv[1])))
 """)
     d = tmp_path/"drive"
-    import shutil
     b.build_code(src)
     shutil.copytree(src/"cache/colab_bundle", d/"datasets")
     for kind, name in [(b.HISTORY, b.M+"contest.json.gz"), (b.TARGETS, b.M+"evaluation.json.gz")]:
@@ -119,7 +119,21 @@ def invoke(d, *extra, flush=None):
                    *extra], flush_hook=flush)
 
 
-def test_run(drive, capsys):
+@pytest.fixture
+def packed_drive(drive):
+    for base in ("history", "targets"):
+        pack_fixture(drive, base)
+    return drive
+
+
+def test_missing_volume_index_stops_before_staging_loose_files(drive):
+    with pytest.raises(FileNotFoundError, match="volume_manifest.json"):
+        invoke(drive, "--dry-run")
+    assert not list((drive.parent / "work").glob("repo-*/results"))
+
+
+def test_run(packed_drive, capsys):
+    drive = packed_drive
     root = drive/"checkpoints/rmt-win-test"
     shards = root/"shards"
     assert invoke(drive, "--dry-run", "--mount-base", "history+targets") == 0
@@ -169,7 +183,7 @@ def test_isolation(tmp_path):
             r.validate_isolation(path, name)
 
 
-def test_notebook():
+def test_notebook(packed_drive, capsys):
     text = (Path(__file__).resolve().parents[2]/"scripts/colab_launcher.ipynb").read_text(encoding="utf8")
     nb = json.loads(text)
     assert nb["nbformat"] == 4 and "rmt-win-" in text
@@ -180,6 +194,19 @@ def test_notebook():
     for c in cells:
         assert c["execution_count"] is None and not c["outputs"]
         compile("".join(c["source"]), "launcher", "exec")
+    summary = compile("".join(cells[-1]["source"]), "summary", "exec")
+
+    def check_summary(mod, completed):
+        exec(summary, dict(ROOT=packed_drive, EXP_NAME="rmt-win-test", SHARD_MOD=mod,
+                           DRY_RUN=False, flushed=False, runner=r, json=json))
+        assert f"'completed': {completed}" in capsys.readouterr().out
+
+    assert invoke(packed_drive) == 0
+    check_summary("0/1", ["0", "1", "2"])
+    assert invoke(packed_drive, "--shard-mod", "0/2") == 0
+    assert invoke(packed_drive, "--shard-mod", "1/2") == 0
+    check_summary("0/2", ["0", "2"])
+    check_summary("1/2", ["1"])
 
 
 def test_reject_modified_archive_and_history_injection(drive):
@@ -324,7 +351,8 @@ def test_unsafe_tar(tmp_path, name, kind):
     assert not (tmp_path/"evil.txt").exists()
 
 
-def test_verify_pull_mixed_hardware_policy(drive, capsys):
+def test_verify_pull_mixed_hardware_policy(packed_drive, capsys):
+    drive = packed_drive
     root = drive/"checkpoints/rmt-win-test"
     shards = root/"shards"
     assert invoke(drive) == 0

@@ -1,6 +1,6 @@
-# Windows 本机 + Google Colab 高速协同实验工作流（R2 攻坚与公有仓库保密版）
+# Windows 与 Google Colab 协同实验
 
-本文档记录 `META_LEARNING`（`risk-manifold-transfer`）在 **Windows 本机（免 WSL2）** 下，面向**公有 GitHub 仓库保密要求**与大规模实验四目标（充分利用云端算力、极限压缩通信、释放本机压力、预防 12h / 24h 自动收回），采用 **全私有 Google Drive 单总线 + 原子分片断点续跑** 协同推进新版 [current_exp.md](current_exp.md)（v3：`Wave 1 → Wave 2 → Wave 3`）的完整工程规范。
+本机通过项目专用的 Google Drive 目录传输代码、封存输入和计算结果。Colab 在本地 SSD 上按分片运行，回传后在本机核验。本文说明 [R2 实验方案](current_exp.md) 的环境、任务分配与复算要求。
 
 ---
 
@@ -31,14 +31,13 @@
 
 ### 2.1 初始化与状态检查
 
-若本机已配通 `rclone` 且 `gdrive:meta-learning-av-testing` 下四个标准子目录已存在，直接执行状态检查即可跳过授权：
+授权与同步共用 [项目目录配置](../scripts/colab_drive.ps1)。已有授权时，先查远端状态。
 
 ```powershell
-# 检查本机 rclone 与云端隔离目录状态
 .\scripts\colab_sync.ps1 -Action status
 ```
 
-首次授权或迁移新机器时运行交互式初始化（若无图形浏览器可附加 `-NonInteractiveBrowser`）：
+首次授权或迁移到新机器时，运行交互式初始化。无图形浏览器时附加 `-NonInteractiveBrowser`。
 
 ```powershell
 .\scripts\colab_auth_init.ps1
@@ -69,11 +68,11 @@ os.environ["COLAB_EXP_NAME"] = "rmt-win-smoke"
 
 ---
 
-## 3. 云端现存无损底座盘点与 `< 5 MB` 增量代码策略（本轮零重传大底座）
+## 3. 只读输入与代码快照
 
-> **核心原则（完整保真优先于传输体积 + 无损归档防 API 限流）：** 凡实验、复算或联合分布检验所需的封存输入，一律按仓库原目录结构与原字节无损打包为未压缩、确定性 `.tar` 分卷上传，确保 Colab 容器本地 SSD 解压后直接通过原生 `sha256_file` 校验，**严禁为省空间删字段、改格式或牺牲保真度**。仅排除完全不参与云端计算的无关内容（`cache/`、`manuscript/`、`figures/`、`docs/references/` 及确实不读取的航拍栅格/地图）。
+封存输入按原路径和原始字节打包为未压缩的 `.tar` 分卷。保留所有复算字段。分卷清单缺失时停止暂存，待清单发布后再启动。
 
-### 3.1 2027-01-02 实测 Drive `datasets/` 已就绪资产清单（全部永久复用，无需重传）
+### 3.1 已登记的 Drive 资源（2027-01-02）
 
 | Drive `datasets/` 目录 | 内容与用途 | 状态 / 体积 |
 |---|---|---|
@@ -99,24 +98,19 @@ os.environ["COLAB_EXP_NAME"] = "rmt-win-smoke"
 | `metrics/rmt-win-r2-<mod>/` | 紧凑聚合指标 JSON / CSV 摘要（通常 `< 5 MB`） | 每模块完成后优先 `pull` 决策 |
 | `logs/rmt-win-r2-<mod>/` | 冒烟回执、运行日志与硬件/环境指纹元数据 | 按需 `pull` 核验与排障 |
 
-### 3.3 仿真底座使用方法（Linux Python 3.10 无头环境）
+### 3.3 仿真环境
 
-`R2-W1A..W1D` 纯数值/轨迹解析分片遵循**零 `gym/metadrive` 兼容原则**，直接运行于 Colab 现役系统 Python/PyTorch 镜像。仅 `R2-W2A / R2-W2B`（及可选 `W2C` 的 `MD-S3` 重抽）须挂载 `rmt-win-sim-env`（`colab_launcher.ipynb` 置 `MOUNT_SIM_ENV = True`，`HighwayEnv` 不上传由 `pip` 锁 `1.9.1`）：
+`R2-W1A` 至 `W1D` 在 Colab 系统 Python 与 PyTorch 环境运行，无需安装模拟器。`R2-W2A`、`W2B` 和可选的 `W2C` 中的 `MD-S3` 重抽使用 [Colab 启动器](../scripts/colab_launcher.ipynb) 的 `MOUNT_SIM_ENV = True`。启动器为这些分片准备独立的 Python 3.10 无头环境，依赖版本以启动器的安装单元为准。
 
-```bash
-uv venv --python 3.10 /content/venv_sim
-uv pip install --python /content/venv_sim/bin/python panda3d==1.10.16 panda3d-gltf==0.13 gymnasium==0.29.1 gym==0.26.0 highway-env==1.9.1 stable-baselines3==2.3.0 torch numpy scipy pyyaml pillow opencv-python-headless shapely requests matplotlib yapf tqdm progressbar lxml psutil filelock Pygments mediapy pygame
-# 暂存底座后（runner.stage_sim_env：SHA-256 校验 -> 安全解包）
-uv pip install --python /content/venv_sim/bin/python --no-deps -e /content/work/_sim/metadrive
-```
+启动器与 `rmt-win-code` 快照配套使用。每份代码副本在自身的 `sim_src/metadrive/` 下加载源码，在 `cache/metadrive_agents/` 下读取登记权重。首次解包后逐文件核验，成功后才写入本地清单。同一副本再启动时复核清单和文件，重新暂存代码后需在新副本中一并暂存仿真输入。
 
-`colab_runner.py run --mount-sim-env --sim-python /content/venv_sim/bin/python` 自动解压 `sim_src/metadrive/` 至 `work/_sim/metadrive`、权重至暂存仓库 `cache/metadrive_agents/` 并加入 `PYTHONPATH`。物理分片输出须含 `nonfinite`/`new_physical_calls`，回拉验核须加 `verify-pull --allow-physical`。
+命令行入口为 `colab_runner.py run --mount-sim-env --sim-python /content/venv_sim/bin/python`。物理分片须记录 `nonfinite` 和 `new_physical_calls`，拉回后使用 `verify-pull --allow-physical` 核验。
 
-**已通过之 Colab 无头冒烟校准记录（2027-01-01，供本轮直接参照）：** Colab 高 RAM CPU 运行时（`Ubuntu 24.04.5 LTS`、`8 vCPU`、`Python 3.10.22`、`Panda3D 1.10.16`、`MetaDrive 0.4.3`）一次完成 4 回合 / 234 步冒烟（`exit 0`，`64.17 s`），`8/8` 登记权重 SHA-256 一致，`4/4` 布尔碰撞/离路/步数 `100%` 一致，`233/234` 步满足 `rtol=1e-4, atol=1e-4`；仅撞击帧因 Windows MSVC vs Linux GCC Bullet 3D 冲量舍入差 `0.26 mm`。实测吞吐 **`176.5 steps/s`**（本机 `380.9 steps/s`），**单进程系统峰值 RAM `29.74 GB / 50.99 GB`**。
+**无头冒烟实测（2027-01-01）**   Colab 高 RAM CPU 运行时（`Ubuntu 24.04.5 LTS`、`8 vCPU`、`Python 3.10.22`、`Panda3D 1.10.16`、`MetaDrive 0.4.3`）一次完成 4 回合 / 234 步冒烟（`exit 0`，`64.17 s`），`8/8` 登记权重 SHA-256 一致，`4/4` 布尔碰撞/离路/步数 `100%` 一致，`233/234` 步满足 `rtol=1e-4, atol=1e-4`；仅撞击帧因 Windows MSVC vs Linux GCC Bullet 3D 冲量舍入差 `0.26 mm`。实测吞吐 **`176.5 steps/s`**（本机 `380.9 steps/s`），**单进程系统峰值 RAM `29.74 GB / 50.99 GB`**。
 
 ### 3.4 非破坏性同步命令模板（仅 `rclone copy`）
 
-[scripts/colab_sync.ps1](../scripts/colab_sync.ps1) 硬性禁止 `sync --delete`、`purge`、`move`，并拦截非 `rmt-win-` 前缀与 `av-causal-risk`。大包或新清单先加 `-DryRun`：
+[同步脚本](../scripts/colab_sync.ps1) 仅用 `rclone copy` 传输。项目根目录固定为 `meta-learning-av-testing`，实验名以 `rmt-win-` 开头。首次传输大包或新清单先用 `-DryRun` 演练。
 
 ```powershell
 # 1. 推送本轮纯源码快照与任务清单（先 DryRun 演练再实传）
@@ -146,13 +140,13 @@ uv pip install --python /content/venv_sim/bin/python --no-deps -e /content/work/
 2. **跨硬件浮点放宽为数值近似：** 不同 OS / CUDA / PyTorch 间浮点轨迹或重训权重按 **`np.allclose(rtol=1e-4, atol=1e-4)`** 校验（布尔碰撞标签、查询互斥、单分片内独立 `NumPy < 1e-12` 复算与整块统计 `< 1e-12` 仍刚性执行）。
 3. **唯一单硬件例外：** 论文声明硬件强绑定的受控单线程墙钟测速基准（含本轮 `R2-W1B` 的 3 种子锁单线程 `RQ1` 复核与 `Ours-Lite` 8 进程并发 `RQ1` 墙钟）**仍须在本机固定硬件完成**。
 
-### 4.3 防 12h / 24h 自动收回的“零白跑”执行协议
+### 4.3 分片与断点续跑
 
-1. **高速本地盘计算（杜绝 FUSE 小文件 I/O）：** 启动后一次性将 `rmt-win-code` 与当次所需 `.tar` 分卷拷入容器 SSD `/content/work/_stage/`，逐卷校验 SHA-256、安全解包至 `/content/work/` 后立即删临时 `.tar`，再按 `inputs_sha256.json` 核验。严禁在 `/content/drive/` 上高频读写零散小文件。
-2. **声明式原子分片 + 幂等断点续跑：** 将任务切分为 `15–30 min/片` 的独立分片 `shard_000..shard_N`。重启自动扫描 Drive `checkpoints/rmt-win-r2-<mod>/shards/` 中已带有效 `.done.json` 的分片直接跳过，断连重连执行同一命令即可自动续跑。
-3. **原子提交防半截文件：** `/content/work/out/` 算 `sha256` → 写入 Drive `shard_k.json.gz.tmp` → 校验一致后 `os.replace` 原子重命名 → 最后落盘 `shard_k.done.json`（含 `sha256`、`paid_feedback_hash`、硬件指纹与耗时）。异常断连残留的 `*.tmp` 下次自动忽略重跑。
-4. **贴顶软超时优雅自停：** 12h 档运行时建议 `--max-wall-hours 11.2`，24h 档 Pro/Pro+ 建议 `--max-wall-hours 23.0`。每完成一片检查剩余时间，超限或不足下一片则刷新 `progress.json`、执行 `drive.flush_and_unmount()` 并打印 `[CHECKPOINT_STOP]`。
-5. **多实例无锁静态并发：** 大任务可同时开 `K` 台实例各自传入 `--shard-mod 0/K..(K-1)/K` 无锁并发；完成后立即断开并删除闲置运行时防空耗配额。
+1. 代码快照放在 `/content/work/snapshot/`。输入分卷逐个复制至 `/content/work/_stage/`，核对大小和 SHA-256，解包后立即移除临时卷。计算在本地 SSD 上进行。
+2. 每片预计运行 15–30 分钟。续跑时保持实验名、清单、快照和分片编号一致。执行器逐片核验回执和完成标记，跳过通过核验的分片。
+3. 先将压缩结果写入 Drive 临时文件，读回核验后用 `os.replace` 发布为 `shard_k.json.gz`，再写入 `shard_k.done.json`。完成标记包含内容摘要、付费反馈摘要、硬件与耗时。中断残留的 `*.tmp` 不计入已完成分片。
+4. 12 小时运行时建议设置 `--max-wall-hours 11.2`，24 小时运行时设置 `23.0`。下一片预计无法在剩余时间和预留缓冲内完成时，启动器保存进度，输出 `[CHECKPOINT_STOP]` 并刷新卸载 Drive。
+5. 多实例按 `--shard-mod k/n` 分工，各自查看 `progress-k-n.json`。`progress.json` 只反映最近一次写入的进程。全量覆盖以清单和逐片回执为准。完成后释放闲置运行时。
 
 ---
 

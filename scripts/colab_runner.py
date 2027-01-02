@@ -15,7 +15,6 @@ import tempfile
 import time
 import uuid
 import zlib
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 if __package__:
@@ -43,8 +42,11 @@ def validate_isolation(drive_root, exp_name):
         require(path.resolve() == Path(DEFAULT_DRIVE).resolve(), "Wrong project root")
 
 
-def inside(root, name):
-    require(bundle.safe(name), "Invalid relative path")
+def inside(root, name, *, sim_env=False):
+    if sim_env:
+        bundle.check_sim_name(name)
+    else:
+        require(bundle.safe(name), "Invalid relative path")
     base = Path(root).resolve()
     path = (base/name).resolve()
     require(path.is_relative_to(base) and path == base/name, "Path escaped or linked")
@@ -105,7 +107,7 @@ def stage_code(source, work):
     return repo, spec["bundle_sha256"]
 
 
-def safe_extract_tar(tar_path, dest_root, *, files=None, group=None, sim_work=None):
+def safe_extract_tar(tar_path, dest_root, *, files=None, group=None, sim_env=False):
     """Only create new regular files. Never follow archive links or overwrite existing data."""
     seen = set()
     with tarfile.open(tar_path, "r:") as archive:
@@ -116,25 +118,18 @@ def safe_extract_tar(tar_path, dest_root, *, files=None, group=None, sim_work=No
             if files is not None:
                 require(name in files and member.size == files[name]["size"]
                         and bundle.volume_group(name) == group, "Unexpected tar input")
-            dest = (inside(dest_root, name) if sim_work is None
-                    else sim_dest(name, dest_root, sim_work))
+            dest = inside(dest_root, name, sim_env=sim_env)
             dest.parent.mkdir(parents=True, exist_ok=True)
             with archive.extractfile(member) as src, dest.open("xb") as out:
-                # Simulator inputs span two roots, so verify them during extraction.
-                reader = src if sim_work is None else bundle.HashReader(src)
-                shutil.copyfileobj(reader, out, 1024**2)
+                shutil.copyfileobj(src, out, 1024**2)
                 require(out.tell() == member.size, "Short tar member")
-            if sim_work is None:
+            if not sim_env:
                 dest.chmod(member.mode & 0o777)
-            else:
-                require(reader.sha.hexdigest() == files[name]["sha256"]
-                        and dest.stat().st_size == member.size, f"Sim-env file SHA-256 mismatch: {name}")
             seen.add(name)
     return seen
 
 
 def stage_volumes(src, repo, work, data, digest, index):
-    sim_work = work if data["base_name"] == bundle.SIM_ENV else None
     volumes = index["volumes"]
     require(index["format"] == bundle.VOLUME_FORMAT and index["base_name"] == data["base_name"]
             and index["inputs_manifest_sha256"] == digest, "Volume manifest mismatch")
@@ -156,7 +151,7 @@ def stage_volumes(src, repo, work, data, digest, index):
             require(path.stat().st_size == v["bytes"] and bundle.sha256_file(path) == v["sha256"],
                     f"Volume size or SHA-256 mismatch: {name}")
             entries = safe_extract_tar(path, repo, files=data["files"], group=v["group"],
-                                       sim_work=sim_work)
+                                       sim_env=data["base_name"] == bundle.SIM_ENV)
             require(len(entries) == v["file_count"] and seen.isdisjoint(entries), "Volume coverage mismatch")
             seen.update(entries)
         finally:
@@ -164,75 +159,39 @@ def stage_volumes(src, repo, work, data, digest, index):
     require(seen == data["files"].keys(), "Incomplete volume set")
 
 
-def stage_loose(src, repo, data):
-    def copy(name):
-        dest = inside(repo, name)
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        # Resolve each remote directory once. Never stat the entire FUSE
-        # ancestry for every individual execution record.
-        parent, leaf = name.rsplit("/", 1)
-        if parent not in directories:
-            directories[parent] = inside(src, parent)
-        sealed = directories[parent]/leaf
-        require(not sealed.is_symlink(), "Linked base input")
-        with sealed.open("rb") as f, dest.open("xb") as out:
-            shutil.copyfileobj(f, out, 1024**2)
-        dest.chmod(0o444)
-
-    directories = {}
-    names = list(data["files"])
-    with ThreadPoolExecutor(8) as pool:
-        for i in range(0, len(names), 2048):
-            list(pool.map(copy, names[i:i+2048]))
-
-
 def stage_base(src, repo, work, kind):
-    require(kind in (bundle.HISTORY, bundle.TARGETS), "Unknown base")
-    manifest = inside(repo, kind+".json")
-    with inside(src, "inputs_sha256.json").open("rb") as source, manifest.open("xb") as dest:
-        shutil.copyfileobj(source, dest, 1024**2)
-    digest = bundle.sha256_file(manifest)
-    data = bundle.read_inputs(manifest, kind)
-    index = inside(src, "volumes/volume_manifest.json")
-    if index.exists():
-        stage_volumes(src, repo, work, data, digest, bundle.read(index))
-    else:
-        stage_loose(src, repo, data)
-    require(bundle.sha256_file(manifest) == digest, "Inputs manifest changed")
-    files = data["files"]
-    bundle.inspect_files(Path(repo).resolve(), sorted(files), kind, files)
+    """Publish the local manifest only after verifying all files in this checkout."""
+    repo = Path(repo).resolve()
+    repo.mkdir(parents=True, exist_ok=True)
+    manifest = inside(repo, kind + ".json")
+    if manifest.exists():
+        raise FileExistsError(manifest)
+    with tempfile.TemporaryDirectory(dir=work) as tmp:
+        incoming = Path(tmp) / "inputs_sha256.json"
+        shutil.copyfile(inside(src, incoming.name), incoming)
+        digest = bundle.sha256_file(incoming)
+        data = bundle.read_inputs(incoming, kind)
+        index = bundle.read(inside(src, "volumes/volume_manifest.json"))
+        stage_volumes(src, repo, work, data, digest, index)
+        require(bundle.sha256_file(incoming) == digest, "Inputs manifest changed")
+        files = data["files"]
+        bundle.inspect_files(repo, sorted(files), kind, files)
+        incoming.replace(manifest)
     return digest
-
-
-def sim_dest(name, repo, work):
-    """Map an archive name of the sim-env bundle to its staging location."""
-    bundle.check_sim_name(name)
-    if name.startswith(bundle.SIM_SRC):
-        root, rel = Path(work)/"_sim"/"metadrive", name[len(bundle.SIM_SRC):]
-    else:
-        root, rel = Path(repo), name
-    base = root.resolve()
-    path = base/rel
-    require(path.resolve() == path and path.is_relative_to(base), "Path escaped or linked")
-    return path
 
 
 def stage_sim_env(drive_root, repo, work):
-    """Verify SHA-256 and safely unpack rmt-win-sim-env: sources to work/_sim/metadrive, agents into repo/cache."""
-    src = inside(inside(Path(drive_root).resolve(), "datasets"), bundle.SIM_ENV)
-    manifest = Path(work)/"_sim_inputs_sha256.json"
-    Path(work).mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(inside(src, "inputs_sha256.json"), manifest)
-    digest = bundle.sha256_file(manifest)
-    marker = Path(work)/"_sim"/".staged_sha256"
-    if marker.is_file() and marker.read_text().strip() == digest:
+    """Reuse the launcher's simulator only in the checkout that owns its weights."""
+    src = inside(Path(drive_root).resolve(), "datasets/" + bundle.SIM_ENV)
+    manifest = inside(repo, bundle.SIM_ENV + ".json")
+    if manifest.is_file():
+        digest = bundle.sha256_file(manifest)
+        require(digest == bundle.sha256_file(inside(src, "inputs_sha256.json")),
+                "Simulator inputs changed, start a fresh checkout")
+        bundle.verify_manifest(manifest, repo)
         return digest
-    data = bundle.read_inputs(manifest, bundle.SIM_ENV)
-    index = bundle.read(inside(src, "volumes/volume_manifest.json"))
-    stage_volumes(src, repo, work, data, digest, index)
-    marker.parent.mkdir(parents=True, exist_ok=True)
-    marker.write_text(digest)
-    return digest
+    Path(work).mkdir(parents=True, exist_ok=True)
+    return stage_base(src, repo, work, bundle.SIM_ENV)
 
 
 def stage(drive, work, mount, staged_code=None):
@@ -306,7 +265,7 @@ def run_command(s, repo, work, sim_python=None):
         require(re.fullmatch(r"\w+(\.\w+)*", cmd), "Expected Python module or script")
         prefix += ["-m", cmd]
     args = [str(a).replace("{out}", str(out)).replace("{repo}", str(repo)) for a in s["args"]]
-    pypath = str(repo) + (os.pathsep + str(Path(work)/"_sim"/"metadrive") if sim_python else "")
+    pypath = str(repo) + (os.pathsep + str(repo / bundle.SIM_SRC) if sim_python else "")
     proc = subprocess.run(prefix+args, capture_output=True, text=True,
                           encoding="utf-8", errors="replace", cwd=repo,
                           env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1",
@@ -353,6 +312,12 @@ def load_pair(folder, name, expected):
     return payload
 
 
+def progress_name(shard_mod):
+    if shard_mod == "0/1":
+        return "progress.json"
+    return f"progress-{shard_mod.replace('/', '-')}.json"
+
+
 def run(args, flush_hook=None, staged_code=None):
     start = time.monotonic()
     validate_isolation(args.drive_root, args.exp_name)
@@ -360,19 +325,19 @@ def run(args, flush_hook=None, staged_code=None):
     ids, selected = plan(spec, args.shard_mod)
     work = args.work_dir.resolve()
     repo, origin = stage(args.drive_root, work, args.mount_base, staged_code)
-    if getattr(args, "mount_sim_env", False):
+    if args.mount_sim_env:
         origin["sim_env_manifest_sha256"] = stage_sim_env(args.drive_root, repo, work)
     base = inside(args.drive_root, "checkpoints/"+args.exp_name)
     folder = inside(base, "shards")
     origin.update(experiment=args.exp_name, manifest_sha256=digest(spec))
     status = dict(**origin, ids=ids, shard_mod=args.shard_mod, completed=[], stopped=False)
+    progress = base / progress_name(args.shard_mod)
 
     def save():
         data = canonical(status)
-        if args.shard_mod != "0/1":
-            suffix = args.shard_mod.replace("/", "-")
-            publish(base/f"progress-{suffix}.json", data)
-        publish(base/"progress.json", data)
+        if progress.name != "progress.json":
+            publish(progress, data)
+        publish(base / "progress.json", data)
 
     if not args.dry_run:
         save()
@@ -398,7 +363,7 @@ def run(args, flush_hook=None, staged_code=None):
                 flush_hook()
             return 0
         t = time.monotonic()
-        outputs = run_command(s, repo, work, getattr(args, "sim_python", None))
+        outputs = run_command(s, repo, work, args.sim_python)
         meta = dict(**expected, id=name, hardware=hardware(), status="ok",
                     paid_feedback_hash=feedback(outputs), elapsed_s=time.monotonic()-t)
         payload = gzip.compress(canonical(dict(metadata=meta, outputs=outputs)), mtime=0)
@@ -502,7 +467,7 @@ def main(argv=None, flush_hook=None, staged_code=None):
     r.add_argument("--work-dir", type=Path, default=Path("/content/work"))
     r.add_argument("--mount-base", choices=["history", "history+targets"], default="history")
     r.add_argument("--mount-sim-env", action="store_true", help="stage rmt-win-sim-env (MetaDrive sources + agents)")
-    r.add_argument("--sim-python", type=Path, help="interpreter for shards (adds work/_sim/metadrive to PYTHONPATH)")
+    r.add_argument("--sim-python", type=Path, help="interpreter for shards (adds repo/sim_src/metadrive to PYTHONPATH)")
     r.add_argument("--shard-mod", default="0/1")
     r.add_argument("--max-wall-hours", type=float, default=11.2)
     r.add_argument("--safety-buffer-minutes", type=float, default=25)

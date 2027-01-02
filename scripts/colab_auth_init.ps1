@@ -16,76 +16,16 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
+. "$PSScriptRoot\colab_drive.ps1"
 
-$BlockedRoots = @("av-causal-risk")
-$RequiredSubdirs = @("checkpoints", "datasets", "logs", "metrics")
+$drive = Get-ColabDrive -RemoteName $RemoteName -DriveRoot $DriveRoot
+$rclone = $drive.Exe
+Write-Host "使用 rclone $rclone，目标目录 $($drive.Base)。"
 
-function Resolve-RclonePath {
-    $cmd = Get-Command rclone -ErrorAction SilentlyContinue
-    if ($cmd) {
-        return $cmd.Source
-    }
-    $wingetLink = Join-Path $env:LOCALAPPDATA "Microsoft\WinGet\Links\rclone.exe"
-    if (Test-Path $wingetLink) {
-        return $wingetLink
-    }
-    $pkgRoot = Join-Path $env:LOCALAPPDATA "Microsoft\WinGet\Packages"
-    if (Test-Path $pkgRoot) {
-        $candidate = Get-ChildItem -Path $pkgRoot -Filter "rclone.exe" -Recurse -ErrorAction SilentlyContinue |
-            Select-Object -First 1
-        if ($candidate) {
-            return $candidate.FullName
-        }
-    }
-    throw "未找到 rclone 可执行文件。请先执行 winget install --id Rclone.Rclone --exact，或重启终端刷新 PATH。"
-}
-
-function Assert-SafeDriveRoot {
-    param([string]$Root)
-    $normalized = $Root.Trim().Trim("/")
-    if ([string]::IsNullOrWhiteSpace($normalized)) {
-        throw "DriveRoot 不能为空。"
-    }
-    if ($normalized -match '\.\.|\\') {
-        throw "DriveRoot 不允许包含 '..' 或反斜杠：$Root"
-    }
-    foreach ($blocked in $BlockedRoots) {
-        if ($normalized -ieq $blocked -or $normalized -ilike "$blocked/*") {
-            throw "安全拦截：禁止指向隔离外项目目录 '$blocked'。本项目应使用 'meta-learning-av-testing'。"
-        }
-    }
-    return $normalized
-}
-
-function Get-RcloneRemotes {
-    param([string]$RcloneExe)
-    $confInfo = @(& $RcloneExe config file)
-    $confPath = if ($confInfo.Count -gt 0) { $confInfo[-1].Trim() } else { "" }
-    if ([string]::IsNullOrWhiteSpace($confPath) -or -not (Test-Path $confPath)) {
-        return @()
-    }
-    $remotes = @(& $RcloneExe listremotes)
-    if ($LASTEXITCODE -ne 0) {
-        throw "查询现有 rclone 远端列表失败，退出码：$LASTEXITCODE"
-    }
-    return $remotes
-}
-
-$safeRoot = Assert-SafeDriveRoot -Root $DriveRoot
-$rclone = Resolve-RclonePath
-Write-Host "使用 rclone: $rclone"
-Write-Host "目标远端目录: ${RemoteName}:${safeRoot}"
-
-$existingRemotes = @(Get-RcloneRemotes -RcloneExe $rclone)
-$targetEntry = "${RemoteName}:"
 $needCreate = $true
-
-if ($existingRemotes -contains $targetEntry) {
-    $reply = Read-Host "检测到已存在 rclone 远端 '$targetEntry'。是否重新配置 OAuth？[y/N]"
-    if ($reply -notin @("y", "Y", "yes", "YES")) {
-        Write-Host "保留现有 '$targetEntry' 配置，跳过 OAuth 重新授权。"
-        $needCreate = $false
-    }
+if ($drive.Configured) {
+    $reply = Read-Host "远端 '$RemoteName' 已存在。是否重新配置 OAuth？[y/N]"
+    $needCreate = $reply -in @("y", "yes")
 }
 
 if ($needCreate) {
@@ -125,27 +65,5 @@ if ($needCreate) {
     }
 }
 
-Write-Host ""
-Write-Host "创建并核验项目隔离目录..."
-& $rclone mkdir "${RemoteName}:${safeRoot}"
-if ($LASTEXITCODE -ne 0) {
-    throw "创建根目录失败：${RemoteName}:${safeRoot}"
-}
-foreach ($sub in $RequiredSubdirs) {
-    & $rclone mkdir "${RemoteName}:${safeRoot}/${sub}"
-    if ($LASTEXITCODE -ne 0) {
-        throw "创建子目录失败：${RemoteName}:${safeRoot}/${sub}"
-    }
-}
-
-Write-Host ""
-Write-Host "远端目录列表（${RemoteName}:${safeRoot}）："
-& $rclone lsd "${RemoteName}:${safeRoot}"
-if ($LASTEXITCODE -ne 0) {
-    throw "列举远端目录失败：${RemoteName}:${safeRoot}"
-}
-
-$confPath = (& $rclone config file | Select-Object -Last 1).Trim()
-Write-Host ""
-Write-Host "配置完成。rclone 凭证文件位于：$confPath"
-Write-Host "请妥善保管该文件，严禁复制到仓库目录或提交到 Git。"
+Initialize-ColabDrive -Drive $drive
+Write-Host "配置完成。请妥善保管本地凭证文件 $($drive.ConfigPath)，严禁复制到仓库或提交到 Git。"

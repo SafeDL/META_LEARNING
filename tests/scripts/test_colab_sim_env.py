@@ -2,6 +2,8 @@
 import copy
 import hashlib
 import json
+import shutil
+import sys
 
 import pytest
 
@@ -19,6 +21,7 @@ def put(path, data=b"x"):
 def fixture(tmp_path, extra=()):
     """合成 repo 与 metadrive 源码树。"""
     repo, src = tmp_path/"repo", tmp_path/"metadrive_src"
+    put(src/"metadrive/__init__.py", b"")
     put(src/"metadrive/version.py", b'VERSION = "0.4.3"\n')
     put(src/"metadrive/core.py", b"print(1)\n")
     put(src/"setup.py", b"# setup\n")
@@ -48,6 +51,7 @@ def test_whitelist(tmp_path):
     data = b.build_sim_env(repo, src)
     names = set(data["files"])
     assert names == {
+        "sim_src/metadrive/metadrive/__init__.py",
         "sim_src/metadrive/metadrive/version.py", "sim_src/metadrive/metadrive/core.py", "sim_src/metadrive/setup.py",
         "cache/metadrive_agents/AIM/w.npz", "cache/metadrive_agents/TS2C/egpo/bc.npz",
         "cache/metadrive_agents/OSRL/net.py", b.EXPERT}
@@ -121,21 +125,25 @@ def test_pack_stage_roundtrip(tmp_path):
     assert tar.read_bytes() == first  # 确定性
     drive = tmp_path/"drive"
     dest = drive/"datasets"/b.SIM_ENV
-    dest.mkdir(parents=True)
-    (dest/"volumes").mkdir()
-    (dest/"inputs_sha256.json").write_bytes((folder/"inputs_sha256.json").read_bytes())
-    for n in ("part_000.tar", "volume_manifest.json"):
-        (dest/"volumes"/n).write_bytes((folder/"volumes"/n).read_bytes())
+    shutil.copytree(folder, dest)
     work, stage_repo = tmp_path/"work", tmp_path/"stage_repo"
     stage_repo.mkdir()
     digest = r.stage_sim_env(drive, stage_repo, work)
     assert digest == b.sha256_file(folder/"inputs_sha256.json")
-    assert (work/"_sim/metadrive/metadrive/version.py").read_bytes() == b'VERSION = "0.4.3"\n'
-    assert (stage_repo/b.EXPERT).read_bytes() == b"expert"
     for name, meta in data["files"].items():
-        p = work/"_sim/metadrive"/name[len(b.SIM_SRC):] if name.startswith(b.SIM_SRC) else stage_repo/name
-        assert hashlib.sha256(p.read_bytes()).hexdigest() == meta["sha256"]
-    assert r.stage_sim_env(drive, stage_repo, work) == digest  # 标记幂等，不重复解包
+        assert b.sha256_file(stage_repo / name) == meta["sha256"]
+    assert r.stage_sim_env(drive, stage_repo, work) == digest
+    (stage_repo / b.EXPERT).write_bytes(b"changed")
+    with pytest.raises(ValueError, match="mismatch"):
+        r.stage_sim_env(drive, stage_repo, work)
+
+    fresh = tmp_path / "fresh"
+    assert r.stage_sim_env(drive, fresh, work) == digest
+    assert (fresh / b.EXPERT).read_bytes() == b"expert"
+    job = dict(id="sim", command_or_module="python", expected_outputs=["v.json"],
+               args=["-c", "from metadrive.version import VERSION; import json, os, pathlib; "
+                     "(pathlib.Path(os.environ['COLAB_OUT_DIR'])/'v.json').write_text(json.dumps(VERSION))"])
+    assert r.run_command(job, fresh, work, sys.executable) == {"v.json": "0.4.3"}
 
 
 @pytest.mark.parametrize("tamper", ["archive", "member", "group"])
@@ -160,7 +168,7 @@ def test_stage_rejects_tamper(tmp_path, tamper):
     (dest/"volumes/part_000.tar").write_bytes(bytes(raw))
     with pytest.raises(ValueError, match="Unexpected tar input" if tamper == "group" else "mismatch"):
         r.stage_sim_env(drive, tmp_path/"stage_repo", tmp_path/"work")
-    assert not (tmp_path/"work/_sim/.staged_sha256").exists()
+    assert not (tmp_path / "stage_repo" / (b.SIM_ENV + ".json")).exists()
     assert not list((tmp_path/"work/_stage").glob("*.tar"))
 
 
