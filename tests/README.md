@@ -1,6 +1,15 @@
 # 自动化测试套件
 
-在仓库根目录激活 `metadrive` 环境。使用 `python -B -m pytest --collect-only -q` 检查用例集合，使用 `python -B -m pytest <路径>` 运行指定模块。[项目总览](../README.md) · [pytest 配置](../pyproject.toml)
+在仓库根目录使用 Python 3.10 及以上版本。运行整套测试前，先按[实验入口](../experiments/README.md)核对本地数据和运行环境。测试发现规则见 [pytest 配置](../pyproject.toml)。
+
+```powershell
+conda activate metadrive
+$env:CUBLAS_WORKSPACE_CONFIG = ':4096:8'
+python -B -m pytest --collect-only -q
+python -B -m pytest -q
+```
+
+在 CUDA 环境运行确定性测试时，先设置上述环境变量再启动 Python。单独测试一个模块可用 `python -B -m pytest -q <路径>`。
 
 | 测试目录 | 覆盖范围 |
 |---|---|
@@ -13,5 +22,21 @@
 | [controllers/](controllers/) | 统一决策接口、规划/搜索/学习控制器契约与 [MetaDrive 公开策略接口](controllers/test_metadrive_published.py) |
 | [driving_envs/](driving_envs/) | HighwayEnv 原生时钟、遮挡观测与场景交互，以及 [MetaDrive](driving_envs/metadrive/) 轨迹规划、失效判定与控制器注册 |
 | [experiments/](experiments/) | 场景参数域、RSS 裕度、查询账本隔离、断点恢复、来源登记与并行调度 |
+| [experiments/benchmark_validation/](experiments/benchmark_validation/) | 新自然驾驶池准入、重抽设计、耦合交通与原生回放核验 |
 | [experiments/scene_design/](experiments/scene_design/) | 正式逻辑场景参数域、互斥具体场景隔离与已冻结避撞证据 |
 | [experiments/collection/](experiments/collection/) · [experiments/transfer/](experiments/transfer/) · [experiments/regression/](experiments/regression/) | 驾驶能力准入、原生执行归档、付费轨迹复算与同谱系回归修复链 |
+
+## 运行环境与来源核验
+
+`tests/driving_envs/__init__.py` 使路线测试以 `tests.driving_envs.metadrive` 导入，避免测试包占用模拟器的顶层名称 `metadrive`。
+
+本地具备锁定运行环境后，使用以下命令在 `MetaDrive 0.4.3` 和 `Panda3D 1.10.13` 下核验原生场景、缓存诊断与策略加载。该命令覆盖普通环境中因版本条件跳过的用例。
+
+```powershell
+& .\cache\metadrive_agents\runtime\Scripts\python.exe -B -m pytest -q --import-mode=importlib `
+    tests/experiments/benchmark_validation/test_naturalistic_pool.py `
+    tests/experiments/benchmark_validation/test_coupled_traffic.py `
+    -k "native or cached_diagnostic or coptidice_staged_checkout"
+```
+
+遇到 `Changed bank inputs` 或 `Changed bank protocol` 时，先用 `source_contract_matches` 核对 `naturalistic_gmm_bank.code_hashes()` 与 `results/manifold_transfer/naturalistic_gmm/bank_registration.json` 中的 `code_sha256`，再检查模型、先导登记与环境版本。若工作区源码已变更，在隔离目录用登记版本复测，保留现有修改、原始登记和回执。

@@ -1,5 +1,7 @@
 # 论文图件与场景回放
 
+论文写作期间优先复用现有图件。新绘、重绘、修改或生成预览图前，须说明用途和改动范围并取得用户批准。更改排版或替换原图须另获授权。详见[项目不变量](../../docs/INVARIANTS.md)。
+
 脚本生成的论文静态图统一为 183 mm 双栏宽、`300 dpi PNG`（严禁导出 PDF/SVG，严禁横向误差棒森林图与表格型大矩阵色块图）。定量、框架、风险迁移与自然驾驶图读取 `results/manifold_transfer/` 与 `natural_dataset/`，绘图源数据、审校记录、回放索引及 MetaDrive 原生视图数组（NPZ）保存在 [figure_data/](../../results/manifold_transfer/figure_data/)。成品 PNG 和 GIF 位于仓库顶层的 [figures/](../../figures/README.md)。场景回放仅读取封存轨迹与锁定地图几何，零物理步进。 [PNG 导出](export.py) · [正式图件](../../figures/manuscript/) · [回放目录](../../figures/scene_replays/README.md)
 
 [图 2](../../figures/methods/shared_risk_representation.png) 与[图 3](../../figures/methods/binary_feedback_loop.png) 为作者提供的方法示意图。两图与当前中文稿嵌入的 600 dpi 原件一致。批量绘图不改写这两张原图。图 1 的脚本版与稿内版高度不同，沿用稿内版校稿。

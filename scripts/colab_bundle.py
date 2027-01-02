@@ -26,6 +26,7 @@ BANKS = [LOW + "pilot/ramp_arrival_strata/"] + [
     LOW + "confirmation/banks/two_vehicle_" + scene + "/"
     for scene in ("unsignalized_intersection", "unprotected_left_turn", "t_junction_merge")]
 SIM_ENV = "rmt-win-sim-env"
+METADRIVE_SRC = Path(r"F:\PyCharm 2024.3.2\work\metadrive")
 SIM_SRC = "sim_src/metadrive/"
 AGENTS = "cache/metadrive_agents/"
 AGENT_DIRS = ("AIM", "decisionforce_CoPO", "OSRL", "osrl_weights", "TS2C", "weight_audit")
@@ -247,6 +248,8 @@ def check_name(name, kind):
     elif kind == TARGETS:
         if not safe(name) or not name.startswith(("results/", "natural_dataset/")):
             raise ValueError("Invalid target path")
+    elif kind == SIM_ENV:
+        check_sim_name(name)
     elif kind != CODE or not source(name):
         raise ValueError("Invalid code path")
 
@@ -305,11 +308,15 @@ def build_base(root, kind):
                 h.update(bytes.fromhex(files[key]["sha256"]))
             if h.hexdigest() != digest:
                 raise ValueError(f"Bank mismatch: {bank}")
+    return write_inputs(root, kind, files, registration=audit)
+
+
+def write_inputs(root, kind, files, **metadata):
     folder = outdir(root, kind)
     result = dict(base_name=kind, file_count=len(files), total_bytes=sum(v["size"] for v in files.values()),
-                  files=files, registration=audit)
-    (folder/"files_from.txt").write_text("".join(n+"\n" for n in files), encoding="utf8", newline="\n")
-    write(folder/"inputs_sha256.json", result)
+                  files=files, **metadata)
+    (folder / "files_from.txt").write_text("".join(n + "\n" for n in files), encoding="utf8", newline="\n")
+    write(folder / "inputs_sha256.json", result)
     return result
 
 
@@ -323,7 +330,7 @@ def read_inputs(path, kind):
     with path.open(encoding="utf8") as stream:
         data = json.load(stream, object_pairs_hook=unique)
     files = data["files"]
-    if (kind not in (HISTORY, TARGETS) or data["base_name"] != kind or not files
+    if (kind not in (HISTORY, TARGETS, SIM_ENV) or data["base_name"] != kind or not files
             or len(files) != data["file_count"]
             or sum(v["size"] for v in files.values()) != data["total_bytes"]):
         raise ValueError("Invalid base or totals")
@@ -400,6 +407,10 @@ def pack_volumes(root, base, bundle_dir="cache/colab_bundle",
     root = Path(root).resolve()
     kind = {"history": HISTORY, "targets": TARGETS}[base]
     limits = {"results": max_results_volume_mb*2**20, "natural_dataset": max_natural_volume_mb*2**20}
+    return _pack_volumes(root, bundle_dir, kind, limits)
+
+
+def _pack_volumes(root, bundle_dir, kind, limits, locate=None):
     if min(limits.values()) <= 0:
         raise ValueError("Positive volume limits required")
     folder = Path(os.path.abspath(root/bundle_dir/kind))
@@ -416,7 +427,7 @@ def pack_volumes(root, base, bundle_dir="cache/colab_bundle",
         for i, (group, names) in enumerate(volume_plan(files, limits)):
             name = f"part_{i:03d}.tar"
             path = Path(tmp)/name
-            write_volume(root, path, names, files)
+            write_volume(root, path, names, files, locate)
             size = path.stat().st_size
             if size > limits[group] and len(names) != 1:
                 raise ValueError("Exceeded volume limit")
@@ -517,25 +528,24 @@ def sim_collect(root, metadrive_src):
     return locate, found, missing
 
 
-def build_sim_env(root, metadrive_src=Path(r"F:\PyCharm 2024.3.2\work\metadrive")):
+def build_sim_env(root, metadrive_src=METADRIVE_SRC):
     root = Path(root).resolve()
     locate, found, missing = sim_collect(root, metadrive_src)
-    files, scanned = {}, 0
 
     def inspect(name):
         path = locate[name]
-        info = regular(path)
-        digest, h = hashlib.sha256(), None
-        with open(path, "rb") as stream:
-            for block in iter(lambda: stream.read(1024**2), b""):
-                digest.update(block)
-                if h is None and len(block) and name.lower().endswith(SIM_TEXT_EXT) and info.st_size <= 8*1024**2 \
-                        and SIM_CONTENT.search(block):
-                    raise ValueError(f"Sensitive content: {name}")
-        return name, dict(size=info.st_size, sha256=digest.hexdigest())
+        size = regular(path).st_size
+        if name.lower().endswith(SIM_TEXT_EXT) and size <= 8*1024**2:
+            data = path.read_bytes()
+            if SIM_CONTENT.search(data):
+                raise ValueError(f"Sensitive content: {name}")
+            digest = hashlib.sha256(data).hexdigest()
+        else:
+            digest = sha256_file(path)
+        return name, dict(size=size, sha256=digest)
 
     with ThreadPoolExecutor(8) as pool:
-        files.update(pool.map(inspect, sorted(locate)))
+        files = dict(pool.map(inspect, sorted(locate)))
     for key, art in found.items():
         got = files[AGENTS + art["path"]]["sha256"]
         if got != art["sha256"]:
@@ -545,76 +555,19 @@ def build_sim_env(root, metadrive_src=Path(r"F:\PyCharm 2024.3.2\work\metadrive"
     version = re.search(r'VERSION\s*=\s*"([^"]+)"', (src/"metadrive/version.py").read_text(encoding="utf8"))
     sources = dict(metadrive=dict(dirname=src.name, version=version and version[1], git_head=git("rev-parse", "HEAD") or None,
                                   dirty_files=len(git("status", "--porcelain").splitlines()) if (src/".git").exists() else None))
-    folder = outdir(root, SIM_ENV)
-    result = dict(base_name=SIM_ENV, file_count=len(files), total_bytes=sum(v["size"] for v in files.values()),
-                  files=files, sources=sources,
-                  registered_weights=dict(present=sorted(found), missing=sorted(missing)))
-    (folder/"files_from.txt").write_text("".join(n+"\n" for n in files), encoding="utf8", newline="\n")
-    write(folder/"inputs_sha256.json", result)
-    return result
+    weights = dict(present=sorted(found), missing=sorted(missing))
+    return write_inputs(root, SIM_ENV, files, sources=sources, registered_weights=weights)
 
 
-def read_sim_inputs(path):
-    with Path(path).open(encoding="utf8") as stream:
-        data = json.load(stream)
-    files = data["files"]
-    if (data["base_name"] != SIM_ENV or not files or len(files) != data["file_count"]
-            or sum(v["size"] for v in files.values()) != data["total_bytes"]):
-        raise ValueError("Invalid sim-env base or totals")
-    for name, meta in files.items():
-        check_sim_name(name)
-        if type(meta["size"]) != int or meta["size"] < 0 or not re.fullmatch("[0-9a-f]{64}", meta["sha256"]):
-            raise ValueError("Invalid sim-env size or SHA-256")
-    return data
-
-
-def pack_sim_env(root, metadrive_src=Path(r"F:\PyCharm 2024.3.2\work\metadrive"), bundle_dir="cache/colab_bundle",
+def pack_sim_env(root, metadrive_src=METADRIVE_SRC, bundle_dir="cache/colab_bundle",
                  max_volume_mb=1024):
     root, src = Path(root).resolve(), Path(metadrive_src).resolve()
-    if max_volume_mb <= 0:
-        raise ValueError("Positive volume limit required")
-    folder = Path(os.path.abspath(root/bundle_dir/SIM_ENV))
-    manifest, dest = folder/"inputs_sha256.json", folder/"volumes"
-    if manifest.resolve() != manifest or dest.resolve() != dest:
-        raise ValueError("Linked bundle path")
-    digest = sha256_file(manifest)
-    inputs = read_sim_inputs(manifest)
-    files = inputs["files"]
-    limits = {"sim_env": max_volume_mb*2**20}
 
     def locate(name):
         return src/name[len(SIM_SRC):] if name.startswith(SIM_SRC) else root/name
 
-    dest.mkdir(exist_ok=True)
-    volumes, seen = [], set()
-    with tempfile.TemporaryDirectory(dir=dest) as tmp:
-        for i, (group, names) in enumerate(volume_plan(files, limits)):
-            name = f"part_{i:03d}.tar"
-            path = Path(tmp)/name
-            write_volume(root, path, names, files, locate)
-            size = path.stat().st_size
-            if size > limits[group] and len(names) != 1:
-                raise ValueError("Exceeded volume limit")
-            entry = dict(name=name, group=group, bytes=size, sha256=sha256_file(path), file_count=len(names))
-            final = dest/name
-            if final.exists():
-                regular(final)
-                if sha256_file(final) != entry["sha256"]:
-                    raise ValueError(f"Refusing to replace a different volume: {name}")
-            else:
-                path.replace(final)
-            volumes.append(entry)
-            seen.update(names)
-            print(SIM_ENV, name, size, len(seen), flush=True)
-        if seen != files.keys() or sha256_file(manifest) != digest:
-            raise ValueError("Incomplete or changed sim-env base")
-        result = dict(base_name=SIM_ENV, inputs_manifest_sha256=digest, format=VOLUME_FORMAT,
-                      volume_count=len(volumes), total_files=len(files), total_bytes=inputs["total_bytes"],
-                      total_archive_bytes=sum(v["bytes"] for v in volumes), volumes=volumes)
-        index = Path(tmp)/"volume_manifest.json"
-        write(index, result)
-        index.replace(dest/index.name)
-    return result
+    return _pack_volumes(root, bundle_dir, SIM_ENV, {"sim_env": max_volume_mb*2**20}, locate)
+
 
 def verify_manifest(manifest, root, sample=None):
     data = read(Path(manifest))
@@ -643,7 +596,7 @@ if __name__ == "__main__":
     parser.add_argument("action", choices=["build-code", "build-base-history", "build-base-targets",
                                            "pack-volumes", "verify-manifest", "list-summary",
                                            "build-sim-env", "pack-sim-env"])
-    parser.add_argument("--metadrive-src", type=Path, default=Path(r"F:\PyCharm 2024.3.2\work\metadrive"))
+    parser.add_argument("--metadrive-src", type=Path, default=METADRIVE_SRC)
     parser.add_argument("--max-sim-volume-mb", type=int, default=1024)
     parser.add_argument("--root", "--repo-root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--base", choices=["history", "targets"])

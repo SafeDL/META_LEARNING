@@ -217,7 +217,7 @@ def stage_sim_env(drive_root, repo, work):
     marker = Path(work)/"_sim"/".staged_sha256"
     if marker.is_file() and marker.read_text().strip() == digest:
         return digest
-    data = bundle.read_sim_inputs(manifest)
+    data = bundle.read_inputs(manifest, bundle.SIM_ENV)
     index = bundle.read(inside(src, "volumes/volume_manifest.json"))
     volumes, files = index["volumes"], data["files"]
     require(index["format"] == bundle.VOLUME_FORMAT and index["base_name"] == bundle.SIM_ENV
@@ -360,8 +360,9 @@ def feedback(outputs):
             records = obj.get("query_ledger", obj.get("paid_feedback"))
             value = obj.get("paid_feedback_hash")
             if records is not None:
-                require(value is None or value == digest(records), "Feedback digest mismatch")
-                value = digest(records)
+                actual = digest(records)
+                require(value is None or value == actual, "Feedback digest mismatch")
+                value = actual
             if value is not None:
                 require(HASH.fullmatch(value), "Malformed feedback hash")
                 hashes.append(value)

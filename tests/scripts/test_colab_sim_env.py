@@ -85,14 +85,25 @@ def test_registered_digest_mismatch(tmp_path):
         b.build_sim_env(repo, src)
 
 
-def test_sensitive_content(tmp_path):
+@pytest.mark.parametrize("padding", [0, 1024**2 - 6])
+def test_sensitive_content(tmp_path, padding):
     repo, src = fixture(tmp_path)
-    put(src/"metadrive/leak.py", b"T='ghp_" + b"a"*36 + b"'\n")
+    put(src/"metadrive/leak.py", b" "*padding + b"T='ghp_" + b"a"*36 + b"'\n")
     with pytest.raises(ValueError, match="Sensitive"):
         b.build_sim_env(repo, src)
     # base64 图片中偶然出现的 "1//" 不应误报
     (src/"metadrive/leak.py").write_bytes(b"A1//" + b"B"*40)
     b.build_sim_env(repo, src)
+
+
+def test_sim_manifest_rejects_duplicate_keys(tmp_path):
+    repo, src = fixture(tmp_path)
+    b.build_sim_env(repo, src)
+    manifest = repo/"cache/colab_bundle"/b.SIM_ENV/"inputs_sha256.json"
+    text = manifest.read_text(encoding="utf8")
+    manifest.write_text('{"base_name": "duplicate",' + text[1:], encoding="utf8")
+    with pytest.raises(ValueError, match="Duplicate manifest key"):
+        b.pack_sim_env(repo, src)
 
 
 def test_pack_stage_roundtrip(tmp_path):

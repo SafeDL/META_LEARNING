@@ -12,11 +12,13 @@ def recompute(trajectory, route):
     actors = np.asarray(trajectory, dtype=np.float64)
     a = route.points[:-1]
     delta = np.diff(route.points, axis=0)
-    length = np.linalg.norm(delta, axis=1)
+    lengths2 = np.einsum("si,si->s", delta, delta)
+    length = np.sqrt(lengths2)
     local = actors[:, :, None, :2] - a
-    t = np.clip(np.einsum("tnsi,si->tns", local, delta) / np.maximum(length ** 2, 1e-12), 0, 1)
-    residual = local - t[:, :, :, None] * delta
-    closest = np.argmin(np.sum(residual ** 2, axis=-1), axis=-1)
+    t = np.clip(np.einsum("tnsi,si->tns", local, delta) / np.maximum(lengths2, 1e-12), 0, 1)
+    proj = a + t[:, :, :, None] * delta
+    residual = actors[:, :, None, :2] - proj
+    closest = np.argmin(np.einsum("tnsi,tnsi->tns", residual, residual), axis=-1)
     along = np.take_along_axis(t, closest[:, :, None], axis=2)[:, :, 0]
     tangent = delta[closest] / length[closest, None]
     normal = np.stack((-tangent[:, :, 1], tangent[:, :, 0]), axis=2)
