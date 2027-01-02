@@ -3,12 +3,13 @@ import gzip
 import hashlib
 import io
 import json
-from pathlib import Path
 import tarfile
+from pathlib import Path
 
 import pytest
 
-from scripts import colab_bundle as b, colab_runner as r
+from scripts import colab_bundle as b
+from scripts import colab_runner as r
 
 
 def put(path, data=b"x"):
@@ -44,6 +45,21 @@ def test_history_only(bad):
     b.assert_history_only(b.BANKS[1]+"models/safety.json.gz")
     with pytest.raises(ValueError):
         b.assert_history_only(b.M+bad)
+
+
+@pytest.mark.parametrize(("kind", "name"), [
+    (b.HISTORY, b.M + "contest.json.gz"),
+    (b.TARGETS, b.M + "evaluation.json.gz"),
+    (b.SIM_ENV, b.EXPERT),
+])
+def test_single_input_manifest(tmp_path, kind, name):
+    path = put(tmp_path / name)
+    files = {name: dict(size=1, sha256=b.sha256_file(path))}
+    expected = b.write_inputs(tmp_path, kind, files)
+    folder = tmp_path / "cache/colab_bundle" / kind
+    manifest = folder / "inputs_sha256.json"
+    assert list(folder.iterdir()) == [manifest]
+    assert b.read_inputs(manifest, kind) == expected
 
 
 def test_mapping(tmp_path):
@@ -111,12 +127,15 @@ def test_run(drive, capsys):
     calls = []
     assert invoke(drive, "--max-wall-hours", "0", flush=lambda:calls.append(1)) == 0
     assert calls and "[CHECKPOINT_STOP]" in capsys.readouterr().out
+    assert list(root.glob("progress*.json")) == [root / "progress.json"]
     put(shards/"shard_1.json.gz.tmp")
     assert invoke(drive, "--shard-mod", "0/2") == 0
     assert {p.name for p in shards.glob("*.done.json")} == {"shard_0.done.json", "shard_2.done.json"}
     check = ["verify-pull","--pull-dir",str(root)]
     assert r.main(check) == 1
     assert invoke(drive, "--shard-mod", "1/2") == 0
+    assert b.read(root / "progress-0-2.json")["completed"] == ["0", "2"]
+    assert b.read(root / "progress-1-2.json")["completed"] == ["1"]
     assert len(list(shards.glob("*.done.json"))) == 3
     capsys.readouterr()
     assert invoke(drive) == 0

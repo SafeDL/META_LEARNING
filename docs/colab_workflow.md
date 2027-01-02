@@ -12,10 +12,8 @@
 
 | 配置项 | 取值 | 备查链接 / 说明 |
 |---|---|---|
-| **Google AI Pro / Colab / Drive 账号** | `jiangzm22@gmail.com` | https://colab.research.google.com/ · https://drive.google.com/ |
-| **已建好的 GCP 项目** | `drivingvideo-460813` | https://console.cloud.google.com/home/dashboard?project=drivingvideo-460813 |
-| **可复用 rclone OAuth 客户端** | `rclone-linux-crave`；Client ID：`482905200846-revfo9q6tcs2qr79hk8s9s6bve6scrng.apps.googleusercontent.com` | 查看/复制 Client Secret：https://console.cloud.google.com/auth/clients?project=drivingvideo-460813 |
-| **OAuth 受众 / Drive API（已配好）** | 测试用户已含 `jiangzm22@gmail.com` | https://console.cloud.google.com/auth/audience?project=drivingvideo-460813 · https://console.cloud.google.com/apis/library/drive.googleapis.com?project=drivingvideo-460813 |
+| **项目账号** | 在 Colab 与 Drive 使用同一个已获项目目录访问权限的账号。 | [Colab](https://colab.research.google.com/) · [Drive](https://drive.google.com/) |
+| **OAuth 客户端** | 初始化脚本指定项目和客户端。测试模式下，登录账号须已列入测试用户。 | [初始化脚本](../scripts/colab_auth_init.ps1) · [OAuth 受众](https://console.cloud.google.com/auth/audience) |
 | **本项目 Drive 根目录** | `gdrive:meta-learning-av-testing` | Colab 内挂载路径：`/content/drive/MyDrive/meta-learning-av-testing` |
 | **本项目实验命名前缀** | `rmt-win-`（本轮新增统一用 `rmt-win-r2-`，如 `rmt-win-r2-w1a`） | 区分项目与 Windows 工作站，严禁与另一台工作站混名 |
 | **隔离禁止目录** | `gdrive:av-causal-risk` | 脚本层已硬拦截，严禁在本仓库中读写该目录 |
@@ -46,7 +44,7 @@
 .\scripts\colab_auth_init.ps1
 ```
 
-按提示从 GCP 凭证页复制 `Client Secret` 粘贴（不回显、不落盘到仓库），登录 `jiangzm22@gmail.com` 完成 OAuth 授权，脚本会自动创建 `checkpoints`、`datasets`、`logs`、`metrics` 四个子目录。
+按提示从 GCP 凭证页复制 `Client Secret`，在本机隐藏输入框中粘贴，用项目账号完成 OAuth 授权。脚本会创建 `checkpoints`、`datasets`、`logs`、`metrics` 四个子目录。
 
 ### 2.2 端到端冒烟验证
 
@@ -83,19 +81,21 @@ os.environ["COLAB_EXP_NAME"] = "rmt-win-smoke"
 | `rmt-win-base-targets` | 目标真值与自然驾驶观测底座（`356,765` 文件 / `17.93 GB`，13 卷 `18.37 GB`） | **已就绪**（永久复用） |
 | `rmt-win-sim-env` | MetaDrive `0.4.3`（git `85e5dadc`）物理仿真源码 + 已登记权重（`1,963` 文件 / `410.7 MB`，1 卷） | **已就绪**（已通过无头冒烟） |
 | `rmt-win-sim-smoke` | `scripts/colab_sim_smoke.py` 仿真冒烟清单 | **已就绪** |
-| `rmt-win-code` | 纯源码快照（`< 1 MB` `.tar.gz` + `code_manifest.json`） | **每次改码重推（数秒）** |
+| `rmt-win-code` | 代码包 `code_bundle.tar.gz` 和 `code_manifest.json`。打包器要求压缩包小于 10 MiB，实际字节数见 `bundle_bytes`。 | 按任务更新 |
 | `rmt-win-phase2a` · `rmt-win-phase2b` | 前序 `Phase 2A/2B` 任务清单归档 | **已完结保留** |
 | `rmt-win-p31` · `rmt-win-p31-reg` | `E3` 全新互斥自然物理池（含 10 万步 `TD3-Fresh` 与盲筛登记，本轮 `R2-W2A` 直接挂载！） | **已就绪**（`W2A` 复用） |
 | `rmt-win-p32` · `rmt-win-p33` · `rmt-win-p33-tight` | `E1` 四层重抽底座与 `E2` 12 维强耦合基准池 | **已就绪**（`W2C` 复用） |
 
-> **本轮 `R2` 攻坚通信开销：** 上述 12 项大底座**零重传**；日常仅更新 `< 1 MB` 的 `rmt-win-code` 与 `< 100 KB` 的 `rmt-win-r2-*` 分片清单（仅当 `W1C` 需全量原生 25 Hz 航拍 CSV 或 `W1D` 需补挂 `side_encroachment` 逐帧轨迹时，按需各自新增 1 个轻量只读 `.tar` 附加包 `datasets/rmt-win-r2-natcsv/`、`datasets/rmt-win-r2-pa-traj/`）。严格禁止上传 `cache/`、`manuscript/`、`figures/`、`docs/`、`rclone.conf` 与任何敏感密钥。
+本轮复用已上传的数据卷，日常只更新代码和任务清单。若 W1C 需要全量 25 Hz 航拍 CSV 或 W1D 需要 `side_encroachment` 逐帧轨迹，分别使用专用的 `rmt-win-r2-natcsv`、`rmt-win-r2-pa-traj` 只读附加包。禁止整目录上传 `cache/`、`manuscript/`、`figures/`、`docs/`，严禁上传 `rclone.conf` 或任何密钥。
+
+历史、目标和仿真环境分别用 `inputs_sha256.json` 登记路径、大小和 SHA-256，用 `volumes/volume_manifest.json` 核对分卷。新自然驾驶池 `rmt-win-p31-reg` 的本地原件位于 `results/manifold_transfer/benchmark_validation/naturalistic_pool/pool_registration.json`。
 
 ### 3.2 Drive 标准四子目录与命名约束
 
 | Drive 路径 | 职责与内容 | 上传 / 拉取频次 |
 |---|---|---|
 | `datasets/rmt-win-*/` | 只读无损 `.tar` 底座、代码快照与轻量任务清单（`manifest.json`） | 大底座永久复用；`code`/清单按需秒传 |
-| `checkpoints/rmt-win-r2-<mod>/` | 本轮云端原子断点分片 `shard_k.json.gz`、`shard_k.done.json` 与 `progress.json` | 过闸门后按需 `pull` 归档 |
+| `checkpoints/rmt-win-r2-<mod>/` | 每片保存 `shard_k.json.gz` 和 `shard_k.done.json`。单进程写入 `progress.json`，多进程按 `--shard-mod k/n` 另存各自的 `progress-k-n.json`。 | 拉回后按完成标记和分片回执核验覆盖范围 |
 | `metrics/rmt-win-r2-<mod>/` | 紧凑聚合指标 JSON / CSV 摘要（通常 `< 5 MB`） | 每模块完成后优先 `pull` 决策 |
 | `logs/rmt-win-r2-<mod>/` | 冒烟回执、运行日志与硬件/环境指纹元数据 | 按需 `pull` 核验与排障 |
 
@@ -188,5 +188,5 @@ uv pip install --python /content/venv_sim/bin/python --no-deps -e /content/work/
 
 ## 7. 多工作站配额管理与未来 WSL2 扩展
 
-- **共享算力单元管理：** 两台工作站共享 `jiangzm22@gmail.com` 的 Colab 算力单元，启动 Wave 2 多实例横向并行前先留意配额余额；阶段完成或触发 `[CHECKPOINT_STOP]` 落盘后及时断开并删除闲置运行时，避免空耗。所有本项目输出严格使用 `rmt-win-` 前缀，与 `av-causal-risk` 完全隔离。
+- 两台工作站共享项目账号的 Colab 算力单元。启动 Wave 2 多实例前先检查余额。阶段完成或触发 `[CHECKPOINT_STOP]` 后，确认分片已保存再释放闲置运行时。
 - **未来扩展（WSL2 + `google-colab-cli`）：** 若后续希望无浏览器命令行直调 Colab GPU，可在 Windows 安装 WSL2 Ubuntu 后安装 `uv`、`rclone` 与 `uv tool install --python 3.12 google-colab-cli`，继续复用同一 Drive 根目录 `gdrive:meta-learning-av-testing` 并在创建会话时加 `-s rmt-win-r2-<mod>` 前缀。

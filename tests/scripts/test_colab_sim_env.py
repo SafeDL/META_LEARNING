@@ -5,7 +5,9 @@ import json
 
 import pytest
 
-from scripts import colab_bundle as b, colab_runner as r, colab_sim_smoke as smoke
+from scripts import colab_bundle as b
+from scripts import colab_runner as r
+from scripts import colab_sim_smoke as smoke
 
 
 def put(path, data=b"x"):
@@ -33,9 +35,9 @@ def fixture(tmp_path, extra=()):
     put(agents/"physics_runtime/x.bin")
     for name, data in extra:
         put(repo/name, data)
-    sha = lambda d: hashlib.sha256(d).hexdigest()
     catalog = dict(profiles={"ppo": dict(checkpoint=dict(
-        path="metadrive/metadrive/examples/ppo_expert/expert_weights.npz", sha256=sha(b"expert")))},
+        path="metadrive/metadrive/examples/ppo_expert/expert_weights.npz",
+        sha256=hashlib.sha256(b"expert").hexdigest()))},
         candidates={"absent": dict(checkpoint=dict(path="AIM/missing.npz", sha256="0"*64))})
     put(repo/"controllers/metadrive/sources.json", json.dumps(catalog).encode())
     return repo, src
@@ -121,8 +123,7 @@ def test_pack_stage_roundtrip(tmp_path):
     dest = drive/"datasets"/b.SIM_ENV
     dest.mkdir(parents=True)
     (dest/"volumes").mkdir()
-    for n in ("inputs_sha256.json",):
-        (dest/n).write_bytes((folder/n).read_bytes())
+    (dest/"inputs_sha256.json").write_bytes((folder/"inputs_sha256.json").read_bytes())
     for n in ("part_000.tar", "volume_manifest.json"):
         (dest/"volumes"/n).write_bytes((folder/"volumes"/n).read_bytes())
     work, stage_repo = tmp_path/"work", tmp_path/"stage_repo"
@@ -137,7 +138,8 @@ def test_pack_stage_roundtrip(tmp_path):
     assert r.stage_sim_env(drive, stage_repo, work) == digest  # 标记幂等，不重复解包
 
 
-def test_stage_rejects_tamper(tmp_path):
+@pytest.mark.parametrize("tamper", ["archive", "member", "group"])
+def test_stage_rejects_tamper(tmp_path, tamper):
     repo, src = fixture(tmp_path)
     b.build_sim_env(repo, src)
     b.pack_sim_env(repo, src)
@@ -146,13 +148,20 @@ def test_stage_rejects_tamper(tmp_path):
     dest = drive/"datasets"/b.SIM_ENV
     (dest/"volumes").mkdir(parents=True)
     (dest/"inputs_sha256.json").write_bytes((folder/"inputs_sha256.json").read_bytes())
-    (dest/"volumes/volume_manifest.json").write_bytes((folder/"volumes/volume_manifest.json").read_bytes())
+    index = b.read(folder/"volumes/volume_manifest.json")
     raw = bytearray((folder/"volumes/part_000.tar").read_bytes())
-    raw[600] ^= 1
+    if tamper == "group":
+        index["volumes"][0]["group"] = "results"
+    else:
+        raw[512] ^= 1
+        if tamper == "member":
+            index["volumes"][0]["sha256"] = hashlib.sha256(raw).hexdigest()
+    b.write(dest/"volumes/volume_manifest.json", index)
     (dest/"volumes/part_000.tar").write_bytes(bytes(raw))
-    with pytest.raises(ValueError, match="mismatch"):
+    with pytest.raises(ValueError, match="Unexpected tar input" if tamper == "group" else "mismatch"):
         r.stage_sim_env(drive, tmp_path/"stage_repo", tmp_path/"work")
     assert not (tmp_path/"work/_sim/.staged_sha256").exists()
+    assert not list((tmp_path/"work/_stage").glob("*.tar"))
 
 
 def test_sim_python_requires_mount(tmp_path):

@@ -70,15 +70,15 @@
 | 实验 | 正式取数文件 | 适用范围 |
 |---|---|---|
 | B2 加回退机制 | `p0_upgrade/p0_1b_b2_fallback/summary.json.gz` | 既有池 980 条、新池 480 条。该对照单列，S13 的 B2 仍用原定义。 |
-| [P3-1 新自然驾驶池](manifold_transfer/benchmark_validation/naturalistic_pool/agg/summary.md) | `benchmark_validation/naturalistic_pool/agg/summary.json.gz` | 480 个配对前缀。以实验根目录的 `admission_matrix_full.json` 和汇总中的 `admission_matrix` 核对最终准入。`cached_screen.json` 仅记录追加训练前的筛查。 |
+| [P3-1 新自然驾驶池](manifold_transfer/benchmark_validation/naturalistic_pool/agg/summary.md) | `benchmark_validation/naturalistic_pool/agg/summary.json.gz` | 480 个配对前缀。用实验根目录的 `pool_registration.json` 核对候选池，用 `admission_matrix_full.json` 和汇总中的 `admission_matrix` 核对最终准入。`cached_screen.json` 仅记录追加训练前的筛查。 |
 | [P3-2 重抽灵敏度](manifold_transfer/benchmark_validation/resampling/agg/summary.md) | `benchmark_validation/resampling/agg/summary.json.gz` | 3 个场景、4 种重抽条件、5 次重复，合计 2,100 个配对前缀、2,268,000 次付费查询。历史与目标子抽均取原池的 80%。 |
-| [P3-3 多车耦合](manifold_transfer/benchmark_validation/coupled_traffic/agg/tight-summary.md) | `benchmark_validation/coupled_traffic/agg/tight-summary.json.gz` | 按收紧后的门槛筛查 16 项，准入 7 项，5 个种子共 35 份回执。早期盲筛按原门槛保存。 |
+| [P3-3 多车耦合](manifold_transfer/benchmark_validation/coupled_traffic/agg/tight-summary.md) | `benchmark_validation/coupled_traffic/agg/tight-summary.json.gz` | 正式收紧门槛后，`screen/` 有 16 项盲筛记录，准入 7 项，5 个种子共 35 份回执。本机早期 Colab 盲筛暂存区有 14 项，缺 H1 和 H2 的 COptiDICE 回执，两轮分开核验。 |
 
 ## Git 跟踪范围
 
-`results/` 默认忽略本地大库、模型、逐例轨迹、付费账本、日志和可再生成的中间件。Git 按路径放行正式报告、冻结配置及指定的核验材料。上表另有 10 份补充报告可纳入版本管理，分别为补表部分的 7 份和确认实验的 3 份。`git ls-files -- results` 查看已跟踪文件，`git ls-files --others --exclude-standard -- results` 查看尚未暂存的新文件，`git check-ignore -v -- <文件>` 可定位忽略规则。
+Git 已跟踪 26 份主基准报告、7 份补表报告和 3 份确认实验报告，以及下列冻结配置与核验材料。原生执行库、模型、逐例轨迹、付费账本和日志保存在本地。运行 `git ls-files -- results` 查看已跟踪文件，运行 `git check-ignore -v -- <文件>` 定位忽略规则。
 
-- 26 份报告、[冻结配置](manifold_transfer/calibration_frozen.json)及摘要、[绘图数据、审校记录与回放索引](manifold_transfer/figure_data/)、[来源凭据](provenance/README.md)和 [SAC 验收记录](lifelong_transfer/qualification/continuous_sac/acceptance.json)及其四份原始 GIF。
+- [冻结配置](manifold_transfer/calibration_frozen.json)及摘要、[绘图数据、审校记录与回放索引](manifold_transfer/figure_data/)、[来源凭据](provenance/README.md)和 [SAC 验收记录](lifelong_transfer/qualification/continuous_sac/acceptance.json)及其四份原始 GIF。
 - [受控计时](manifold_transfer/controlled_timing.json) 保存逐查询计时和命中曲线。[固定顺序预测开销](manifold_transfer/fixed_prediction_costs.json) 从原始主汇总逐字段提取平台 A、B 的两张资源表，并登记原文件和八份来源的 SHA-256。该表只能复现原始开销汇总，不能还原每次计时。
 - [平台 B 盲筛](manifold_transfer/platform_b_expansion/admission_audit.json)、[回归准入](manifold_transfer/metadrive_regression/admission_audit.json)、[初次筛查](manifold_transfer/standard_benchmark/admission_audit.json)、[对称筛查](manifold_transfer/symmetric_benchmark/admission_audit.json)与 [自然驾驶建库摘要](manifold_transfer/naturalistic_gmm/bank_summary.json)。停止裁决与负结果保留。
 - [论文静图与场景回放](../figures/README.md) 放在仓库顶层，和数据分开管理。

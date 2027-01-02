@@ -1,12 +1,10 @@
 """Run trusted Python shards on local SSD. See colab_launcher.ipynb for the output contract."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import gzip
 import hashlib
 import json
 import math
 import os
-from pathlib import Path
 import platform
 import re
 import shutil
@@ -17,6 +15,8 @@ import tempfile
 import time
 import uuid
 import zlib
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 if __package__:
     from . import colab_bundle as bundle
@@ -105,7 +105,7 @@ def stage_code(source, work):
     return repo, spec["bundle_sha256"]
 
 
-def safe_extract_tar(tar_path, dest_root, *, files=None, group=None):
+def safe_extract_tar(tar_path, dest_root, *, files=None, group=None, sim_work=None):
     """Only create new regular files. Never follow archive links or overwrite existing data."""
     seen = set()
     with tarfile.open(tar_path, "r:") as archive:
@@ -113,20 +113,28 @@ def safe_extract_tar(tar_path, dest_root, *, files=None, group=None):
             name = member.name
             require(member.type in (tarfile.REGTYPE, tarfile.AREGTYPE) and not member.issparse()
                     and member.size >= 0 and name not in seen, "Invalid tar member")
-            dest = inside(dest_root, name)
             if files is not None:
                 require(name in files and member.size == files[name]["size"]
                         and bundle.volume_group(name) == group, "Unexpected tar input")
+            dest = (inside(dest_root, name) if sim_work is None
+                    else sim_dest(name, dest_root, sim_work))
             dest.parent.mkdir(parents=True, exist_ok=True)
             with archive.extractfile(member) as src, dest.open("xb") as out:
-                shutil.copyfileobj(src, out, 1024**2)
+                # Simulator inputs span two roots, so verify them during extraction.
+                reader = src if sim_work is None else bundle.HashReader(src)
+                shutil.copyfileobj(reader, out, 1024**2)
                 require(out.tell() == member.size, "Short tar member")
-            dest.chmod(member.mode & 0o777)
+            if sim_work is None:
+                dest.chmod(member.mode & 0o777)
+            else:
+                require(reader.sha.hexdigest() == files[name]["sha256"]
+                        and dest.stat().st_size == member.size, f"Sim-env file SHA-256 mismatch: {name}")
             seen.add(name)
     return seen
 
 
 def stage_volumes(src, repo, work, data, digest, index):
+    sim_work = work if data["base_name"] == bundle.SIM_ENV else None
     volumes = index["volumes"]
     require(index["format"] == bundle.VOLUME_FORMAT and index["base_name"] == data["base_name"]
             and index["inputs_manifest_sha256"] == digest, "Volume manifest mismatch")
@@ -147,7 +155,8 @@ def stage_volumes(src, repo, work, data, digest, index):
             shutil.copyfile(inside(src, "volumes/"+name), path)
             require(path.stat().st_size == v["bytes"] and bundle.sha256_file(path) == v["sha256"],
                     f"Volume size or SHA-256 mismatch: {name}")
-            entries = safe_extract_tar(path, repo, files=data["files"], group=v["group"])
+            entries = safe_extract_tar(path, repo, files=data["files"], group=v["group"],
+                                       sim_work=sim_work)
             require(len(entries) == v["file_count"] and seen.isdisjoint(entries), "Volume coverage mismatch")
             seen.update(entries)
         finally:
@@ -190,7 +199,8 @@ def stage_base(src, repo, work, kind):
     else:
         stage_loose(src, repo, data)
     require(bundle.sha256_file(manifest) == digest, "Inputs manifest changed")
-    bundle.verify_manifest(manifest, repo)
+    files = data["files"]
+    bundle.inspect_files(Path(repo).resolve(), sorted(files), kind, files)
     return digest
 
 
@@ -219,47 +229,7 @@ def stage_sim_env(drive_root, repo, work):
         return digest
     data = bundle.read_inputs(manifest, bundle.SIM_ENV)
     index = bundle.read(inside(src, "volumes/volume_manifest.json"))
-    volumes, files = index["volumes"], data["files"]
-    require(index["format"] == bundle.VOLUME_FORMAT and index["base_name"] == bundle.SIM_ENV
-            and index["inputs_manifest_sha256"] == digest and index["volume_count"] == len(volumes)
-            and index["total_files"] == data["file_count"] == sum(v["file_count"] for v in volumes)
-            and index["total_bytes"] == data["total_bytes"]
-            and index["total_archive_bytes"] == sum(v["bytes"] for v in volumes), "Sim-env volume manifest mismatch")
-    temp = inside(work, "_stage")
-    temp.mkdir(exist_ok=True)
-    seen = set()
-    for i, v in enumerate(volumes):
-        name = f"part_{i:03d}.tar"
-        require(name == v["name"] and v["file_count"] > 0 and v["group"] == "sim_env", "Invalid volume sequence")
-        print("[STAGE]", bundle.SIM_ENV, name, flush=True)
-        with tempfile.NamedTemporaryFile(dir=temp, suffix=".tar", delete=False) as out:
-            path = Path(out.name)
-        try:
-            shutil.copyfile(inside(src, "volumes/"+name), path)
-            require(path.stat().st_size == v["bytes"] and bundle.sha256_file(path) == v["sha256"],
-                    f"Volume size or SHA-256 mismatch: {name}")
-            entries = set()
-            with tarfile.open(path, "r:") as archive:
-                for member in archive:
-                    mname = member.name
-                    require(member.type in (tarfile.REGTYPE, tarfile.AREGTYPE) and not member.issparse()
-                            and mname in files and mname not in seen and mname not in entries
-                            and member.size == files[mname]["size"], "Unexpected sim-env tar member")
-                    dest = sim_dest(mname, repo, work)
-                    dest.parent.mkdir(parents=True, exist_ok=True)
-                    h = hashlib.sha256()
-                    with archive.extractfile(member) as s, dest.open("xb") as o:
-                        for block in iter(lambda: s.read(1024**2), b""):
-                            h.update(block)
-                            o.write(block)
-                    require(h.hexdigest() == files[mname]["sha256"] and dest.stat().st_size == member.size,
-                            f"Sim-env file SHA-256 mismatch: {mname}")
-                    entries.add(mname)
-            require(len(entries) == v["file_count"], "Volume coverage mismatch")
-            seen.update(entries)
-        finally:
-            path.unlink(missing_ok=True)
-    require(seen == files.keys(), "Incomplete sim-env volume set")
+    stage_volumes(src, repo, work, data, digest, index)
     marker.parent.mkdir(parents=True, exist_ok=True)
     marker.write_text(digest)
     return digest
@@ -396,12 +366,13 @@ def run(args, flush_hook=None, staged_code=None):
     folder = inside(base, "shards")
     origin.update(experiment=args.exp_name, manifest_sha256=digest(spec))
     status = dict(**origin, ids=ids, shard_mod=args.shard_mod, completed=[], stopped=False)
-    suffix = args.shard_mod.replace("/", "-")
-    progress = base/f"progress-{suffix}.json"
 
     def save():
-        publish(progress, canonical(status))
-        publish(base/"progress.json", canonical(status))
+        data = canonical(status)
+        if args.shard_mod != "0/1":
+            suffix = args.shard_mod.replace("/", "-")
+            publish(base/f"progress-{suffix}.json", data)
+        publish(base/"progress.json", data)
 
     if not args.dry_run:
         save()

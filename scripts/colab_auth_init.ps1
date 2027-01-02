@@ -110,7 +110,7 @@ if ($needCreate) {
         if ($NonInteractiveBrowser) {
             $configArgs += "config_is_local=false"
         }
-        Write-Host "即将拉起 rclone Google OAuth 授权，请在浏览器中使用 jiangzm22@gmail.com 登录并允许。"
+        Write-Host "请在浏览器中使用已获本项目 Drive 目录访问权限的 Colab 账号完成 Google OAuth 授权。"
         & $rclone @configArgs
         if ($LASTEXITCODE -ne 0) {
             throw "rclone config create 执行失败，退出码：$LASTEXITCODE"

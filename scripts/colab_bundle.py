@@ -1,18 +1,18 @@
 """Reproducible source snapshot, input manifests and lossless tar volumes. Python >= 3.10."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import gzip
 import hashlib
 import io
 import json
 import os
-from pathlib import Path
 import random
 import re
 import stat
 import subprocess
 import tarfile
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 VOLUME_FORMAT = "tar-uncompressed-deterministic-v1"
 CODE = "rmt-win-code"
@@ -132,7 +132,7 @@ def outdir(root, name):
     if folder.resolve() != folder:
         raise ValueError("Unsafe output directory")
     folder.mkdir(parents=True, exist_ok=True)
-    allowed = {"code_bundle.tar.gz", "code_manifest.json"} if name == CODE else {"files_from.txt", "inputs_sha256.json"}
+    allowed = {"code_bundle.tar.gz", "code_manifest.json"} if name == CODE else {"inputs_sha256.json"}
     for p in folder.iterdir():
         if name != CODE and p.name == "volumes" and stat.S_ISDIR(regular(p).st_mode):
             continue
@@ -315,7 +315,6 @@ def write_inputs(root, kind, files, **metadata):
     folder = outdir(root, kind)
     result = dict(base_name=kind, file_count=len(files), total_bytes=sum(v["size"] for v in files.values()),
                   files=files, **metadata)
-    (folder / "files_from.txt").write_text("".join(n + "\n" for n in files), encoding="utf8", newline="\n")
     write(folder / "inputs_sha256.json", result)
     return result
 
@@ -336,7 +335,7 @@ def read_inputs(path, kind):
         raise ValueError("Invalid base or totals")
     for name, meta in files.items():
         check_name(name, kind)
-        if ("\\" in name or type(meta["size"]) != int or meta["size"] < 0
+        if ("\\" in name or type(meta["size"]) is not int or meta["size"] < 0
                 or not re.fullmatch("[0-9a-f]{64}", meta["sha256"])):
             raise ValueError("Invalid POSIX input, size or SHA-256")
     return data
@@ -551,7 +550,12 @@ def build_sim_env(root, metadrive_src=METADRIVE_SRC):
         if got != art["sha256"]:
             raise ValueError(f"Registered weight digest mismatch: {key}")
     src = Path(metadrive_src).resolve()
-    git = lambda *a: subprocess.run(["git", *a], cwd=src, capture_output=True, text=True).stdout.strip()
+
+    def git(*args):
+        return subprocess.run(
+            ["git", *args], cwd=src, capture_output=True, text=True
+        ).stdout.strip()
+
     version = re.search(r'VERSION\s*=\s*"([^"]+)"', (src/"metadrive/version.py").read_text(encoding="utf8"))
     sources = dict(metadrive=dict(dirname=src.name, version=version and version[1], git_head=git("rev-parse", "HEAD") or None,
                                   dirty_files=len(git("status", "--porcelain").splitlines()) if (src/".git").exists() else None))

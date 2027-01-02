@@ -57,4 +57,4 @@ python -B -m experiments.collection.public_ads.qualify --verify online_mc_ppo so
 python -B -m experiments.collection.public_ads.continuous_sac verify
 ```
 
-联合似然复算与 12-ADS 结果核验见[实验运行说明](../experiments/README.md#封存结果复现)。
+联合似然对照的实现见[联合似然校准](../experiments/comparisons/joint_likelihood/calibration.py)。12 套目标 ADS 的结果核验见[复核论文结果](../experiments/README.md#复核论文结果)。

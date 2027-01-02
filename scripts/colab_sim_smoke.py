@@ -4,14 +4,13 @@
 比对：python scripts/colab_sim_smoke.py --compare local.json colab.json
 """
 import argparse
-import hashlib
 import json
 import math
 import os
-from pathlib import Path
 import platform
 import sys
 import time
+from pathlib import Path
 
 import numpy as np
 
@@ -26,14 +25,6 @@ EPISODES = (
     ("md_ppo_expert_X_d0.2", "md_ppo_expert", "X", 0.2),
     ("full_throttle_SC_d0.6", "full_throttle", "SC", 0.6),
 )
-
-
-def sha256_file(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as stream:
-        for block in iter(lambda: stream.read(1024**2), b""):
-            h.update(block)
-    return h.hexdigest()
 
 
 def fingerprint():
@@ -53,6 +44,7 @@ def audit_weights(repo):
     """sources.json 已登记权重：SHA-256 核对 + 能否加载。缺失者如实标注。"""
     sys.path.insert(0, str(repo))
     from controllers.metadrive import published as pub
+    from scripts.colab_bundle import sha256_file
 
     catalog = json.loads(pub.MANIFEST.read_text(encoding="utf8"))
     records = catalog["profiles"] | catalog["candidates"]
@@ -224,8 +216,8 @@ def main(argv=None):
     p.add_argument("--compare", nargs=2, metavar=("LOCAL_JSON", "COLAB_JSON"))
     args = p.parse_args(argv)
     if args.compare:
-        load = lambda f: json.loads(Path(f).read_text(encoding="utf8"))
-        report = compare(load(args.compare[0]), load(args.compare[1]))
+        local, colab = (json.loads(Path(path).read_text(encoding="utf8")) for path in args.compare)
+        report = compare(local, colab)
         print_report(report)
         return 0 if report["ok"] else 1
     if args.out_dir is None:
